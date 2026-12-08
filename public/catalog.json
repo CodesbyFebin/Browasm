@@ -1,0 +1,836 @@
+{
+  "templates": [
+    {
+      "id": "nova",
+      "name": "Nova AI Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse Gaming Browser",
+      "category": "Gaming",
+      "tagline": "Customizable Gaming browser specification"
+    },
+    {
+      "id": "vault",
+      "name": "Vault Privacy Browser",
+      "category": "Privacy & Security",
+      "tagline": "Customizable Privacy & Security browser specification"
+    },
+    {
+      "id": "forge",
+      "name": "Forge Dev Browser",
+      "category": "Dev & Code",
+      "tagline": "Customizable Dev & Code browser specification"
+    },
+    {
+      "id": "flow",
+      "name": "Flow Minimal Browser",
+      "category": "Productivity & Work",
+      "tagline": "Customizable Productivity & Work browser specification"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas OS Browser",
+      "category": "Productivity & Work",
+      "tagline": "Customizable Productivity & Work browser specification"
+    },
+    {
+      "id": "neon",
+      "name": "Neon Creator Browser",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "edu",
+      "name": "Edu Learn Browser",
+      "category": "Education & Learning",
+      "tagline": "Customizable Education & Learning browser specification"
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit Web3 Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Customizable Crypto & Web3 browser specification"
+    },
+    {
+      "id": "apex",
+      "name": "Apex Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Customizable Trading & Investing browser specification"
+    },
+    {
+      "id": "cart",
+      "name": "Cart Smart Shopping Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    },
+    {
+      "id": "wave",
+      "name": "Wave Music Browser",
+      "category": "Music & Audio",
+      "tagline": "Customizable Music & Audio browser specification"
+    },
+    {
+      "id": "stream",
+      "name": "Stream Video Browser",
+      "category": "Video & Streaming",
+      "tagline": "Customizable Video & Streaming browser specification"
+    },
+    {
+      "id": "social",
+      "name": "Social Connect Browser",
+      "category": "Social & Community",
+      "tagline": "Customizable Social & Community browser specification"
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar Research Browser",
+      "category": "Research & Science",
+      "tagline": "Customizable Research & Science browser specification"
+    },
+    {
+      "id": "kidsafe",
+      "name": "KidSafe Browser",
+      "category": "Kids & Family",
+      "tagline": "Customizable Kids & Family browser specification"
+    },
+    {
+      "id": "workhub",
+      "name": "WorkHub Enterprise Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "news",
+      "name": "Daily News Reader Browser",
+      "category": "News & Reading",
+      "tagline": "Customizable News & Reading browser specification"
+    },
+    {
+      "id": "wander",
+      "name": "Wander Travel Browser",
+      "category": "Travel & Maps",
+      "tagline": "Customizable Travel & Maps browser specification"
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm Agent Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "defi",
+      "name": "DeFi Yield Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Customizable Crypto & Web3 browser specification"
+    },
+    {
+      "id": "nft",
+      "name": "NFT Marketplace Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Customizable Crypto & Web3 browser specification"
+    },
+    {
+      "id": "design",
+      "name": "Design Studio Browser",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast Studio Browser",
+      "category": "Music & Audio",
+      "tagline": "Customizable Music & Audio browser specification"
+    },
+    {
+      "id": "bookverse",
+      "name": "BookVerse Reader",
+      "category": "News & Reading",
+      "tagline": "Customizable News & Reading browser specification"
+    },
+    {
+      "id": "fitlife",
+      "name": "FitLife Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "chef",
+      "name": "Chef Recipe Browser",
+      "category": "Food & Cooking",
+      "tagline": "Customizable Food & Cooking browser specification"
+    },
+    {
+      "id": "estate",
+      "name": "EstatePro Real Estate",
+      "category": "Real Estate",
+      "tagline": "Customizable Real Estate browser specification"
+    },
+    {
+      "id": "career",
+      "name": "CareerHub Jobs",
+      "category": "Jobs & Career",
+      "tagline": "Customizable Jobs & Career browser specification"
+    },
+    {
+      "id": "bank",
+      "name": "BankSecure Finance",
+      "category": "Finance & Banking",
+      "tagline": "Customizable Finance & Banking browser specification"
+    },
+    {
+      "id": "invest",
+      "name": "InvestLong Investing",
+      "category": "Trading & Investing",
+      "tagline": "Customizable Trading & Investing browser specification"
+    },
+    {
+      "id": "crypto-exchange",
+      "name": "Crypto Exchange Pro",
+      "category": "Trading & Investing",
+      "tagline": "Customizable Trading & Investing browser specification"
+    },
+    {
+      "id": "ai-art",
+      "name": "AI Art Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "video-editor",
+      "name": "Video Editor Pro",
+      "category": "Video & Streaming",
+      "tagline": "Customizable Video & Streaming browser specification"
+    },
+    {
+      "id": "live-commerce",
+      "name": "Live Commerce Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    },
+    {
+      "id": "anime",
+      "name": "Anime Manga Browser",
+      "category": "Video & Streaming",
+      "tagline": "Customizable Video & Streaming browser specification"
+    },
+    {
+      "id": "sports",
+      "name": "Sports Live Browser",
+      "category": "Sports & Fantasy",
+      "tagline": "Customizable Sports & Fantasy browser specification"
+    },
+    {
+      "id": "space",
+      "name": "Space Science Browser",
+      "category": "Research & Science",
+      "tagline": "Customizable Research & Science browser specification"
+    },
+    {
+      "id": "law",
+      "name": "Law Legal Browser",
+      "category": "Productivity & Work",
+      "tagline": "Customizable Productivity & Work browser specification"
+    },
+    {
+      "id": "medicare",
+      "name": "MediCare Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "eco",
+      "name": "Green Eco Browser",
+      "category": "Pets & Nature",
+      "tagline": "Customizable Pets & Nature browser specification"
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding Event Browser",
+      "category": "Events & Wedding",
+      "tagline": "Customizable Events & Wedding browser specification"
+    },
+    {
+      "id": "pet",
+      "name": "Pet Care Browser",
+      "category": "Pets & Nature",
+      "tagline": "Customizable Pets & Nature browser specification"
+    },
+    {
+      "id": "auto",
+      "name": "Auto Car Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Customizable Auto & Mobility browser specification"
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion Style Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Customizable Lifestyle & Fashion browser specification"
+    },
+    {
+      "id": "language",
+      "name": "Language Learn Browser",
+      "category": "Education & Learning",
+      "tagline": "Customizable Education & Learning browser specification"
+    },
+    {
+      "id": "stockphoto",
+      "name": "Stock Photo Marketplace",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "nocode",
+      "name": "No-Code Builder Browser",
+      "category": "No-Code & Builder",
+      "tagline": "Customizable No-Code & Builder browser specification"
+    },
+    {
+      "id": "cloudide",
+      "name": "Cloud IDE Browser",
+      "category": "Dev & Code",
+      "tagline": "Customizable Dev & Code browser specification"
+    },
+    {
+      "id": "metaverse",
+      "name": "MetaVerse 3D Browser",
+      "category": "Metaverse & 3D",
+      "tagline": "Customizable Metaverse & 3D browser specification"
+    },
+    {
+      "id": "ai-writer",
+      "name": "AI Writer Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "ai-meeting",
+      "name": "AI Meeting Notes Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "ai-voice",
+      "name": "AI Voice Assistant Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "prompt-market",
+      "name": "Prompt Marketplace Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "robo-advisor",
+      "name": "Robo Advisor Browser",
+      "category": "Finance & Banking",
+      "tagline": "Customizable Finance & Banking browser specification"
+    },
+    {
+      "id": "tax",
+      "name": "Tax & Accounting Browser",
+      "category": "Finance & Banking",
+      "tagline": "Customizable Finance & Banking browser specification"
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance Browser",
+      "category": "Finance & Banking",
+      "tagline": "Customizable Finance & Banking browser specification"
+    },
+    {
+      "id": "forex",
+      "name": "Forex Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Customizable Trading & Investing browser specification"
+    },
+    {
+      "id": "options",
+      "name": "Options Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Customizable Trading & Investing browser specification"
+    },
+    {
+      "id": "dropshipping",
+      "name": "Dropshipping Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    },
+    {
+      "id": "print-demand",
+      "name": "Print on Demand Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery Delivery Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "meditation",
+      "name": "Meditation & Sleep Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "mental-health",
+      "name": "Mental Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "yoga",
+      "name": "Yoga Studio Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "meet-people",
+      "name": "Meet People Social Browser",
+      "category": "Social & Community",
+      "tagline": "Customizable Social & Community browser specification"
+    },
+    {
+      "id": "parenting",
+      "name": "Parenting Browser",
+      "category": "Kids & Family",
+      "tagline": "Customizable Kids & Family browser specification"
+    },
+    {
+      "id": "home-decor",
+      "name": "Home Decor Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Customizable Lifestyle & Fashion browser specification"
+    },
+    {
+      "id": "gardening",
+      "name": "Gardening Browser",
+      "category": "Pets & Nature",
+      "tagline": "Customizable Pets & Nature browser specification"
+    },
+    {
+      "id": "diy",
+      "name": "DIY Maker Browser",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "photography",
+      "name": "Photography Browser",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "3d-printing",
+      "name": "3D Printing Browser",
+      "category": "Metaverse & 3D",
+      "tagline": "Customizable Metaverse & 3D browser specification"
+    },
+    {
+      "id": "drone",
+      "name": "Drone Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Customizable Auto & Mobility browser specification"
+    },
+    {
+      "id": "ev-charging",
+      "name": "EV Charging Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Customizable Auto & Mobility browser specification"
+    },
+    {
+      "id": "flight-booking",
+      "name": "Flight Booking Browser",
+      "category": "Travel & Maps",
+      "tagline": "Customizable Travel & Maps browser specification"
+    },
+    {
+      "id": "hotel-booking",
+      "name": "Hotel Booking Browser",
+      "category": "Travel & Maps",
+      "tagline": "Customizable Travel & Maps browser specification"
+    },
+    {
+      "id": "food-delivery",
+      "name": "Food Delivery Browser",
+      "category": "Food & Cooking",
+      "tagline": "Customizable Food & Cooking browser specification"
+    },
+    {
+      "id": "restaurant-finder",
+      "name": "Restaurant Finder Browser",
+      "category": "Food & Cooking",
+      "tagline": "Customizable Food & Cooking browser specification"
+    },
+    {
+      "id": "local-services",
+      "name": "Local Services Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "gov-services",
+      "name": "Gov Services Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "ngo",
+      "name": "NGO Charity Browser",
+      "category": "Social & Community",
+      "tagline": "Customizable Social & Community browser specification"
+    },
+    {
+      "id": "spiritual",
+      "name": "Spiritual Wellness Browser",
+      "category": "Health & Fitness",
+      "tagline": "Customizable Health & Fitness browser specification"
+    },
+    {
+      "id": "astrology",
+      "name": "Astrology Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Customizable Lifestyle & Fashion browser specification"
+    },
+    {
+      "id": "esports",
+      "name": "Esports Tournament Browser",
+      "category": "Gaming",
+      "tagline": "Customizable Gaming browser specification"
+    },
+    {
+      "id": "board-games",
+      "name": "Board Games Browser",
+      "category": "Gaming",
+      "tagline": "Customizable Gaming browser specification"
+    },
+    {
+      "id": "chess",
+      "name": "Chess Master Browser",
+      "category": "Gaming",
+      "tagline": "Customizable Gaming browser specification"
+    },
+    {
+      "id": "comic",
+      "name": "Comic Creator Browser",
+      "category": "Design & Creative",
+      "tagline": "Customizable Design & Creative browser specification"
+    },
+    {
+      "id": "newsletter",
+      "name": "Newsletter Browser",
+      "category": "News & Reading",
+      "tagline": "Customizable News & Reading browser specification"
+    },
+    {
+      "id": "blogging",
+      "name": "Blogging Browser",
+      "category": "News & Reading",
+      "tagline": "Customizable News & Reading browser specification"
+    },
+    {
+      "id": "university",
+      "name": "University Browser",
+      "category": "Education & Learning",
+      "tagline": "Customizable Education & Learning browser specification"
+    },
+    {
+      "id": "exam-prep",
+      "name": "Exam Prep Browser",
+      "category": "Education & Learning",
+      "tagline": "Customizable Education & Learning browser specification"
+    },
+    {
+      "id": "bootcamp",
+      "name": "Coding Bootcamp Browser",
+      "category": "Dev & Code",
+      "tagline": "Customizable Dev & Code browser specification"
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science Browser",
+      "category": "Dev & Code",
+      "tagline": "Customizable Dev & Code browser specification"
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity Browser",
+      "category": "Privacy & Security",
+      "tagline": "Customizable Privacy & Security browser specification"
+    },
+    {
+      "id": "cloud-storage",
+      "name": "Cloud Storage Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "vpn-proxy",
+      "name": "VPN & Proxy Browser",
+      "category": "Privacy & Security",
+      "tagline": "Customizable Privacy & Security browser specification"
+    },
+    {
+      "id": "ai-support",
+      "name": "AI Support Browser",
+      "category": "AI & Agents",
+      "tagline": "Customizable AI & Agents browser specification"
+    },
+    {
+      "id": "saas-dashboard",
+      "name": "SaaS Dashboard Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "crm",
+      "name": "CRM Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "hr",
+      "name": "HR Management Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "project-mgmt",
+      "name": "Project Management Browser",
+      "category": "Productivity & Work",
+      "tagline": "Customizable Productivity & Work browser specification"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing Automation Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customizable Enterprise & Business browser specification"
+    },
+    {
+      "id": "ai-tutor-kids",
+      "name": "AI Tutor Kids Browser",
+      "category": "Kids & Family",
+      "tagline": "Customizable Kids & Family browser specification"
+    },
+    {
+      "id": "super-app",
+      "name": "Super App Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Customizable E-Commerce & Shopping browser specification"
+    }
+  ],
+  "flagships": [
+    {
+      "id": 1,
+      "name": "Nova AI Browser"
+    },
+    {
+      "id": 2,
+      "name": "Swarm Agent Browser"
+    },
+    {
+      "id": 3,
+      "name": "Apex Trading"
+    },
+    {
+      "id": 4,
+      "name": "Orbit Web3"
+    },
+    {
+      "id": 5,
+      "name": "Crypto Exchange Pro"
+    },
+    {
+      "id": 6,
+      "name": "DeFi Yield"
+    },
+    {
+      "id": 7,
+      "name": "Cart Smart Shopping"
+    },
+    {
+      "id": 8,
+      "name": "No-Code Builder"
+    },
+    {
+      "id": 9,
+      "name": "MetaVerse 3D"
+    },
+    {
+      "id": 10,
+      "name": "AI Art"
+    },
+    {
+      "id": 11,
+      "name": "Forge Dev"
+    },
+    {
+      "id": 12,
+      "name": "Cloud IDE"
+    },
+    {
+      "id": 13,
+      "name": "Design Studio"
+    },
+    {
+      "id": 14,
+      "name": "Video Editor Pro"
+    },
+    {
+      "id": 15,
+      "name": "Live Commerce"
+    },
+    {
+      "id": 16,
+      "name": "Pulse Gaming"
+    },
+    {
+      "id": 17,
+      "name": "Stream Video"
+    },
+    {
+      "id": 18,
+      "name": "Wave Music"
+    },
+    {
+      "id": 19,
+      "name": "Social Connect"
+    },
+    {
+      "id": 20,
+      "name": "WorkHub Enterprise"
+    },
+    {
+      "id": 21,
+      "name": "Scholar Research"
+    },
+    {
+      "id": 22,
+      "name": "Edu Learn"
+    },
+    {
+      "id": 23,
+      "name": "Vault Privacy"
+    },
+    {
+      "id": 24,
+      "name": "Atlas OS"
+    },
+    {
+      "id": 25,
+      "name": "Neon Creator"
+    },
+    {
+      "id": 26,
+      "name": "BankSecure Finance"
+    },
+    {
+      "id": 27,
+      "name": "InvestLong"
+    },
+    {
+      "id": 28,
+      "name": "NFT Marketplace"
+    },
+    {
+      "id": 29,
+      "name": "CareerHub Jobs"
+    },
+    {
+      "id": 30,
+      "name": "EstatePro Real Estate"
+    },
+    {
+      "id": 31,
+      "name": "Wander Travel"
+    },
+    {
+      "id": 32,
+      "name": "FitLife Health"
+    },
+    {
+      "id": 33,
+      "name": "Chef Recipe"
+    },
+    {
+      "id": 34,
+      "name": "MediCare Health"
+    },
+    {
+      "id": 35,
+      "name": "AI Writer"
+    },
+    {
+      "id": 36,
+      "name": "Prompt Marketplace"
+    },
+    {
+      "id": 37,
+      "name": "SaaS Dashboard"
+    },
+    {
+      "id": 38,
+      "name": "CRM"
+    },
+    {
+      "id": 39,
+      "name": "Project Management"
+    },
+    {
+      "id": 40,
+      "name": "Marketing Automation"
+    },
+    {
+      "id": 41,
+      "name": "Podcast Studio"
+    },
+    {
+      "id": 42,
+      "name": "BookVerse Reader"
+    },
+    {
+      "id": 43,
+      "name": "Sports Live"
+    },
+    {
+      "id": 44,
+      "name": "KidSafe"
+    },
+    {
+      "id": 45,
+      "name": "Fashion Style"
+    },
+    {
+      "id": 46,
+      "name": "Language Learn"
+    },
+    {
+      "id": 47,
+      "name": "Super App"
+    },
+    {
+      "id": 48,
+      "name": "AI Meeting Notes"
+    },
+    {
+      "id": 49,
+      "name": "Cloud Storage"
+    },
+    {
+      "id": 50,
+      "name": "Cybersecurity"
+    }
+  ]
+}
