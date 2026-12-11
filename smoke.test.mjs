@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import net from 'node:net';
+import http from "node:http";
+import { once } from "node:events";
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -497,5 +499,93 @@ test('malformed or incomplete bodies do not acquire the SQLite write lock', asyn
     db?.close();
     if (srv) await srv.stop();
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('local WASM lifecycle runs arithmetic, samples progress, and stops', async () => {
+  const srv = await boot();
+  try {
+    const create = data => fetch(srv.base + '/api/workloads', json('POST', data));
+    assert.equal((await create({ name:'Bad module', runtime:'node', module:'add' })).status, 422);
+    const created = await create({ name:'Local multiply', runtime:'wasm', module:'multiply' });
+    assert.equal(created.status, 201);
+    const item = await created.json();
+    assert.equal(item.execution.mode, 'local-wasm');
+    const action = async name => {
+      const response = await fetch(`${srv.base}/api/workloads/${item.id}/${name}`, { method:'POST' });
+      assert.equal(response.status, 200);
+      return response.json();
+    };
+    const start = await action('start');
+    assert.equal(start.execution.sample.result, 2);
+    let current;
+    const deadline = Date.now() + 4500;
+    while (Date.now() < deadline) {
+      current = (await fetch(srv.base + '/api/workloads').then(response => response.json()))[0];
+      if (current.execution.sample?.executions >= 2) break;
+      await new Promise(resolve => setTimeout(resolve, 40));
+    }
+    assert.ok(current.execution.sample?.executions >= 2);
+    assert.equal(current.execution.sample.result, current.execution.sample.executions * 2);
+    assert.equal((await action('restart')).execution.sample.executions, 1);
+    const stop = await action('stop');
+    assert.equal(stop.status, 'stopped');
+    assert.equal(stop.execution.sample, null);
+    assert.equal((await fetch(srv.base + '/api/receipts/verify').then(response => response.json())).links, 4);
+  } finally { await srv.stop(); }
+});
+
+test('configured inference uses the loopback model and records replies only on success', async () => {
+  const requests = [];
+  let succeed = true;
+  let release;
+  const waiting = new Promise(resolve => { release = resolve; });
+  let received;
+  const incoming = new Promise(resolve => { received = resolve; });
+  const model = http.createServer(async (request, response) => {
+    let body = '';
+    request.setEncoding('utf8');
+    for await (const piece of request) body += piece;
+    requests.push({ path: request.url, body: JSON.parse(body) });
+    if (requests.length === 1) { received(); await waiting; }
+    if (!succeed) { response.writeHead(404); response.end('{}'); return; }
+    response.setHeader('Content-Type', 'application/json');
+    response.end(JSON.stringify({ message: { role:'assistant', content:'reply from loopback fixture' } }));
+  });
+  model.listen(0, '127.0.0.1');
+  await once(model, 'listening');
+  let srv;
+  try {
+    srv = await boot({ BROWASM_OLLAMA_MODEL:'test-model', BROWASM_OLLAMA_PORT:String(model.address().port) });
+    const req = (path, options) => fetch(srv.base + '/api/' + path, options);
+    const get = path => req(path).then(response => response.json());
+    assert.deepEqual((await get('health')).inference, { mode:'ollama', model:'test-model' });
+    const chat = await req('chats', json('POST', { title:'Live chat' })).then(response => response.json());
+    const path = `chats/${chat.id}/messages`;
+    const pending = req(path, json('POST', { content:'First prompt' }));
+    await incoming;
+    const unrelated = await req('projects', { ...json('POST', config), signal:AbortSignal.timeout(2500) });
+    assert.equal(unrelated.status, 201);
+    assert.equal((await req(path, json('POST', { content:'Overlapping prompt' }))).status, 409);
+    release();
+    const first = await pending;
+    assert.equal(first.status, 201);
+    const turn = await first.json();
+    assert.equal(turn.mode, 'ollama');
+    assert.equal(turn.messages[1].provider, 'ollama');
+    assert.equal(turn.messages[1].model, 'test-model');
+    assert.equal(requests[0].path, '/api/chat');
+    assert.equal(requests[0].body.stream, false);
+    assert.equal(requests[0].body.model, 'test-model');
+
+    succeed = false;
+    assert.equal((await req(path, json('POST', { content:'Second prompt' }))).status, 502);
+    assert.deepEqual((await get(path)).map(row => row.content), ['First prompt', 'reply from loopback fixture']);
+    assert.deepEqual(requests[1].body.messages.map(row => row.role), ['user', 'assistant', 'user']);
+    assert.equal((await get('receipts/verify')).links, 3);
+  } finally {
+    release();
+    if (srv) await srv.stop();
+    await new Promise(resolve => model.close(resolve));
   }
 });

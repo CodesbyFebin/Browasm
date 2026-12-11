@@ -27,7 +27,7 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The startup banner shows th
 | Record and verify | **Agent jobs → Releases** | Run fixed local checks and record a saved project's checksum and size. |
 | Keep a local roster | **Team → Settings** | Store roster entries and workspace preferences in SQLite. |
 | Discover WASM projects | **WASM resources** | 50 external links across four sections, sourced from [mbasso/awesome-wasm](https://github.com/mbasso/awesome-wasm) (CC0-1.0). |
-| Try a prompt workflow | **Prompt Lab → Chat Workspace** | Render and save reusable prompts. Conversations and deterministic stub replies persist in SQLite. |
+| Try a prompt workflow | **Prompt Lab → Chat Workspace** | Render and save reusable prompts. Conversations and labeled replies persist in SQLite. Configure a local Ollama model to generate replies. |
 
 ## Upstream source kit
 
@@ -55,15 +55,35 @@ To build an upstream runtime or application, follow its own README and toolchain
 | Storage, validation, receipts, and export checksums | Real | SQLite stores workspace data. The server parses request bodies before taking the SQLite write lock. Each successful API mutation commits its change and receipt together, and a receipt failure rolls back the write. Export checksums cover canonical JSON that includes the project ID. |
 | WASM execution and timing | Real | The browser executes the built-in arithmetic modules and the optional pinned samples. Benchmark values are measured locally. |
 | Kubernetes manifests | Real | Browasm generates deployment YAML from saved workloads. WASM and generic container plans explicitly mark the image placeholder in the YAML. Replace it before applying the manifest. Node and Python plans use their public images. |
-| Workload lifecycle | Simulated | Start, stop, and restart update the stored status and write a receipt. |
+| Bundled WASM workload lifecycle | Real | Select an arithmetic module for a WASM workload. Start, stop, and restart control execution on the Browasm server, with samples available in the workload view. |
+| Other workload lifecycle | Recorded only | Start, stop, and restart write a status and receipt. |
 | Component installation | Recorded only | Browasm stores a component selection for project exports. The app executes no component code. |
 | Agent jobs, full-stack diagnostics, and analytics | Real | Jobs execute fixed Browasm checks. The lab exposes bounded read-only local data. Charts use live SQL results. |
 | Releases and team roster | Real local records | Releases retain export checksums and sizes. Team entries retain email and role records. Hosting, deployment, invitations, and access management are absent. |
-| Chat replies | Stub | The API returns deterministic local text that identifies itself as a stub. Model entries are references. |
-| Browser engine, native installers, runtime execution, and cluster management | Absent | Browasm provides configurations, samples, and manifests. Full engine builds and deployment use external tools. |
+| Configured local chat | Real | With an installed Ollama model, Browasm sends the turn to the loopback service and persists the reply and model provenance. |
+| Default chat replies | Stub | When no model is configured, Browasm returns deterministic text labeled as a stub. |
+| Browser engine, native installers, general process or container execution, and cluster management | Absent | Browasm provides configurations, samples, and manifests. Full engine builds and deployment use external tools. |
 | WebLLM inference, hosted multi-user accounts, VPN, wallets, and payments | Absent | Outside the current app's scope. |
 
 Receipt verification identifies the first broken link in the local hash chain. Project checksums and receipts detect changes. They carry no signature, external timestamp, or third-party attestation.
+
+## Optional local model inference
+
+Start a local Ollama service with cloud features disabled, then install a local model. Use the exact name
+from `ollama list` when starting Browasm.
+
+```bash
+# Terminal 1
+OLLAMA_NO_CLOUD=1 ollama serve
+
+# Terminal 2, after installing the model you want to use
+BROWASM_OLLAMA_MODEL='<installed-model>' npm start
+```
+
+The Browasm server connects to `127.0.0.1:11434` by default. Set `BROWASM_OLLAMA_PORT` if your local
+service uses another port. The browser never sends the request directly to Ollama. A provider failure
+returns an error without writing a partial conversation turn or falling back to a stub. Browsers still
+show the provider for each stored reply. See [Ollama's local-only setup](https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features).
 
 ## Configuration and data
 
@@ -107,7 +127,7 @@ curl -fsS "$base_url/api/projects/$project_id/export"
 | DELETE | `/api/projects/:id/bookmarks/:bookmarkId` | Remove a bookmark |
 | GET, POST | `/api/chats` | List and create conversations |
 | GET, PUT, DELETE | `/api/chats/:id` | Read, update, and delete a conversation |
-| GET, POST | `/api/chats/:id/messages` | List messages or add a prompt and receive a stub reply |
+| GET, POST | `/api/chats/:id/messages` | List messages or submit a turn to the configured responder |
 | GET, POST | `/api/presets` | List, create, or update prompt presets. Supply an ID to update. |
 | DELETE | `/api/presets/:id` | Remove a preset |
 | GET, POST | `/api/workloads` | List and create workloads |
@@ -142,7 +162,7 @@ See the [machine-readable spec](spec/browasm-spec.json) for the individual route
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts Browasm in watch mode. |
-| `npm test` | Runs the eleven smoke tests in [smoke.test.mjs](smoke.test.mjs). |
+| `npm test` | Runs the thirteen smoke tests in [smoke.test.mjs](smoke.test.mjs). |
 | `npm run check` | Checks syntax and spec consistency, then runs the smoke tests. |
 | `npm run check:sources` | Checks submodule revisions, tracked checkout status, entry points, licenses, and the three WASM examples. |
 | `node start.mjs --write-spec` | Regenerates the spec after route, schema, view, token, or catalog changes. |
