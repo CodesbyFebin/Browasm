@@ -1,0 +1,36 @@
+[submodule "wasmedge"]
+	path = vendor/wasmedge
+	url = https://github.com/WasmEdge/WasmEdge.git
+[submodule "go-app"]
+	path = vendor/go-app
+	url = https://github.com/maxence-charriere/go-app.git
+[submodule "pyodide"]
+	path = vendor/pyodide
+	url = https://github.com/pyodide/pyodide.git
+[submodule "v86"]
+	path = vendor/v86
+	url = https://github.com/copy/v86.git
+[submodule "vim-wasm"]
+	path = vendor/vim-wasm
+	url = https://github.com/rhysd/vim.wasm.git
+[submodule "wasm-bindgen"]
+	path = vendor/wasm-bindgen
+	url = https://github.com/wasm-bindgen/wasm-bindgen.git
+[submodule "wasm-micro-runtime"]
+	path = vendor/wasm-micro-runtime
+	url = https://github.com/bytecodealliance/wasm-micro-runtime.git
+[submodule "wasm3"]
+	path = vendor/wasm3
+	url = https://github.com/wasm3/wasm3.git
+[submodule "wasmer"]
+	path = vendor/wasmer
+	url = https://github.com/wasmerio/wasmer.git
+[submodule "wasmtime"]
+	path = vendor/wasmtime
+	url = https://github.com/bytecodealliance/wasmtime.git
+[submodule "webvm"]
+	path = vendor/webvm
+	url = https://github.com/leaningtech/webvm.git
+[submodule "yew"]
+	path = vendor/yew
+	url = https://github.com/yewstack/yew.git

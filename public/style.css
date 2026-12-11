@@ -562,3 +562,8 @@ dialog::backdrop { background: #04070ccc; backdrop-filter: blur(3px); }
   main table { table-layout: fixed; }
   main td, main th { overflow-wrap: anywhere; white-space: normal; }
 }
+
+.source-panel { margin-top: 20px; }
+.source-panel .card { min-width: 0; overflow-wrap: anywhere; }
+.source-picker { margin: 12px 0; }
+.source-picker summary { cursor: pointer; }

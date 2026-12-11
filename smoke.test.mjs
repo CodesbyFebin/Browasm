@@ -81,9 +81,27 @@ test('catalog, CRUD, notes, bookmarks, checksum and receipts', async () => {
     assert.equal(catalog.flagships.length, 50);
     assert.equal(new Set(catalog.templates.map(t => t.category)).size, 30);
     assert.ok(catalog.flagships.every(f => catalog.templates.some(t => t.id === f.template)), 'flagship without template');
+    assert.equal(catalog.sources.length, 12);
+    assert.equal(new Set(catalog.sources.map(source => source.id)).size, 12);
+    const pinned = catalog.sources.find(source => source.example);
+    const sourceIds = catalog.sources.map(source => source.id);
+    assert.equal((await fetch(srv.base + '/api/projects', json('POST', { ...config, sourceIds: ['unknown'] }))).status, 422);
+    const sourceDoc = await fetch(srv.base + '/source-docs/' + pinned.id + '.txt');
+    const fixture = await fetch(srv.base + '/source-examples/' + pinned.id + '/' + pinned.example.filename);
+    if (fs.existsSync(path.join(pinned.path, pinned.example.path))) {
+      assert.match(sourceDoc.headers.get('content-type'), /^text\/plain/);
+      assert.match(await sourceDoc.text(), new RegExp(pinned.name, 'i'));
+      assert.equal(fixture.headers.get('content-type'), 'application/wasm');
+      assert.equal(createHash('sha256').update(Buffer.from(await fixture.arrayBuffer())).digest('hex'), pinned.example.sha256);
+    } else {
+      assert.equal(sourceDoc.status, 404);
+      assert.equal(fixture.status, 404);
+    }
+    assert.equal((await fetch(srv.base + '/source-docs/not-a-source.txt')).status, 404);
+
 
     assert.equal((await fetch(srv.base + '/api/projects', json('POST', { ...config, template: 'nope' }))).status, 422);
-    const created = await fetch(srv.base + '/api/projects', json('POST', config));
+    const created = await fetch(srv.base + '/api/projects', json('POST', { ...config, sourceIds }));
     assert.equal(created.status, 201);
     const { id, updated: firstUpdated } = await created.json();
 
@@ -111,6 +129,8 @@ test('catalog, CRUD, notes, bookmarks, checksum and receipts', async () => {
     assert.equal(sha256, sha(canonical(content)), 'checksum does not match canonical content');
     assert.equal(content.id, id, 'checksum is not bound to the project id');
     assert.equal(content.notes, 'Saved note');
+    assert.deepEqual(content.sources.map(source => source.id), sourceIds);
+    assert.equal(content.sources.find(source => source.id === pinned.id).commit, pinned.commit);
     assert.equal(content.bookmarks.length, 1);
 
     // A second export with the same content must hash identically (key order stability).

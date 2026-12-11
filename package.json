@@ -8,8 +8,9 @@
   "scripts": {
     "start": "node start.mjs",
     "dev": "node --watch start.mjs",
-    "test": "node --test",
-    "check": "node --check start.mjs && node --check server.mjs && node --check public/app.js && node start.mjs --check-spec && node --test"
+    "test": "node --test smoke.test.mjs",
+    "check:sources": "node start.mjs --check-sources",
+    "check": "node --check start.mjs && node --check server.mjs && node --check public/app.js && node start.mjs --check-spec && npm test"
   },
   "engines": {
     "node": ">=22.13.0"

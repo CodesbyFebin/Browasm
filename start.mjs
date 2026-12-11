@@ -10,8 +10,54 @@ if (major < 22 || (major === 22 && minor < 13)) {
 const command = process.argv[2];
 if (command === '--write-spec' || command === '--check-spec') {
   await generateSpec(command === '--check-spec');
+} else if (command === '--check-sources') {
+  await checkSources();
 } else {
   await import('./server.mjs');
+}
+
+async function checkSources() {
+  const { existsSync, readFileSync } = await import('node:fs');
+  const { fileURLToPath } = await import('node:url');
+  const { execFileSync } = await import('node:child_process');
+  const { createHash } = await import('node:crypto');
+  const root = fileURLToPath(new URL('.', import.meta.url));
+  const sources = JSON.parse(readFileSync(new URL('public/catalog.json', import.meta.url))).sources;
+  const git = (...args) => execFileSync('git', args, {cwd:root, encoding:'utf8'}).trim();
+  const index = new Map(git('ls-files', '--stage', 'vendor').split('\n').filter(Boolean).map(line => {
+    const [entry, path] = line.split('\t');
+    return [path, entry.split(' ')];
+  }));
+
+  for (const source of sources) {
+    const [mode, revision] = index.get(source.path) || [];
+    if (mode !== '160000' || revision !== source.commit ||
+        git('config', '-f', '.gitmodules', '--get', `submodule.${source.id}.path`) !== source.path ||
+        git('config', '-f', '.gitmodules', '--get', `submodule.${source.id}.url`) !== source.repository) {
+      throw new Error(`Invalid source pin for ${source.name}`);
+    }
+    if (!existsSync(new URL(source.path + '/.git', import.meta.url))) {
+      throw new Error(`Missing ${source.name} checkout. Run git submodule update --init.`);
+    }
+    if (git('-C', source.path, 'rev-parse', 'HEAD') !== source.commit ||
+        git('-C', source.path, 'status', '--short', '--untracked-files=no')) {
+      throw new Error(`Source checkout differs from the archive revision: ${source.name}`);
+    }
+    for (const path of [source.readme, source.buildFile, ...source.licenses]) {
+      if (!existsSync(new URL(`${source.path}/${path}`, import.meta.url))) throw new Error(`Missing ${source.name} source file: ${path}`);
+    }
+    if (!source.example) continue;
+    const example = source.example;
+    const bytes = readFileSync(new URL(`${source.path}/${example.path}`, import.meta.url));
+    if (createHash('sha256').update(bytes).digest('hex') !== example.sha256) throw new Error(`Modified example: ${source.name}`);
+    const module = new WebAssembly.Module(bytes);
+    if (WebAssembly.Module.imports(module).length) throw new Error(`Unexpected host imports: ${source.name}`);
+    const args = example.operandType === 'i64' ? example.arguments.map(value => BigInt(value)) : example.arguments;
+    if (String(new WebAssembly.Instance(module).exports[example.export](...args)) !== example.result) {
+      throw new Error(`Unexpected example result: ${source.name}`);
+    }
+  }
+  console.log(`Verified ${sources.length} pinned sources and ${sources.filter(source => source.example).length} WASM examples.`);
 }
 
 async function generateSpec(checkOnly) {
@@ -26,6 +72,7 @@ async function generateSpec(checkOnly) {
     'server.mjs':'SQLite schema, migration, domain logic and HTTP route table',
     'package.json':'Node engines and npm entry points',
     '.nvmrc':'Default development Node major',
+    '.gitmodules':'Upstream source repositories at archived revisions',
     '.env.example':'Local runtime configuration examples',
     '.gitignore':'Ignore local databases and environment overrides',
     'LICENSE':'MIT license',
@@ -130,6 +177,7 @@ async function generateSpec(checkOnly) {
     },
     stack:{
       runtime:pkg.engines.node, dependencies:Object.keys(pkg.dependencies ?? {}), moduleSystem:pkg.type, fileMap,
+      gitSubmodules:catalog.sources.map(({path, repository, commit}) => ({path, repository, commit})),
     },
     domains:[
       {id:'factory', owns:['Templates','Flagship mapping','Projects','Notes','Bookmarks','Browser previews','Exports','Component selections','WASM lab']},
@@ -149,7 +197,7 @@ async function generateSpec(checkOnly) {
     },
     catalog:{
       counts:{templates:catalog.templates.length, categories:new Set(catalog.templates.map(template => template.category)).size,
-        flagships:catalog.flagships.length, components:catalog.extensions.length, models:catalog.models.length, presets:catalog.presets.length},
+        flagships:catalog.flagships.length, components:catalog.extensions.length, models:catalog.models.length, presets:catalog.presets.length, upstreamSources:catalog.sources.length},
       templateFields:[...new Set(catalog.templates.flatMap(Object.keys))],
     },
     capabilityStates:{
@@ -162,7 +210,7 @@ async function generateSpec(checkOnly) {
     nonGoals:['Ship a browser engine','Generate native installers','Run processes or containers','Manage a live cluster','Bundle or execute language models','Provide a VPN','Handle wallets or payments','Host multiple users'],
   };
   const sizes = [views.length, routeSpec.length, tables.length, acceptance.length, Object.keys(fileMap).length];
-  if (sizes.join(',') !== '15,38,10,9,15') throw new Error('Unexpected blueprint counts: ' + sizes.join(', '));
+  if (sizes.join(',') !== '15,38,10,9,16') throw new Error('Unexpected blueprint counts: ' + sizes.join(', '));
   const generated = JSON.stringify(spec, null, 2) + '\n';
   if (!checkOnly) writeFileSync(output, generated);
   else if (read('spec/browasm-spec.json') !== generated) throw new Error('Blueprint is stale. Run node start.mjs --write-spec.');

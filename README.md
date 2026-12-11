@@ -29,6 +29,31 @@ There is nothing to install: no dependencies, no build step, no bundler. `public
 The three prototypes were React single-file artefacts driven by local state. Here every one of those
 functions is backed by a real HTTP API and SQLite, in vanilla ES modules, with no React or Tailwind.
 
+## Upstream source kit
+
+Browasm pins the exact upstream Git revisions identified by the twelve WebAssembly ZIPs.
+The source trees live under `vendor/` as Git submodules. The catalog records each archive's
+SHA-256 and file count. Upstream licenses stay with the source trees.
+
+```bash
+git submodule update --init --depth 1 --jobs 4
+npm run check:sources
+```
+
+- The Component Store lists all twelve source projects. Open a local README, build entry point,
+  pinned upstream tree, or license.
+- In Builder Studio, attach upstream sources to a project. A project export includes their
+  commits and archive checksums in the canonical export checksum.
+- The WASM Lab runs the pinned wasm-bindgen addition module and Fibonacci modules from Wasm3
+  and Wasmer. Their bytes are checked against the source catalog before serving. They run in the
+  browser's WebAssembly engine.
+- Native runtimes, complete browser guest applications, and framework builds use their upstream
+  toolchains. Run those builds separately following each source's README. Initialize nested
+  submodules only when an upstream build requires them.
+
+The source check verifies every pin, a clean tracked checkout, the documented entry points and
+licenses, and the three module results. The usual Browasm tests can run before fetching submodules.
+
 ## Real, simulated, and absent
 
 Stated plainly, because the prototypes blurred this line and the merge does not.
