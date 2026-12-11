@@ -1,59 +1,425 @@
+import { call, download, escapeHTML, payload } from './ui.js';
+import { defaultRuntime, runtimeKinds, runtimeTargets, showLab, showRuntime } from './runtime.js';
+import { showChat } from './chat.js';
 
-const el = id => document.getElementById(id);
-const view = el('view');
-const toast = el('toast');
-const catalog = await fetch('/catalog.json').then(r => r.json());
-const templates = catalog.templates;
-const escapeHTML = x => String(x).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const call = async (route,opts={}) => {const r=await fetch('/api/'+route,opts);const data=await r.json();if(!r.ok)throw Error(data.error||'API error');return data};
-const payload = (method,obj) => ({method,headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)});
-let cfg={name:'My Browasm Browser',template:'nova',theme:'dark',accent:'#72e6c4',notes:true,bookmarks:true};
-let projectId=null;
-function notify(message){toast.textContent=message;toast.classList.add('visible');setTimeout(()=>toast.classList.remove('visible'),3000)}
-function download(name,obj){const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));const anchor=document.createElement('a');anchor.href=url;anchor.download=name;anchor.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
-function safeURL(){const u=new URL(el('url').value);if(u.protocol!=='https:'||u.username||u.password)throw Error('Enter an HTTPS URL without credentials');return u.href}
-function navigate(section){document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('active',b.dataset.view===section));view.onclick=null;({catalog:library,flagship:()=>library(true),builder:studio,lab:wasmLab,projects:projects})[section]()}
-function library(flag=false){
-  const flags=catalog.flagships.map(f=>{const found=templates.find(t=>t.name.toLowerCase()===f.name.toLowerCase())||templates.find(t=>t.name.toLowerCase().includes(f.name.toLowerCase())||f.name.toLowerCase().includes(t.name.toLowerCase()));return {...f,template:found?.id||null}});
-  const source=flag?flags:templates;
-  const categories=[...new Set(templates.map(t=>t.category))].sort();
-  view.innerHTML='<span class="kicker">BROWASM ECOSYSTEM</span><h1>'+(flag?'Premium flagship collection':'Browser template library')+'</h1><p class="lead">'+(flag?'50 premium concepts awaiting individual integrations.':'105 browser configurations across 30 categories. Customize, save and export your own edition.')+'</p><div class="stats"><div class="stat"><b>105</b><small>Templates</small></div><div class="stat"><b>30</b><small>Categories</small></div><div class="stat"><b>50</b><small>Flagships</small></div><div class="stat"><b>WASM</b><small>Real execution</small></div></div><div class="toolbar"><input id="search" type="search" placeholder="Search templates" aria-label="Search templates"><select id="category"><option value="">All categories</option>'+(!flag?categories.map(c=>'<option>'+escapeHTML(c)+'</option>').join(''):'')+'</select><span class="template-count" id="count"></span></div><div id="cards" class="grid"></div>';
-  if(flag)el('category').hidden=true;
-  function draw(){
-    const q=el('search').value.toLowerCase(),cat=el('category').value;
-    const filtered=source.filter(t=>(t.name+' '+(t.category||'')).toLowerCase().includes(q)&&(!cat||t.category===cat));
-    el('count').textContent=filtered.length+' shown';
-    el('cards').innerHTML=filtered.map(t=>'<div class="card"><small>'+escapeHTML(t.category||'FLAGSHIP')+'</small><h3>'+escapeHTML(t.name)+'</h3><p>'+escapeHTML(t.tagline||'Premium browser concept')+'</p><button class="primary" data-pick="'+escapeHTML(flag?t.template||'':t.id)+'" '+(flag&&!t.template?'disabled':'')+'>Customize</button></div>').join('')||'<p>No matching templates.</p>';
-  }
-  el('search').oninput=draw;el('category').onchange=draw;draw();
-  el('cards').onclick=e=>{const b=e.target.closest('[data-pick]');if(!b||!b.dataset.pick)return;const t=templates.find(t=>t.id===b.dataset.pick);cfg={...cfg,name:t.name,template:t.id};projectId=null;navigate('builder')};
+const view = document.getElementById('view');
+const toast = document.getElementById('toast');
+const navigation = document.querySelector('aside');
+let toastTimer;
+let catalog;
+let editor = {id:null, config:{name:'My Browasm Browser', template:'nova', theme:'dark', accent:'#72e6c4', notes:true, bookmarks:true}};
+
+function notify(message) {
+  toast.textContent = message;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 3000);
 }
-function readForm(){return {name:el('name').value,template:el('template').value,theme:el('theme').value,accent:el('accent').value,notes:el('notesEnabled').checked,bookmarks:el('marksEnabled').checked}}
-function studio(){
-  view.innerHTML='<span class="kicker">BROWSER ENGINEERING</span><h1>Builder studio</h1><p class="lead">Build a configuration, preview HTTPS pages using a sandboxed iframe, and store your projects in SQLite. This does not run an independent browser engine.</p><div class="studio"><section class="panel"><h2>Browser configuration</h2><label>Name <input maxlength="100" id="name"></label><label>Template <select id="template">'+templates.map(t=>'<option value="'+escapeHTML(t.id)+'">'+escapeHTML(t.name)+'</option>').join('')+'</select></label><label>Theme <select id="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label><label>Accent <input type="color" id="accent"></label><label><input type="checkbox" id="notesEnabled"> Project notes</label><label><input type="checkbox" id="marksEnabled"> Bookmarks</label><div class="workspace-tools"><button class="primary" id="save">Save build</button><button id="duplicate">Save as new</button></div><h3>Current configuration</h3><pre class="code" id="config"></pre></section><section class="panel preview"><h2 id="brand">Browser preview</h2><div class="toolbar"><input id="url" type="url" placeholder="https://example.org"><button id="preview">Preview</button><button id="open">Open tab</button></div><p class="muted">Many websites block framing. External navigation remains available.</p><iframe title="Sandboxed page preview" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe><div id="extras"></div></section></div>';
-  el('name').value=cfg.name;el('template').value=cfg.template;el('theme').value=cfg.theme;el('accent').value=cfg.accent;el('notesEnabled').checked=cfg.notes;el('marksEnabled').checked=cfg.bookmarks;
-  async function refreshExtras(){
-    const target=el('extras');target.innerHTML=(cfg.notes?'<h3>Notes</h3><textarea id="memo" aria-label="Project notes"></textarea><button id="saveNotes">Save notes</button>':'')+(cfg.bookmarks?'<h3>Bookmarks</h3><button id="addMark">Save URL</button><div id="marks"></div>':'');
-    if(cfg.notes){if(projectId){try{el('memo').value=(await call('projects/'+projectId+'/notes')).content}catch(e){notify(e.message)}}el('saveNotes').onclick=async()=>{if(!projectId)return notify('Save the project first');try{await call('projects/'+projectId+'/notes',payload('PUT',{content:el('memo').value}));notify('Notes saved')}catch(e){notify(e.message)}}}
-    if(cfg.bookmarks){el('addMark').onclick=async()=>{if(!projectId)return notify('Save the project first');try{await call('projects/'+projectId+'/bookmarks',payload('POST',{url:safeURL(),title:cfg.name}));await renderMarks()}catch(e){notify(e.message)}};await renderMarks()}
+
+function openProject(row) {
+  editor = {id:row.id, config:row.config};
+  navigate('builder');
+}
+
+function navigate(section) {
+  for (const button of navigation.querySelectorAll('button')) {
+    const active = button.dataset.view === section;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
   }
-  async function renderMarks(){if(!el('marks')||!projectId)return;const rows=await call('projects/'+projectId+'/bookmarks');el('marks').innerHTML=rows.map(r=>'<p><a href="'+escapeHTML(r.url)+'" rel="noopener noreferrer" target="_blank">'+escapeHTML(r.title)+'</a> <button data-remove="'+r.id+'">Remove</button></p>').join('');el('marks').onclick=async e=>{const b=e.target.closest('[data-remove]');if(!b)return;try{await call('projects/'+projectId+'/bookmarks/'+b.dataset.remove,{method:'DELETE'});renderMarks()}catch(e){notify(e.message)}}}
-  function update(){cfg=readForm();el('brand').textContent=cfg.name||'Browser preview';el('brand').style.color=cfg.accent;el('config').textContent=JSON.stringify(cfg,null,2);el('save').textContent=projectId?'Update build':'Save build';refreshExtras()}
-  ['name','template','theme','accent','notesEnabled','marksEnabled'].forEach(k=>el(k).onchange=update);
-  el('preview').onclick=()=>{try{document.querySelector('iframe').src=safeURL()}catch(e){notify(e.message)}};
-  el('open').onclick=()=>{try{window.open(safeURL(),'_blank','noopener,noreferrer')}catch(e){notify(e.message)}};
-  async function save(newBuild){try{const options=payload(projectId&&!newBuild?'PUT':'POST',readForm());const row=await call('projects'+(projectId&&!newBuild?'/'+projectId:''),options);projectId=row.id;notify('Saved in SQLite');el('save').textContent='Update build';await refreshExtras()}catch(e){notify(e.message)}}
-  el('save').onclick=()=>save(false);el('duplicate').onclick=()=>save(true);
+  const screens = {
+    catalog:() => library(false),
+    flagship:() => library(true),
+    components,
+    builder:studio,
+    projects,
+    runtime:() => showRuntime(view, {notify, navigate, openProject}),
+    lab:() => showLab(view, notify),
+    chat:() => showChat(view, catalog, notify)
+  };
+  screens[section]();
+}
+
+function library(flagship) {
+  const templates = catalog.templates;
+  const source = flagship ? catalog.flagships.map(flag => templates.find(template => template.id === flag.template)) : templates;
+  const categories = [...new Set(source.map(template => template.category))].sort();
+  view.innerHTML = `
+    <h1>${flagship ? 'Premium flagship collection' : 'Browser template library'}</h1>
+    <p class="lead">${source.length} browser concepts across ${categories.length} categories. Choose a template to customize and save a project.</p>
+    <div class="toolbar">
+      <label>Search templates <input id="search" type="search"></label>
+      <label>Category <select id="category"><option value="">All categories</option>${categories.map(category => `<option>${escapeHTML(category)}</option>`).join('')}</select></label>
+      <span class="template-count" id="count" role="status"></span>
+    </div>
+    <div id="cards" class="grid"></div>`;
+  const search = view.querySelector('#search');
+  const category = view.querySelector('#category');
+  const count = view.querySelector('#count');
+  const cards = view.querySelector('#cards');
+  function draw() {
+    const query = search.value.trim().toLowerCase();
+    const filtered = source.filter(template => (!category.value || template.category === category.value) &&
+      [template.name, template.category, template.tagline, ...(template.features ?? [])].join(' ').toLowerCase().includes(query));
+    count.textContent = filtered.length + ' shown';
+    cards.innerHTML = filtered.map(template => `
+      <section class="card">
+        <small>${escapeHTML(template.category)}</small>
+        <h2>${escapeHTML(template.name)}</h2>
+        <p>${escapeHTML(template.tagline)}</p>
+        ${template.summary ? `<details><summary>Concept details</summary><p>${escapeHTML(template.summary)}</p>
+          <ul>${template.features.map(feature => `<li>${escapeHTML(feature)}</li>`).join('')}</ul>
+          <p class="muted">Suggested layout: ${escapeHTML(template.layout)}</p></details>` : ''}
+        <button class="primary" data-pick="${escapeHTML(template.id)}">Customize</button>
+      </section>`).join('') || '<p>No matching templates.</p>';
+  }
+  search.oninput = category.onchange = draw;
+  cards.onclick = event => {
+    const id = event.target.closest('[data-pick]')?.dataset.pick;
+    const template = source.find(item => item.id === id);
+    if (!template) return;
+    editor = {id:null, config:{...editor.config, name:template.name, template:id, accent:template.accent, layout:template.layout}};
+    navigate('builder');
+  };
+  draw();
+}
+
+function components() {
+  const categories = [...new Set(catalog.components.map(item => item.category))].sort();
+  view.innerHTML = `
+    <h1>Component catalog</h1>
+    <p class="lead">Explore engine, theme, and extension concepts from the Factory prototype. Descriptions show proposed capabilities.</p>
+    <div class="toolbar">
+      <label>Search components <input id="component-search" type="search"></label>
+      <label>Category <select id="component-category"><option value="">All categories</option>${categories.map(category => `<option>${escapeHTML(category)}</option>`).join('')}</select></label>
+    </div>
+    <div class="grid" id="component-cards"></div>`;
+  const search = view.querySelector('#component-search');
+  const category = view.querySelector('#component-category');
+  const cards = view.querySelector('#component-cards');
+  function draw() {
+    const query = search.value.trim().toLowerCase();
+    cards.innerHTML = catalog.components
+      .filter(item => (!category.value || item.category === category.value) && (item.name + ' ' + item.summary).toLowerCase().includes(query))
+      .map(item => `<section class="card"><small>${escapeHTML(item.category)}</small><h2>${escapeHTML(item.name)}</h2><p>${escapeHTML(item.summary)}</p></section>`)
+      .join('') || '<p>No matching components.</p>';
+  }
+  search.oninput = category.onchange = draw;
+  draw();
+}
+
+function safeURL(value) {
+  let url;
+  try {url = new URL(value)} catch {throw new Error('Enter an HTTPS URL without credentials')}
+  if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Enter an HTTPS URL without credentials');
+  return url.href;
+}
+
+function studio() {
+  const draft = editor;
+  const kinds = Object.entries(runtimeKinds).map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+  const targets = Object.entries(runtimeTargets).map(([value, label]) => `<option value="${value}">${label}</option>`).join('');
+  view.innerHTML = `
+    <h1>Builder studio</h1>
+    <p class="lead">Customize a project, preview an HTTPS page, and save a workload plan for export.</p>
+    <div class="studio">
+      <form class="panel" id="build-form">
+        <h2>Browser configuration</h2>
+        <label>Name <input name="name" maxlength="100" required></label>
+        <label>Template <select name="template">${catalog.templates.map(template =>
+          `<option value="${escapeHTML(template.id)}">${escapeHTML(template.name)}</option>`).join('')}</select></label>
+        <label>Theme <select name="theme"><option value="dark">Dark</option><option value="light">Light</option></select></label>
+        <label>Accent <input name="accent" type="color"></label>
+        <label>Preview layout <select name="layout"><option value="">Default</option><option>Vertical</option><option>Tabs Top</option><option>Floating</option></select></label>
+        <label><input name="notes" type="checkbox"> Project notes</label>
+        <label><input name="bookmarks" type="checkbox"> Bookmarks</label>
+        <label><input name="plan" type="checkbox"> Include a runtime plan</label>
+        <fieldset id="runtime-fields">
+          <legend>Workload plan</legend>
+          <label>Runtime <select name="kind">${kinds}</select></label>
+          <label>Target <select name="target">${targets}</select></label>
+          <div class="resource-fields">
+            <label>CPU cores <input name="cpu" type="number" required min="1" max="64"></label>
+            <label>Memory (MiB) <input name="memory" type="number" required min="64" max="65536"></label>
+            <label>Replicas <input name="replicas" type="number" required min="1" max="100"></label>
+          </div>
+        </fieldset>
+        <div class="workspace-tools">
+          <button class="primary" id="save">Save build</button>
+          <button type="submit" id="duplicate">Save as new</button>
+        </div>
+        <h3>Current configuration</h3><pre class="code" id="config"></pre>
+      </form>
+      <section class="panel preview">
+        <div id="preview-shell">
+          <h2 id="brand">Browser preview</h2>
+          <div class="toolbar">
+            <label>HTTPS address <input id="url" type="url" placeholder="https://example.org"></label>
+            <button id="preview">Preview</button><button id="open">Open tab</button>
+          </div>
+          <p class="muted">Some websites block iframe previews. Use Open tab for those sites.</p>
+          <iframe title="Sandboxed page preview" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <section id="notes-panel">
+          <h3>Notes</h3>
+          <textarea id="memo" maxlength="16000" aria-label="Project notes"></textarea>
+          <button id="saveNotes">Save notes</button>
+        </section>
+        <section id="marks-panel">
+          <h3>Bookmarks</h3>
+          <button id="addMark">Save URL</button>
+          <div id="marks"></div>
+        </section>
+      </section>
+    </div>`;
+
+  const select = id => view.querySelector('#' + id);
+  const form = select('build-form');
+  const fields = form.elements;
+  const saveButton = select('save');
+  const duplicateButton = select('duplicate');
+  const name = select('brand');
+  const preview = select('preview-shell');
+  const configuration = select('config');
+  const memo = select('memo');
+  const saveNotes = select('saveNotes');
+  const marks = select('marks');
+  const addMark = select('addMark');
+  const notesPanel = select('notes-panel');
+  const marksPanel = select('marks-panel');
+  const runtimeFields = select('runtime-fields');
+  const url = select('url');
+  const frame = view.querySelector('iframe');
+
+  const active = () => form.isConnected && editor === draft;
+  const alertCurrent = message => {if (active()) notify(message)};
+  const projectPath = id => 'projects/' + id;
+  let bookmarkRequest = 0;
+
+  for (const key of ['name', 'template', 'theme', 'accent']) fields.namedItem(key).value = draft.config[key];
+  fields.layout.value = draft.config.layout ?? '';
+  fields.notes.checked = draft.config.notes;
+  fields.bookmarks.checked = draft.config.bookmarks;
+  fields.plan.checked = !!draft.config.runtime;
+  for (const [key, value] of Object.entries(draft.config.runtime ?? defaultRuntime)) fields.namedItem(key).value = value;
+
+  function readConfig() {
+    const config = {
+      name:fields.namedItem('name').value, template:fields.template.value, theme:fields.theme.value,
+      accent:fields.accent.value, notes:fields.notes.checked, bookmarks:fields.bookmarks.checked
+    };
+    if (fields.layout.value) config.layout = fields.layout.value;
+    if (fields.plan.checked) {
+      config.runtime = {kind:fields.kind.value, target:fields.target.value, cpu:fields.cpu.valueAsNumber,
+        memory:fields.memory.valueAsNumber, replicas:fields.replicas.valueAsNumber};
+    }
+    return config;
+  }
+
+  function update() {
+    draft.config = readConfig();
+    name.textContent = draft.config.name || 'Browser preview';
+    name.style.color = draft.config.accent;
+    preview.classList.toggle('light', draft.config.theme === 'light');
+    preview.dataset.layout = fields.layout.value;
+    configuration.textContent = JSON.stringify(draft.config, null, 2);
+    runtimeFields.hidden = runtimeFields.disabled = !fields.plan.checked;
+    notesPanel.hidden = !draft.config.notes;
+    marksPanel.hidden = !draft.config.bookmarks;
+    saveButton.textContent = draft.id ? 'Update build' : 'Save build';
+    saveButton.disabled = duplicateButton.disabled = !!draft.saving;
+  }
+
+  async function loadNotes() {
+    const id = draft.id;
+    memo.value = draft.note ?? '';
+    if (!id || draft.note !== undefined) return;
+    saveNotes.disabled = true;
+    try {
+      const {content} = await call(projectPath(id) + '/notes');
+      if (draft.id === id && draft.note === undefined) {
+        draft.note = content;
+        if (active()) memo.value = content;
+      }
+    } catch (error) {
+      alertCurrent(error.message);
+    } finally {
+      saveNotes.disabled = false;
+    }
+  }
+
+  async function loadBookmarks() {
+    const request = ++bookmarkRequest;
+    const id = draft.id;
+    if (!id) {
+      marks.replaceChildren();
+      return;
+    }
+    try {
+      const rows = await call(projectPath(id) + '/bookmarks');
+      if (!active() || request !== bookmarkRequest || draft.id !== id) return;
+      marks.innerHTML = rows.map(row => `<p><a href="${escapeHTML(row.url)}" rel="noopener noreferrer" target="_blank">${escapeHTML(row.title)}</a>
+        <button data-remove="${escapeHTML(row.id)}">Remove</button></p>`).join('');
+    } catch (error) {
+      alertCurrent(error.message);
+    }
+  }
+
+  form.oninput = update;
+  form.addEventListener('projectchange', () => {
+    update();
+    marks.replaceChildren();
+    void loadNotes();
+    void loadBookmarks();
+  });
+  memo.oninput = () => {draft.note = memo.value};
+  select('preview').onclick = () => {
+    try {frame.src = safeURL(url.value)} catch (error) {notify(error.message)}
+  };
+  select('open').onclick = () => {
+    try {window.open(safeURL(url.value), '_blank', 'noopener,noreferrer')} catch (error) {notify(error.message)}
+  };
+  saveNotes.onclick = async () => {
+    if (!draft.id) return notify('Save the project first');
+    saveNotes.disabled = true;
+    try {
+      await call(projectPath(draft.id) + '/notes', payload('PUT', {content:memo.value}));
+      alertCurrent('Notes saved');
+    } catch (error) {
+      alertCurrent(error.message);
+    } finally {
+      saveNotes.disabled = false;
+    }
+  };
+  addMark.onclick = async () => {
+    if (!draft.id) return notify('Save the project first');
+    addMark.disabled = true;
+    try {
+      await call(projectPath(draft.id) + '/bookmarks', payload('POST', {url:safeURL(url.value), title:draft.config.name}));
+      if (active()) await loadBookmarks();
+    } catch (error) {
+      alertCurrent(error.message);
+    } finally {
+      addMark.disabled = false;
+    }
+  };
+  marks.onclick = async event => {
+    const button = event.target.closest('[data-remove]');
+    if (!button || !draft.id) return;
+    button.disabled = true;
+    try {
+      await call(projectPath(draft.id) + '/bookmarks/' + button.dataset.remove, {method:'DELETE'});
+      if (active()) await loadBookmarks();
+    } catch (error) {
+      alertCurrent(error.message);
+    } finally {
+      button.disabled = false;
+    }
+  };
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (draft.saving) return;
+    const priorId = draft.id;
+    const id = event.submitter === duplicateButton ? null : priorId;
+    draft.saving = true;
+    update();
+    try {
+      const row = await call(id ? projectPath(id) : 'projects', payload(id ? 'PUT' : 'POST', draft.config));
+      if (editor !== draft || draft.id !== priorId) return;
+      draft.id = row.id;
+      if (priorId && row.id !== priorId) draft.note = undefined;
+      if (row.id !== priorId) view.querySelector('#build-form')?.dispatchEvent(new Event('projectchange'));
+      alertCurrent('Saved in SQLite');
+    } catch (error) {
+      alertCurrent(error.message);
+    } finally {
+      draft.saving = false;
+      if (active()) update();
+      else if (editor === draft) view.querySelector('#build-form')?.dispatchEvent(new Event('input'));
+    }
+  };
+
   update();
+  void loadNotes();
+  void loadBookmarks();
 }
-function wasmLab(){
-  view.innerHTML='<span class="kicker">REAL WEBASSEMBLY</span><h1>WASM runtime lab</h1><p class="lead">Execute a compiled WebAssembly i32 addition function in your browser.</p><section class="panel"><div class="toolbar"><input id="x" type="number" value="20" aria-label="First integer"><input id="y" type="number" value="22" aria-label="Second integer"><button class="primary" id="run">Execute WASM</button></div><pre class="code" id="output">Ready.</pre></section>';
-  el('run').onclick=async()=>{try{const bytes=Uint8Array.from([0,97,115,109,1,0,0,0,1,7,1,96,2,127,127,1,127,3,2,1,0,7,7,1,3,97,100,100,0,0,10,9,1,7,0,32,0,32,1,106,11]);const {instance}=await WebAssembly.instantiate(bytes);const x=Number(el('x').value),y=Number(el('y').value);if(!Number.isInteger(x)||!Number.isInteger(y))throw Error('Enter integers');el('output').textContent=JSON.stringify({engine:'WebAssembly',result:instance.exports.add(x,y),moduleBytes:bytes.length},null,2)}catch(e){notify(e.message)}};
+
+function projects() {
+  view.innerHTML = '<h1>Saved builds</h1><p class="lead">Reopen or export projects stored in SQLite.</p><div id="saved" class="grid"><p>Loading projects…</p></div>';
+  const list = view.querySelector('#saved');
+
+  async function load() {
+    try {
+      const rows = await call('projects');
+      if (!list.isConnected) return;
+      list.innerHTML = rows.map(row => `
+        <section class="card">
+          <small>${escapeHTML(row.config.template)}</small>
+          <h2>${escapeHTML(row.config.name)}</h2>
+          <p>${escapeHTML(row.updated)}</p>
+          <div class="actions" data-project="${escapeHTML(row.id)}">
+            <button class="primary" data-action="edit">Edit</button>
+            <button data-action="export">Export</button>
+            <button data-action="delete">Delete</button>
+          </div>
+        </section>`).join('') || '<p>No saved projects. Create one in Builder Studio.</p>';
+      list.onclick = async event => {
+        const button = event.target.closest('[data-action]');
+        if (!button) return;
+        const id = button.parentElement.dataset.project;
+        switch (button.dataset.action) {
+          case 'edit':
+            openProject(rows.find(row => row.id === id));
+            break;
+          case 'export':
+            try {
+              download('browasm-' + id + '.json', await call('projects/' + id + '/export'));
+              if (list.isConnected) notify('Export downloaded');
+            } catch (error) {
+              if (list.isConnected) notify(error.message);
+            }
+            break;
+          case 'delete':
+            if (!confirm('Delete this project?')) return;
+            button.disabled = true;
+            try {
+              await call('projects/' + id, {method:'DELETE'});
+              if (editor.id === id) {
+                editor.id = null;
+                delete editor.note;
+                view.querySelector('#build-form')?.dispatchEvent(new Event('projectchange'));
+              }
+              if (list.isConnected) await load();
+            } catch (error) {
+              if (list.isConnected) notify(error.message);
+              button.disabled = false;
+            }
+            break;
+        }
+      };
+    } catch (error) {
+      if (list.isConnected) list.textContent = error.message;
+    }
+  }
+
+  void load();
 }
-async function projects(){
-  try{const rows=await call('projects');view.innerHTML='<span class="kicker">LOCAL STORAGE</span><h1>Saved builds</h1><p class="lead">All projects, notes and bookmarks are stored in local SQLite.</p><div class="grid">'+rows.map(r=>'<section class="card"><small>'+escapeHTML(r.config.template)+'</small><h3>'+escapeHTML(r.config.name)+'</h3><p>'+escapeHTML(r.updated)+'</p><div class="actions"><button class="primary" data-load="'+r.id+'">Edit</button><button data-export="'+r.id+'">Export</button><button data-delete="'+r.id+'">Delete</button></div></section>').join('')+'</div>'+(!rows.length?'<div class="empty">No saved projects. Create one in Builder Studio.</div>':'');
-  view.onclick=async e=>{const b=e.target.closest('[data-load],[data-export],[data-delete]');if(!b)return;const d=b.dataset;try{if(d.load){const row=rows.find(r=>r.id===d.load);projectId=row.id;cfg=row.config;navigate('builder')}if(d.export){download('browasm-'+d.export+'.json',await call('projects/'+d.export+'/export'));notify('Export downloaded')}if(d.delete&&confirm('Delete this project?')){await call('projects/'+d.delete,{method:'DELETE'});projects()}}catch(err){notify(err.message)}};
-  }catch(e){notify(e.message)}
+
+async function start() {
+  try {
+    const response = await fetch('/catalog.json');
+    if (!response.ok) throw new Error('The template catalog could not be loaded');
+    catalog = await response.json();
+    navigation.onclick = event => {
+      const section = event.target.closest('[data-view]')?.dataset.view;
+      if (section) navigate(section);
+    };
+    navigate('catalog');
+  } catch (error) {
+    view.textContent = error.message;
+  }
 }
-document.querySelector('aside').onclick=e=>{const b=e.target.closest('[data-view]');if(b)navigate(b.dataset.view)};
-navigate('catalog');
+
+void start();
