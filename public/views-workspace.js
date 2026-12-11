@@ -33,7 +33,7 @@ because of the built-in node:sqlite.
           <tr><td><b>Multi-VM control</b></td><td class="muted">Bundled local WASM execution and recorded lifecycle for other workloads</td></tr>
           <tr><td><b>Kubernetes</b></td><td class="muted">Deployment YAML generated from workloads</td></tr>
           <tr><td><b>Provenance</b></td><td class="muted">Hash-chained receipts for every write</td></tr>
-          <tr><td><b>Chat workspace</b></td><td class="muted">Persisted conversations with optional loopback Ollama inference</td></tr>
+          <tr><td><b>Chat workspace</b></td><td class="muted">Persisted conversations with optional hosted Z.ai or loopback Ollama inference</td></tr>
           <tr><td><b>Agent jobs and releases</b></td><td class="muted">Fixed local checks and checksummed release records</td></tr>
           <tr><td><b>Full-stack lab</b></td><td class="muted">Read-only API tester, whitelisted SQLite rows, and sanitized request logs</td></tr>
           <tr><td><b>Analytics, Team, and Settings</b></td><td class="muted">SQL summaries, local roster records, and persistent preferences</td></tr>
@@ -109,6 +109,7 @@ because of the built-in node:sqlite.
             <td>Built-in checks, SQL reports, local records, and bounded diagnostic reads.</td></tr>
           <tr><td>Release records</td><td><span class="badge ok">real · local record</span></td>
             <td>Saved project checksums and sizes. Hosting and deployments are absent.</td></tr>
+          <tr><td>Opt-in hosted Z.ai chat</td><td><span class="badge ok">real when configured</span></td><td>The hosted provider receives recent turns and generates the reply.</td></tr>
           <tr><td>Opt-in Ollama chat</td><td><span class="badge ok">real when configured</span></td><td>Loopback service generates the reply.</td></tr>
           <tr><td>Default chat replies</td><td><span class="badge warn">stub</span></td>
             <td>Deterministic local text that says it is not model output</td></tr>

@@ -1,4 +1,5 @@
 import { configureInference, infer } from './local-inference.mjs';
+import { configureZai, zaiInfer } from './zai-inference.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,9 +13,27 @@ const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 const startedAt = Date.now();
 let inference;
-try { inference = configureInference(process.env); }
+let ollama;
+try {
+  // Precedence: z-ai SDK (real hosted LLM) → Ollama (local) → none (stub).
+  // Whichever resolves first is the active backend; the others are ignored.
+  inference = configureZai(process.env);
+  if (process.env.BROWASM_ZAI_MODEL) {
+    console.warn('BROWASM_ZAI_MODEL is ignored: `z-ai chat` has no --model flag, so the provider chooses the model.');
+  }
+  if (!inference) ollama = configureInference(process.env);
+}
 catch (error) { console.error(error.message); process.exit(1); }
 const pendingInference = new Set();
+
+/** A single descriptor used by /api/health and the chat reply payloads. */
+const inferenceMode = inference
+  // The provider chooses the model and `z-ai chat` has no --model flag, so nothing is
+  // assumed here: each turn records whatever the response reports.
+  ? { provider: 'zai', mode: 'zai', model: null, modelSource: 'provider' }
+  : ollama
+    ? { provider: 'ollama', mode: 'ollama', model: ollama.model }
+    : { provider: 'stub', mode: 'stub', model: null };
 
 /* ------------------------------------------------------------------ database */
 
@@ -410,7 +429,7 @@ const uuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 /* --- meta --- */
 route('GET', '/api/health', () => ({
   status: 'ok', runtimeVersion: '2.1.0',
-  inference: inference ? { mode: 'ollama', model: inference.model } : { mode: 'stub' },
+  inference: inferenceMode,
   uptime: Math.round((Date.now() - startedAt) / 1000),
   templates: catalog.templates.length, flagships: catalog.flagships.length, version: 3,
 }));
@@ -585,7 +604,8 @@ async function prepareChatTurn({ body, params: { id } }) {
   const content = text(body.content, 'Message', 8000).trim();
   if (!content) fail(422, 'Message is empty');
   const row = chat(id);
-  if (!inference) return { content, answer: stubReply(content, row.model), row, mode: 'stub', model: row.model };
+  // No backend configured: deterministic stub that says it is not a model.
+  if (!inference && !ollama) return { content, answer: stubReply(content, row.model), row, ...inferenceMode };
   if (pendingInference.has(id)) fail(409, 'This conversation already has a pending reply');
   const prior = db.prepare(`SELECT role,content FROM messages WHERE chat_id=? AND role IN ('user','assistant')
     ORDER BY created DESC, rowid DESC LIMIT 12`).all(id).reverse();
@@ -593,8 +613,11 @@ async function prepareChatTurn({ body, params: { id } }) {
   messages.push({ role: 'user', content });
   pendingInference.add(id);
   try {
-    const answer = await infer(inference, messages);
-    return { content, answer, row, mode: 'ollama', model: inference.model };
+    // Primary: z-ai SDK (hosted GLM). Secondary: Ollama (loopback).
+    const turn = inference
+      ? await zaiInfer(inference, messages)
+      : { content: await infer(ollama, messages), model: ollama.model };
+    return { content, answer: turn.content, row, ...inferenceMode, model: turn.model };
   } catch (error) {
     fail(502, error.message);
   } finally { pendingInference.delete(id); }

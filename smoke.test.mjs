@@ -15,7 +15,9 @@ import { DatabaseSync } from 'node:sqlite';
 /** Boot a server on port 0 and read the real port from its startup line. */
 async function boot(env = {}) {
   const child = spawn(process.execPath, ['start.mjs'], {
-    env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BROWASM_DB: ':memory:', ...env },
+    // z-ai stays off by default so the stub path is hermetic; a test that
+    // wants the hosted backend passes BROWASM_ZAI=1 in env to opt in.
+    env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BROWASM_DB: ':memory:', BROWASM_ZAI: '0', ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let stdout = '';
@@ -559,7 +561,7 @@ test('configured inference uses the loopback model and records replies only on s
     srv = await boot({ BROWASM_OLLAMA_MODEL:'test-model', BROWASM_OLLAMA_PORT:String(model.address().port) });
     const req = (path, options) => fetch(srv.base + '/api/' + path, options);
     const get = path => req(path).then(response => response.json());
-    assert.deepEqual((await get('health')).inference, { mode:'ollama', model:'test-model' });
+    assert.deepEqual((await get('health')).inference, { provider:'ollama', mode:'ollama', model:'test-model' });
     const chat = await req('chats', json('POST', { title:'Live chat' })).then(response => response.json());
     const path = `chats/${chat.id}/messages`;
     const pending = req(path, json('POST', { content:'First prompt' }));
@@ -587,6 +589,114 @@ test('configured inference uses the loopback model and records replies only on s
     release();
     if (srv) await srv.stop();
     await new Promise(resolve => model.close(resolve));
+  }
+});
+
+test('configured Z.ai records provider provenance and removes reply files', {
+  skip: process.platform === 'win32' ? 'fixture uses a POSIX launcher' : false,
+}, async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browasm-zai-fixture-'));
+  fs.writeFileSync(path.join(dir, 'z-ai'), `#!/usr/bin/env node
+const fs = require('node:fs');
+const args = process.argv.slice(2);
+if (args.includes('--model')) process.exit(3);
+const prompt = args[args.indexOf('--prompt') + 1];
+if (prompt === 'time out') {
+  process.on('SIGTERM', () => {});
+  setInterval(() => {}, 1000);
+} else if (prompt === 'fail') {
+  console.error('private provider detail');
+  process.exitCode = 2;
+} else {
+  const result = { choices: [{ message: { content: 'Fixture reply' } }] };
+  if (prompt === 'with model') result.model = 'glm-observed';
+  fs.writeFileSync(args[args.indexOf('--output') + 1], JSON.stringify(result));
+}
+`, { mode: 0o700 });
+  const env = {
+    PATH: dir + path.delimiter + process.env.PATH,
+    TMPDIR: dir,
+    BROWASM_ZAI_MODEL: 'ignored-legacy-model',
+  };
+  let srv;
+  try {
+    srv = await boot({ ...env, BROWASM_ZAI: '' });
+    const health = () => fetch(srv.base + '/api/health').then(r => r.json());
+    assert.equal((await health()).inference.mode, 'stub');
+    await srv.stop();
+    srv = await boot({ ...env, BROWASM_ZAI: '1', BROWASM_ZAI_TIMEOUT_MS: '800' });
+    assert.deepEqual((await health()).inference, {
+      provider: 'zai', mode: 'zai', model: null, modelSource: 'provider',
+    });
+    const chat = await fetch(srv.base + '/api/chats', json('POST', { title: 'Fixture turn' })).then(r => r.json());
+    assert.ok(chat.id);
+    const endpoint = srv.base + '/api/chats/' + chat.id + '/messages';
+    for (const [content, model] of [['with model', 'glm-observed'], ['without model', null]]) {
+      const response = await fetch(endpoint, json('POST', { content }));
+      assert.equal(response.status, 201);
+      const turn = await response.json();
+      assert.equal(turn.messages.at(-1).model, model);
+      assert.equal(turn.messages.at(-1).provider, 'zai');
+      assert.deepEqual(fs.readdirSync(dir), ['z-ai']);
+    }
+    const receiptsBefore = await fetch(srv.base + '/api/receipts').then(r => r.json());
+    for (const [content, expected] of [['fail', 'Z-AI CLI failed to complete the turn'], ['time out', 'Z-AI inference timed out']]) {
+      const response = await fetch(endpoint, json('POST', { content }));
+      assert.equal(response.status, 502);
+      assert.equal((await response.json()).error, expected);
+      assert.deepEqual(fs.readdirSync(dir), ['z-ai']);
+    }
+    assert.equal((await fetch(endpoint).then(r => r.json())).length, 4);
+    assert.deepEqual(await fetch(srv.base + '/api/receipts').then(r => r.json()), receiptsBefore);
+  } finally {
+    await srv?.stop();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the container health probe works with the deployment Host and API token', async () => {
+  for (const origins of ['', 'https://browasm.example']) {
+    for (const token of ['', 'fixture-token']) {
+      const env = { BROWASM_ORIGINS: origins, BROWASM_API_TOKEN: token };
+      const srv = await boot(env);
+      try {
+        const probe = spawnSync(process.execPath, ['healthcheck.mjs'], {
+          env: { ...process.env, ...env, PORT: String(srv.port) },
+          encoding: 'utf8', timeout: 5000,
+        });
+        assert.equal(probe.status, 0, probe.stderr);
+      } finally {
+        await srv.stop();
+      }
+    }
+  }
+});
+
+test('the z-ai SDK backend serves real replies when enabled and the CLI is present', { concurrency: false }, async t => {
+  if (process.env.BROWASM_TEST_LIVE_ZAI !== '1') {
+    t.skip('set BROWASM_TEST_LIVE_ZAI=1 with a configured CLI to run hosted inference');
+    return;
+  }
+  let zaiBin;
+  try { zaiBin = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['z-ai'], { encoding: 'utf8' }).stdout.trim().split(/\r?\n/)[0]; }
+  catch { zaiBin = ''; }
+  assert.ok(zaiBin, 'z-ai CLI is required for the opted-in live test');
+
+  const srv = await boot({ BROWASM_ZAI: '1', BROWASM_ZAI_TIMEOUT_MS: '60000' });
+  try {
+    const health = await fetch(srv.base + '/api/health').then(r => r.json());
+    assert.equal(health.inference.provider, 'zai');
+    assert.equal(health.inference.mode, 'zai');
+    const chat = await fetch(srv.base + '/api/chats', json('POST', { title: 'Live z-ai', model: 'qwen2.5-1.5b' })).then(r => r.json());
+    const turn = await fetch(srv.base + `/api/chats/${chat.id}/messages`, json('POST', { content: 'Reply with exactly: ZAI_LIVE' }));
+    assert.equal(turn.status, 201, 'a real backend should return 201, not 502');
+    const body = await turn.json();
+    assert.equal(body.mode, 'zai');
+    assert.equal(body.messages[1].provider, 'zai');
+    assert.ok(body.messages[1].content.trim().length > 0, 'the reply must be a real, non-empty string');
+    assert.doesNotMatch(body.messages[1].content, /stub responder/i, 'a real backend must not emit the stub disclaimer');
+  } finally {
+    await srv.stop();
   }
 });
 

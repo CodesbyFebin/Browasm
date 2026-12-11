@@ -9,14 +9,18 @@ export async function viewChat(visible, refresh) {
   if (!S.chatId && chats.length) S.chatId = chats[0].id;
   const active = chats.find(c => c.id === S.chatId) || null;
   const models = S.catalog.models;
-  const live = S.inference?.mode === 'ollama';
+  const mode = S.inference?.mode || 'stub';
+  const live = mode === 'ollama' || mode === 'zai';
 
   view.innerHTML = `
     <div class="kicker">AI workspace</div>
     <h1>Chat workspace</h1>
-    <p class="lead">${live
-      ? `<span class="badge ok">Ollama configured</span> Sends turns to the loopback model <strong>${esc(S.inference.model)}</strong>.`
-      : '<span class="badge warn">Stub</span> Replies are labeled deterministic examples.'}
+    <p class="lead">${mode === 'zai'
+      ? `<span class="badge ok">Hosted Z.ai</span> Sends your prompt and recent conversation to Z.ai.
+         Each reply shows the model when the provider reports it.`
+      : mode === 'ollama'
+        ? `<span class="badge ok">Ollama configured</span> Sends turns to the loopback model <strong>${esc(S.inference.model)}</strong>.`
+        : '<span class="badge warn">Stub</span> Replies are labeled deterministic examples.'}
       Conversations persist in SQLite.</p>
 
     <div class="chat-shell">
@@ -25,7 +29,7 @@ export async function viewChat(visible, refresh) {
         <div class="chat-list" id="c-list">
           ${chats.length ? chats.map(c => `
             <button data-chat="${esc(c.id)}" class="${c.id === S.chatId ? 'active' : ''}">
-              <b>${esc(c.title)}</b><br><span class="muted mono">${esc(live ? S.inference.model : c.model)}</span>
+              <b>${esc(c.title)}</b><br><span class="muted mono">${esc(live ? (S.inference.model || mode) : c.model)}</span>
             </button>`).join('') : '<p class="muted" style="padding:8px">No conversations yet.</p>'}
         </div>
       </div>
@@ -71,7 +75,10 @@ export async function viewChat(visible, refresh) {
   if (!visible()) return;
   el('c-messages').innerHTML = messages.length
     ? messages.map(m => `<div class="msg ${m.role === 'user' ? 'user' : 'assistant'}">
-        <span class="who">${m.role === 'user' ? 'You' : m.provider === 'ollama' ? 'Ollama · ' + esc(m.model) : 'Stub responder'}</span>${esc(m.content)}</div>`).join('')
+        <span class="who">${m.role === 'user' ? 'You'
+          : m.provider === 'zai' ? 'z-ai · ' + esc(m.model || 'model unreported')
+          : m.provider === 'ollama' ? 'Ollama · ' + esc(m.model)
+          : 'Stub responder'}</span>${esc(m.content)}</div>`).join('')
     : '<div class="empty">No messages yet. Say something.</div>';
   el('c-messages').scrollTop = el('c-messages').scrollHeight;
 
@@ -80,7 +87,7 @@ export async function viewChat(visible, refresh) {
     if (!content) return;
     el('c-send').disabled = true;
     try {
-      await api('chats/' + active.id + '/messages', { ...send('POST', { content }), signal: AbortSignal.timeout(65_000) });
+      await api('chats/' + active.id + '/messages', { ...send('POST', { content }), signal: AbortSignal.timeout(125_000) });
       if (!visible()) return;
       el('c-input').value = '';
       await refresh();
@@ -115,6 +122,7 @@ export async function viewChat(visible, refresh) {
 export async function viewModels(visible, refresh) {
   const settings = await api('settings');
   if (!visible()) return;
+  const mode = S.inference?.mode || 'stub';
   const models = S.catalog.models;
   view.innerHTML = `
     <div class="kicker">AI workspace</div>
@@ -122,7 +130,9 @@ export async function viewModels(visible, refresh) {
     <p class="lead">Models WebLLM can run in a browser through WebGPU. None of the weights ship with this
     repository; selecting a model records the choice and is used as the default for new conversations.</p>
     <div class="note"><b>WebGPU inference is absent.</b> These are references and no weights ship with Browasm.
-      ${S.inference?.mode === 'ollama' ? 'Chat uses the separately configured Ollama model.' : 'With no local model configured, chat uses a labeled stub.'}</div>
+      ${mode === 'zai' ? 'Chat is served by the hosted z-ai model through the SDK.'
+        : mode === 'ollama' ? 'Chat uses the separately configured Ollama model.'
+        : 'With no backend configured, chat uses a labeled stub.'}</div>
     <div class="grid cols">
       ${models.map(m => `
         <div class="card">
