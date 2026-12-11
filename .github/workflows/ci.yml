@@ -1,4 +1,4 @@
-name: Browasm CI
+name: Browasm unified CI
 on:
   push:
     branches: [main]
@@ -9,8 +9,9 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node: ['22','24']
+        node: ['22', '24']
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

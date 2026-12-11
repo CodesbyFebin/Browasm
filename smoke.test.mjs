@@ -1,92 +1,327 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import {spawn} from 'node:child_process';
-import {createHash} from 'node:crypto';
-import {once} from 'node:events';
-import {mkdtemp, rm} from 'node:fs/promises';
-import {tmpdir} from 'node:os';
-import {join} from 'node:path';
-async function boot(port,env={}){const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:String(port),HOST:'127.0.0.1',BROWASM_DB:':memory:',...env},stdio:'ignore'});for(let i=0;i<100;i++){try{const r=await fetch('http://127.0.0.1:'+port+'/api/health');if(r.ok)return child}catch{}await new Promise(r=>setTimeout(r,40))}child.kill();throw Error('boot failed')}
-const j=(method,body)=>({method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-test('catalog, SQLite projects, CRUD, notes, bookmarks, checksum and validation',async()=>{
-const port=44321,server=await boot(port),base='http://127.0.0.1:'+port;
-try{
-const catalog=await fetch(base+'/api/catalog').then(r=>r.json());
-assert.equal(catalog.templates.length,105);assert.equal(catalog.flagships.length,50);
-assert.equal(new Set(catalog.templates.map(x=>x.category)).size,30);
-assert.equal(catalog.templates.filter(t => t.summary && t.features.length > 0).length, 105);
-assert.ok(catalog.flagships.every(f => catalog.templates.some(t => t.id === f.template)));
-assert.equal(catalog.components.length, 40);
-const cfg={name:'Test',template:'nova',theme:'dark',accent:'#123456',notes:true,bookmarks:true};
-assert.equal((await fetch(base+'/api/projects',j('POST',{...cfg,template:'unknown'}))).status,422);
-assert.equal((await fetch(base+'/api/projects',{...j('POST',cfg),headers:{...j('POST',cfg).headers,Origin:'https://malicious.test'}})).status,403);
-const r=await fetch(base+'/api/projects',j('POST',cfg));assert.equal(r.status,201);
-const id=(await r.json()).id;
-assert.equal((await fetch(base+'/api/projects').then(r=>r.json())).length,1);
-assert.equal((await fetch(base+'/api/projects/'+id,j('PUT',{...cfg,name:'Edited'}))).status,200);
-assert.equal((await fetch(base+'/api/projects/'+id+'/notes',j('PUT',{content:'Saved note'}))).status,200);
-assert.equal((await fetch(base+'/api/projects/'+id+'/notes').then(r=>r.json())).content,'Saved note');
-assert.equal((await fetch(base+'/api/projects/'+id+'/bookmarks',j('POST',{title:'No',url:'javascript:alert(1)'}))).status,422);
-assert.equal((await fetch(base+'/api/projects/'+id+'/bookmarks',j('POST',{title:'Example',url:'https://example.org'}))).status,201);
-const bookmark=(await fetch(base+'/api/projects/'+id+'/bookmarks').then(r=>r.json()))[0];
-const exported=await fetch(base+'/api/projects/'+id+'/export').then(r=>r.json());
-const {sha256,...content}=exported;assert.equal(sha256,createHash('sha256').update(JSON.stringify(content)).digest('hex'));
-assert.equal(content.notes,'Saved note');assert.equal(content.bookmarks.length,1);
-assert.equal((await fetch(base+'/api/projects/'+id+'/bookmarks/'+bookmark.id,{method:'DELETE'})).status,200);
-assert.equal((await fetch(base+'/api/projects/'+id,{method:'DELETE'})).status,200);
-assert.equal((await fetch(base+'/api/projects/'+id)).status,404);
-}finally{server.kill()}
-});
-test('optional API token gate',async()=>{const port=44322,server=await boot(port,{BROWASM_API_TOKEN:'test-only-token'});try{const base='http://127.0.0.1:'+port;assert.equal((await fetch(base+'/api/projects')).status,401);assert.equal((await fetch(base+'/api/projects',{headers:{Authorization:'Bearer test-only-token'}})).status,200)}finally{server.kill()}});
-test('real WebAssembly arithmetic',async()=>{const b=Uint8Array.from([0,97,115,109,1,0,0,0,1,7,1,96,2,127,127,1,127,3,2,1,0,7,7,1,3,97,100,100,0,0,10,9,1,7,0,32,0,32,1,106,11]);const {instance}=await WebAssembly.instantiate(b);assert.equal(instance.exports.add(20,22),42)});
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import net from 'node:net';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
 
-test('unified workspace preserves existing config shape and persists plans and chats', async () => {
-  const dir = await mkdtemp(join(tmpdir(), 'browasm-test-'));
-  const BROWASM_DB = join(dir, 'browasm.db');
-  const base = 'http://127.0.0.1:44323';
-  let server;
-  async function stop() {
-    if (server?.exitCode !== null || server.signalCode !== null) return;
-    const exited = once(server, 'exit');
-    server.kill();
-    await exited;
+/* ------------------------------------------------------------------ harness */
+
+/** Boot a server on port 0 and read the real port from its startup line. */
+async function boot(env = {}) {
+  const child = spawn(process.execPath, ['start.mjs'], {
+    env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BROWASM_DB: ':memory:', ...env },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', d => { stdout += d; });
+  child.stderr.on('data', d => { stderr += d; });
+
+  const deadline = Date.now() + 8000;
+  let port = null;
+  while (Date.now() < deadline && port === null) {
+    const match = stdout.match(/runtime on http:\/\/127\.0\.0\.1:(\d+)/);
+    if (match) port = Number(match[1]);
+    else if (child.exitCode !== null) break;
+    else await new Promise(r => setTimeout(r, 25));
   }
+  if (port === null) {
+    child.kill();
+    throw new Error(`server did not start. stdout=${stdout.trim()} stderr=${stderr.trim()}`);
+  }
+  const stopped = new Promise(resolve => child.once('exit', resolve));
+  return {
+    base: `http://127.0.0.1:${port}`,
+    port,
+    stderr: () => stderr,
+    async stop() {
+      if (child.exitCode === null) child.kill('SIGTERM');
+      await stopped;
+    },
+  };
+}
+
+const json = (method, body, headers = {}) => ({
+  method, headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body ?? {}),
+});
+
+function canonical(value) {
+  if (Array.isArray(value)) return '[' + value.map(canonical).join(',') + ']';
+  if (value && typeof value === 'object') {
+    return '{' + Object.keys(value).sort().map(k => JSON.stringify(k) + ':' + canonical(value[k])).join(',') + '}';
+  }
+  return JSON.stringify(value ?? null);
+}
+const sha = text => createHash('sha256').update(text, 'utf8').digest('hex');
+
+/** Raw request, because fetch rewrites the Host header. */
+function raw(port, lines) {
+  return new Promise(resolve => {
+    const socket = net.connect(port, '127.0.0.1', () => socket.write(lines.join('\r\n') + '\r\n\r\n'));
+    let data = '';
+    socket.on('data', chunk => { data += chunk; });
+    socket.on('end', () => resolve(data));
+    socket.setTimeout(2000, () => { socket.destroy(); resolve(data); });
+  });
+}
+
+const config = { name: 'Test build', template: 'nova', theme: 'dark', accent: '#123456' };
+
+/* ------------------------------------------------------------------ tests */
+
+test('catalog, CRUD, notes, bookmarks, checksum and receipts', async () => {
+  const srv = await boot();
   try {
-    server = await boot(44323, {BROWASM_DB});
-    const config = {name:'Plan', template:'nova', theme:'dark', accent:'#123456', notes:true, bookmarks:true};
-    const created = await fetch(base + '/api/projects', j('POST', config));
+    const catalog = await fetch(srv.base + '/api/catalog').then(r => r.json());
+    assert.equal(catalog.templates.length, 105);
+    assert.equal(catalog.flagships.length, 50);
+    assert.equal(new Set(catalog.templates.map(t => t.category)).size, 30);
+    assert.ok(catalog.flagships.every(f => catalog.templates.some(t => t.id === f.template)), 'flagship without template');
+
+    assert.equal((await fetch(srv.base + '/api/projects', json('POST', { ...config, template: 'nope' }))).status, 422);
+    const created = await fetch(srv.base + '/api/projects', json('POST', config));
     assert.equal(created.status, 201);
-    const row = await created.json();
-    assert.deepEqual(row.config, config);
-    const path = base + '/api/projects/' + row.id;
-    const runtime = {kind:'wasm', target:'kubernetes', cpu:2, memory:1024, replicas:3};
-    assert.equal((await fetch(path, j('PUT', {...config, runtime:{...runtime, cpu:0}}))).status, 422);
-    assert.equal((await fetch(path, j('PUT', {...config, layout:'Floating', runtime}))).status, 200);
+    const { id, updated: firstUpdated } = await created.json();
 
-    const {models, prompts} = await fetch(base + '/api/catalog').then(response => response.json());
-    assert.equal(models.length, 8);
-    assert.equal(prompts.length, 12);
-    const chatBody = {model:models[0].id, prompt:prompts[0].prompt, template:prompts[0].id};
-    assert.equal((await fetch(base + '/api/chats', j('POST', {...chatBody, model:'unknown'}))).status, 422);
-    const chatResponse = await fetch(base + '/api/chats', j('POST', chatBody));
-    assert.equal(chatResponse.status, 201);
-    const chat = await chatResponse.json();
-    assert.equal(chat.messages[1].content, prompts[0].demo);
-    const chatPath = base + '/api/chats/' + chat.id;
-    const replies = await Promise.all(['Follow-up one', 'Follow-up two'].map(prompt => fetch(chatPath, j('POST', {prompt}))));
-    assert.deepEqual(replies.map(response => response.status), [200, 200]);
+    const edited = await fetch(srv.base + '/api/projects/' + id, json('PUT', { ...config, name: 'Edited' }));
+    assert.equal(edited.status, 200);
+    const { updated: editedUpdated } = await edited.json();
+    assert.ok(editedUpdated > firstUpdated);
+    assert.equal((await fetch(srv.base + '/api/projects/' + id + '/notes', json('PUT', { content: 'Saved note' }))).status, 200);
+    assert.equal(await fetch(srv.base + '/api/projects/' + id + '/notes').then(r => r.json()).then(j => j.content), 'Saved note');
 
-    await stop();
-    server = await boot(44323, {BROWASM_DB});
-    const {sha256, ...exported} = await fetch(path + '/export').then(response => response.json());
-    assert.deepEqual(exported.config, {...config, layout:'Floating', runtime});
-    assert.equal(sha256, createHash('sha256').update(JSON.stringify(exported)).digest('hex'));
-    assert.equal((await fetch(chatPath).then(response => response.json())).messages.length, 6);
-    assert.equal((await fetch(base + '/api/chats').then(response => response.json()))[0].id, chat.id);
-    assert.equal((await fetch(chatPath, {method:'DELETE'})).status, 200);
-    assert.equal((await fetch(chatPath)).status, 404);
+    const afterNote = await fetch(srv.base + '/api/projects/' + id).then(r => r.json());
+    assert.ok(afterNote.updated > editedUpdated, 'notes write did not bump updated');
+
+    assert.equal((await fetch(srv.base + '/api/projects/' + id + '/bookmarks', json('POST', { url: 'javascript:alert(1)' }))).status, 422);
+    assert.equal((await fetch(srv.base + '/api/projects/' + id + '/bookmarks', json('POST', { url: 'https://user:pw@example.org' }))).status, 422);
+    const mark = await fetch(srv.base + '/api/projects/' + id + '/bookmarks', json('POST', { url: 'https://example.org', title: 'Example' }));
+    assert.equal(mark.status, 201);
+    const bookmark = await mark.json();
+    assert.equal(bookmark.title, 'Example');
+    const afterBookmark = await fetch(srv.base + '/api/projects/' + id).then(r => r.json());
+    assert.ok(afterBookmark.updated > afterNote.updated, 'bookmark write did not bump updated');
+
+    const exported = await fetch(srv.base + '/api/projects/' + id + '/export').then(r => r.json());
+    const { sha256, ...content } = exported;
+    assert.equal(sha256, sha(canonical(content)), 'checksum does not match canonical content');
+    assert.equal(content.id, id, 'checksum is not bound to the project id');
+    assert.equal(content.notes, 'Saved note');
+    assert.equal(content.bookmarks.length, 1);
+
+    // A second export with the same content must hash identically (key order stability).
+    const again = await fetch(srv.base + '/api/projects/' + id + '/export').then(r => r.json());
+    assert.equal(again.sha256, sha256);
+
+    const chain = await fetch(srv.base + '/api/receipts/verify').then(r => r.json());
+    assert.equal(chain.ok, true);
+    assert.ok(chain.links >= 4, 'expected a receipt per write, saw ' + chain.links);
+
+    assert.equal((await fetch(srv.base + '/api/projects/' + id + '/bookmarks/' + bookmark.id, { method: 'DELETE' })).status, 200);
+    assert.equal((await fetch(srv.base + '/api/projects/' + id, { method: 'DELETE' })).status, 200);
+    assert.equal((await fetch(srv.base + '/api/projects/' + id)).status, 404);
   } finally {
-    await stop();
-    await rm(dir, {recursive:true, force:true});
+    await srv.stop();
+  }
+});
+
+test('host allowlist blocks rebinding, origin check blocks cross-site writes', async () => {
+  const srv = await boot();
+  try {
+    const body = JSON.stringify(config);
+    const rebound = await raw(srv.port, [
+      'POST /api/projects HTTP/1.1', 'Host: evil.example', 'Origin: http://evil.example',
+      'Content-Type: application/json', `Content-Length: ${Buffer.byteLength(body)}`,
+      'Connection: close', '', body,
+    ]);
+    assert.match(rebound, /^HTTP\/1\.1 421\b/, 'a foreign Host header must be refused');
+
+    const crossSite = await fetch(srv.base + '/api/projects', json('POST', config, { Origin: 'https://evil.example' }));
+    assert.equal(crossSite.status, 403);
+
+    const sameOrigin = await fetch(srv.base + '/api/projects', json('POST', config, { Origin: srv.base }));
+    assert.equal(sameOrigin.status, 201);
+
+    const head = await fetch(srv.base + '/', { method: 'HEAD' });
+    assert.equal(head.status, 200);
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('http hygiene: exact content type, no trailing route segments, method limits', async () => {
+  const srv = await boot();
+  try {
+    const created = await fetch(srv.base + '/api/projects', json('POST', config)).then(r => r.json());
+    const id = created.id;
+
+    const wrongType = await fetch(srv.base + '/api/projects', {
+      method: 'POST', headers: { 'Content-Type': 'application/jsonfoo' }, body: JSON.stringify(config),
+    });
+    assert.equal(wrongType.status, 415);
+
+    const empty = await fetch(srv.base + '/api/projects', { method: 'POST', headers: { 'Content-Type': 'application/json' } });
+    assert.equal(empty.status, 400);
+
+    const huge = await fetch(srv.base + '/api/projects', json('POST', { ...config, pad: 'x'.repeat(70000) }));
+    assert.equal(huge.status, 413);
+
+    const extra = '00000000-0000-0000-0000-000000000000';
+    assert.equal((await fetch(srv.base + `/api/projects/${id}/export/${extra}`)).status, 404);
+    assert.equal((await fetch(srv.base + `/api/projects/${id}/notes/${extra}`)).status, 404);
+    assert.equal((await fetch(srv.base + '/api/projects/not-a-uuid')).status, 404);
+    assert.equal((await fetch(srv.base + '/api/projects', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{}' })).status, 405);
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('workloads, manifests, extensions, chats and the self-test endpoint', async () => {
+  const srv = await boot();
+  try {
+    const created = await fetch(srv.base + '/api/workloads', json('POST', {
+      name: 'render node a', runtime: 'wasm', cpu: '1', memory: '512Mi', replicas: 2, command: 'serve --port 8080',
+    }));
+    assert.equal(created.status, 201);
+    const workload = await created.json();
+    assert.equal(workload.status, 'stopped');
+
+    const started = await fetch(srv.base + `/api/workloads/${workload.id}/start`, json('POST', {})).then(r => r.json());
+    assert.equal(started.status, 'running');
+    assert.equal((await fetch(srv.base + `/api/workloads/${workload.id}/nope`, json('POST', {}))).status, 404);
+
+    const manifests = await fetch(srv.base + '/api/manifests').then(r => r.json());
+    assert.equal(manifests.count, 1);
+    assert.match(manifests.yaml, /kind: Deployment/);
+    assert.match(manifests.yaml, /replicas: 2/);
+
+    const extensions = await fetch(srv.base + '/api/extensions').then(r => r.json());
+    assert.equal(extensions.length, 12);
+    assert.equal((await fetch(srv.base + '/api/extensions/vertical-tabs/install', json('POST', {}))).status, 200);
+    const after = await fetch(srv.base + '/api/extensions').then(r => r.json());
+    assert.equal(after.find(e => e.id === 'vertical-tabs').installed, true);
+
+    const chat = await fetch(srv.base + '/api/chats', json('POST', { title: 'Audit', model: 'qwen2.5-1.5b' })).then(r => r.json());
+    const reply = await fetch(srv.base + `/api/chats/${chat.id}/messages`, json('POST', { content: 'Summarise the notes.' }));
+    assert.equal(reply.status, 201);
+    const messages = (await reply.json()).messages;
+    assert.equal(messages.length, 2);
+    assert.equal(messages[0].role, 'user');
+    assert.match(messages[1].content, /stub responder/i, 'the reply must admit it is a stub');
+    assert.equal((await fetch(srv.base + `/api/chats/${chat.id}/messages`, json('POST', { content: '   ' }))).status, 422);
+
+    const preset = await fetch(srv.base + '/api/presets', json('POST', { name: 'Review', body: '{{input}}' })).then(r => r.json());
+    const changed = await fetch(srv.base + '/api/presets', json('POST', { id: preset.id, name: 'Review', body: 'Review {{input}}' }));
+    assert.equal(changed.status, 200);
+    assert.equal((await changed.json()).id, preset.id);
+
+    const self = await fetch(srv.base + '/api/selftest').then(r => r.json());
+    assert.equal(self.total, 9);
+    assert.equal(self.passed, self.total, 'self-test reported a failure: ' + JSON.stringify(self.results.filter(r => !r.pass)));
+
+    const stats = await fetch(srv.base + '/api/stats').then(r => r.json());
+    assert.equal(stats.chain.ok, true);
+    assert.equal(stats.counts.workloads, 1);
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('receipt chain detects tampering with an earlier row', async () => {
+  const dbPath = path.join(os.tmpdir(), `browasm-test-${Date.now()}.db`);
+  const srv = await boot({ BROWASM_DB: dbPath });
+  try {
+    for (const name of ['one', 'two', 'three']) {
+      await fetch(srv.base + '/api/projects', json('POST', { ...config, name }));
+    }
+    const before = await fetch(srv.base + '/api/receipts/verify').then(r => r.json());
+    assert.equal(before.ok, true);
+    assert.equal(before.links, 3);
+
+    await srv.stop();
+
+    const db = new DatabaseSync(dbPath);
+    db.prepare("UPDATE receipts SET action='project.tampered' WHERE seq=1").run();
+    db.close();
+
+    const reopened = await boot({ BROWASM_DB: dbPath });
+    try {
+      const after = await fetch(reopened.base + '/api/receipts/verify').then(r => r.json());
+      assert.equal(after.ok, false, 'tampering was not detected');
+      assert.equal(after.at, 1);
+    } finally {
+      await reopened.stop();
+    }
+  } finally {
+    await srv.stop().catch(() => {});
+    for (const suffix of ['', '-wal', '-shm']) {
+      try { fs.unlinkSync(dbPath + suffix); } catch {}
+    }
+  }
+});
+
+test('optional bearer token gate', async () => {
+  const srv = await boot({ BROWASM_API_TOKEN: 'test-only-token' });
+  try {
+    assert.equal((await fetch(srv.base + '/api/projects')).status, 401);
+    assert.equal((await fetch(srv.base + '/api/projects', { headers: { Authorization: 'Bearer wrong-token-xx' } })).status, 401);
+    assert.equal((await fetch(srv.base + '/api/projects', { headers: { Authorization: 'Bearer test-only-token' } })).status, 200);
+    assert.equal((await fetch(srv.base + '/')).status, 200, 'static files stay available');
+  } finally {
+    await srv.stop();
+  }
+});
+
+test('version guard runs before SQLite and upgrades existing databases without losing data', async () => {
+  const source = fs.readFileSync(new URL('./start.mjs', import.meta.url), 'utf8');
+  const guard = source.indexOf('process.exit(1)');
+  assert.ok(guard > 0 && guard < source.indexOf("await import('./server.mjs')"));
+  if (process.env.BROWASM_TEST_NODE20) {
+    const run = spawnSync(process.env.BROWASM_TEST_NODE20, ['start.mjs'], { encoding: 'utf8', timeout: 5000 });
+    assert.equal(run.status, 1);
+    assert.equal(run.stdout, '');
+    assert.match(run.stderr, /^Browasm requires Node 22\.13 or newer \(running 20\.\d+\.\d+\)\.\n$/);
+  }
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browasm-upgrade-'));
+  const dbPath = path.join(dir, 'legacy.db');
+  const id = '00000000-0000-0000-0000-000000000001';
+  const stamp = '2026-01-01T00:00:00.000Z';
+  const legacy = new DatabaseSync(dbPath);
+  legacy.exec(`CREATE TABLE projects(id TEXT PRIMARY KEY, config TEXT NOT NULL, updated TEXT NOT NULL);
+    CREATE TABLE project_notes(project_id TEXT PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE, content TEXT NOT NULL DEFAULT '');
+    CREATE TABLE project_bookmarks(id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE, url TEXT NOT NULL, title TEXT NOT NULL, created TEXT NOT NULL);
+    CREATE TABLE chats(id TEXT PRIMARY KEY, model TEXT NOT NULL, title TEXT NOT NULL, messages TEXT NOT NULL, updated TEXT NOT NULL);`);
+  legacy.prepare('INSERT INTO projects VALUES(?,?,?)').run(id, JSON.stringify(config), stamp);
+  legacy.prepare('INSERT INTO project_notes VALUES(?,?)').run(id, 'Legacy note');
+  legacy.prepare('INSERT INTO project_bookmarks VALUES(?,?,?,?,?)').run(id, id, 'https://example.org/', 'Legacy bookmark', stamp);
+  legacy.prepare('INSERT INTO chats VALUES(?,?,?,?,?)').run(id, 'legacy-model', 'Legacy chat', JSON.stringify([
+    { role:'user', content:'Original prompt' }, { role:'assistant', content:'Original demo message' },
+  ]), stamp);
+  legacy.close();
+  let srv;
+  try {
+    srv = await boot({ BROWASM_DB: dbPath });
+    const project = await fetch(srv.base + '/api/projects/' + id + '/export').then(r => r.json());
+    assert.equal(project.notes, 'Legacy note');
+    assert.equal(project.bookmarks[0].title, 'Legacy bookmark');
+    const messages = await fetch(srv.base + '/api/chats/' + id + '/messages').then(r => r.json());
+    assert.deepEqual(messages.map(message => message.content), ['Original prompt', 'Original demo message']);
+    await srv.stop();
+    srv = await boot({ BROWASM_DB: dbPath });
+    assert.equal((await fetch(srv.base + '/api/chats/' + id + '/messages').then(r => r.json())).length, 2);
+    assert.equal((await fetch(srv.base + '/api/projects/' + id, { method:'DELETE' })).status, 200);
+    const check = new DatabaseSync(dbPath);
+    try {
+      const row = check.prepare('SELECT (SELECT count(*) FROM project_notes) + (SELECT count(*) FROM project_bookmarks) AS orphans').get();
+      assert.equal(row.orphans, 0);
+    } finally { check.close(); }
+  } finally {
+    if (srv) await srv.stop();
+    fs.rmSync(dir, { recursive:true, force:true });
   }
 });

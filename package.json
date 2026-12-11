@@ -1,13 +1,15 @@
 {
-  "name": "browasm",
-  "version": "0.3.0",
+  "name": "browasm-unified",
+  "version": "1.0.0",
   "private": true,
+  "description": "Browasm unified runtime: template factory, WASM lab, runtime control, provenance receipts and an LLM workspace, in one dependency-free Node app.",
   "type": "module",
+  "license": "MIT",
   "scripts": {
-    "start": "node server.mjs",
-    "dev": "node --watch server.mjs",
+    "start": "node start.mjs",
+    "dev": "node --watch start.mjs",
     "test": "node --test",
-    "check": "node --check server.mjs && node --check public/app.js && node --check public/runtime.js && node --check public/chat.js && node --check public/ui.js && node --test"
+    "check": "node --check start.mjs && node --check server.mjs && node --check public/app.js && node start.mjs --check-spec && node --test"
   },
   "engines": {
     "node": ">=22.13.0"

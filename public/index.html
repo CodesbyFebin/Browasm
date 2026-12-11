@@ -1,31 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a0e19">
-  <title>Browasm — Browser Building Factory</title>
-  <meta name="description" content="Design and export browser projects, plan runtimes, and try WebAssembly and prompt templates locally.">
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0f18">
+<title>Browasm — unified runtime</title>
+<meta name="description" content="Browasm unified runtime: browser template factory, WASM lab, runtime control, provenance receipts and an LLM workspace in one local app.">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <header><div class="brand">◈ BROWASM</div><span class="subtitle">Browser Building Factory</span></header>
-  <main>
-    <aside aria-label="Workspace">
-      <div class="sidenav-heading">WORKSPACE</div>
-      <button data-view="catalog">Template library</button>
-      <button data-view="flagship">Flagship collection</button>
-      <button data-view="components">Component catalog</button>
-      <button data-view="builder">Builder studio</button>
-      <button data-view="projects">Saved builds</button>
-      <button data-view="runtime">Runtime control</button>
-      <button data-view="lab">WASM runtime lab</button>
-      <button data-view="chat">WebLLM studio</button>
-      <div class="sidebar-footer"><span class="dot"></span> Local workspace<br><small>SQLite storage</small></div>
-    </aside>
-    <article id="view"><p>Loading Browasm…</p></article>
-  </main>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="/app.js"></script>
+<div class="shell">
+  <nav class="side" aria-label="Sections">
+    <div class="brand">◈ BROWASM <span class="ver">v1.0</span></div>
+    <div id="nav"></div>
+    <div class="side-foot">
+      <span class="dot" id="health-dot"></span><span id="health-text">checking runtime…</span><br>
+      <small>SQLite · zero dependencies · local only</small>
+    </div>
+  </nav>
+
+  <div>
+    <div class="top">
+      <div class="crumbs" id="crumbs">Workspace / <b>Dashboard</b></div>
+      <div class="top-actions">
+        <button class="ghost tiny" id="open-palette" title="Command palette">⌘K</button>
+        <label class="muted" for="accent" style="display:flex;align-items:center;gap:6px">accent
+          <input type="color" id="accent" value="#72e6c4" style="width:34px;height:26px;padding:2px">
+        </label>
+        <button class="ghost tiny" id="theme-toggle" title="Switch theme">◐ theme</button>
+      </div>
+    </div>
+    <main id="view" aria-live="polite">
+      <p>Loading runtime…</p>
+    </main>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="dialog-head">
+    <h2 id="modal-title">Dialog</h2>
+    <span class="spacer"></span>
+    <button class="ghost tiny" id="modal-close" aria-label="Close dialog">Close</button>
+  </div>
+  <div class="dialog-body" id="modal-body"></div>
+</dialog>
+
+<dialog id="palette" aria-label="Command palette">
+  <input class="palette-input" id="palette-input" placeholder="Jump to a view, project or conversation…" aria-label="Command palette">
+  <div class="palette-list" id="palette-list"></div>
+</dialog>
+
+<script type="module" src="/app.js"></script>
 </body>
 </html>
