@@ -4,833 +4,2139 @@
       "id": "nova",
       "name": "Nova AI Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "AI assistant in every tab",
+      "summary": "Chat, summarise and create without leaving the page.",
+      "features": [
+        "AI chat panel",
+        "Prompt bar + history",
+        "Page summaries"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "pulse",
       "name": "Pulse Gaming Browser",
       "category": "Gaming",
-      "tagline": "Customizable Gaming browser specification"
+      "tagline": "Play without leaving the tab",
+      "summary": "Game library, live streams, RGB sync and FPS overlay.",
+      "features": [
+        "Game library",
+        "Live streams",
+        "FPS overlay"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "vault",
       "name": "Vault Privacy Browser",
       "category": "Privacy & Security",
-      "tagline": "Customizable Privacy & Security browser specification"
+      "tagline": "Zero telemetry, by construction",
+      "summary": "VPN, tracker blocking, onion routing and encrypted vault.",
+      "features": [
+        "VPN + onion routing",
+        "Tracker blocker",
+        "Password vault"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "forge",
       "name": "Forge Dev Browser",
       "category": "Dev & Code",
-      "tagline": "Customizable Dev & Code browser specification"
+      "tagline": "Built for people who ship",
+      "summary": "Editor, terminal, Git, WASM debugger in one shell.",
+      "features": [
+        "Code editor",
+        "Terminal + Git",
+        "WASM debugger"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "flow",
       "name": "Flow Minimal Browser",
       "category": "Productivity & Work",
-      "tagline": "Customizable Productivity & Work browser specification"
+      "tagline": "One tab. Full focus.",
+      "summary": "Focus timer, one task at a time and zen mode.",
+      "features": [
+        "Focus timer",
+        "Single task",
+        "Zen mode"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#eaf2ff"
     },
     {
       "id": "atlas",
       "name": "Atlas OS Browser",
       "category": "Productivity & Work",
-      "tagline": "Customizable Productivity & Work browser specification"
+      "tagline": "A whole OS in a tab",
+      "summary": "Desktop, files, apps, terminal and window manager.",
+      "features": [
+        "Desktop + windows",
+        "File manager",
+        "Terminal"
+      ],
+      "layout": "Floating",
+      "accent": "#ffb020"
     },
     {
       "id": "neon",
       "name": "Neon Creator Browser",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "Make, record, publish",
+      "summary": "Video timeline, thumbnail maker and upload queue.",
+      "features": [
+        "Video timeline",
+        "Thumbnail maker",
+        "Upload queue"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "edu",
       "name": "Edu Learn Browser",
       "category": "Education & Learning",
-      "tagline": "Customizable Education & Learning browser specification"
+      "tagline": "Classroom, notes & labs",
+      "summary": "Courses, flashcards, quizzes and progress tracking.",
+      "features": [
+        "Courses",
+        "Flashcards",
+        "Quizzes + progress"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "orbit",
       "name": "Orbit Web3 Browser",
       "category": "Crypto & Web3",
-      "tagline": "Customizable Crypto & Web3 browser specification"
+      "tagline": "Wallet, NFTs & dApps",
+      "summary": "Simulated wallet, NFT gallery, dApps and token swap — no real funds.",
+      "features": [
+        "Simulated wallet",
+        "NFT gallery",
+        "Token swap"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "apex",
       "name": "Apex Trading Browser",
       "category": "Trading & Investing",
-      "tagline": "Customizable Trading & Investing browser specification"
+      "tagline": "Trade at browser speed",
+      "summary": "Live mock candles, watchlist, order book and portfolio.",
+      "features": [
+        "Live mock chart",
+        "Order book",
+        "Buy / Sell"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "cart",
       "name": "Cart Smart Shopping Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Compare, coupon, checkout",
+      "summary": "Products, price compare, coupons and a working cart.",
+      "features": [
+        "Products + compare",
+        "Coupons",
+        "Working cart"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "wave",
       "name": "Wave Music Browser",
       "category": "Music & Audio",
-      "tagline": "Customizable Music & Audio browser specification"
+      "tagline": "Your sound, in the shell",
+      "summary": "Playlists, real player with progress, reorderable queue.",
+      "features": [
+        "Playlists",
+        "Player + progress",
+        "Queue"
+      ],
+      "layout": "Vertical",
+      "accent": "#ff4d8d"
     },
     {
       "id": "stream",
       "name": "Stream Video Browser",
       "category": "Video & Streaming",
-      "tagline": "Customizable Video & Streaming browser specification"
+      "tagline": "Watch, like, discuss",
+      "summary": "Video grid, watch page with likes and comments that post.",
+      "features": [
+        "Video grid",
+        "Watch page",
+        "Likes + comments"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "social",
       "name": "Social Connect Browser",
       "category": "Social & Community",
-      "tagline": "Customizable Social & Community browser specification"
+      "tagline": "Feed, stories, messages",
+      "summary": "Feed where likes, comments and shares update instantly.",
+      "features": [
+        "Live feed",
+        "Stories",
+        "Messages"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "scholar",
       "name": "Scholar Research Browser",
       "category": "Research & Science",
-      "tagline": "Customizable Research & Science browser specification"
+      "tagline": "Papers, citations, notes",
+      "summary": "Papers, citation generator, notes and PDF reader.",
+      "features": [
+        "Paper library",
+        "Citation generator",
+        "Notes + PDF"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "kidsafe",
       "name": "KidSafe Browser",
       "category": "Kids & Family",
-      "tagline": "Customizable Kids & Family browser specification"
+      "tagline": "Safe, playful, parent-approved",
+      "summary": "Kid profiles, parental controls, games and learning.",
+      "features": [
+        "Kid profiles",
+        "Parental controls",
+        "Games + learning"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "workhub",
       "name": "WorkHub Enterprise Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Docs, meetings, tasks",
+      "summary": "Docs, meetings, checkable tasks, calendar and team chat.",
+      "features": [
+        "Docs + tasks",
+        "Meetings",
+        "Team chat"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "news",
       "name": "Daily News Reader Browser",
       "category": "News & Reading",
-      "tagline": "Customizable News & Reading browser specification"
+      "tagline": "Headlines, minus the noise",
+      "summary": "Categories, bookmarks, read-later and dark reader mode.",
+      "features": [
+        "Category filters",
+        "Bookmarks",
+        "Reader mode"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#eaf2ff"
     },
     {
       "id": "wander",
       "name": "Wander Travel Browser",
       "category": "Travel & Maps",
-      "tagline": "Customizable Travel & Maps browser specification"
+      "tagline": "Plan the whole trip here",
+      "summary": "Destinations, hotel and flight search, itinerary builder.",
+      "features": [
+        "Destinations",
+        "Hotel / flight search",
+        "Itinerary builder"
+      ],
+      "layout": "Floating",
+      "accent": "#ffb020"
     },
     {
       "id": "swarm",
       "name": "Swarm Agent Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Five agents. One goal.",
+      "summary": "Researcher, Coder, Designer, Trader and Writer agents.",
+      "features": [
+        "5 live agents",
+        "Live log feed",
+        "Task queue"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "defi",
       "name": "DeFi Yield Browser",
       "category": "Crypto & Web3",
-      "tagline": "Customizable Crypto & Web3 browser specification"
+      "tagline": "Stake, lend and claim yield",
+      "summary": "Staking pools with live APY, lend/borrow and claims.",
+      "features": [
+        "Staking pools + APY",
+        "Lend / Borrow",
+        "Claim rewards"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "nft",
       "name": "NFT Marketplace Browser",
       "category": "Crypto & Web3",
-      "tagline": "Customizable Crypto & Web3 browser specification"
+      "tagline": "Collect, filter, buy",
+      "summary": "NFT grid with floor prices, collection filters, instant buys.",
+      "features": [
+        "NFT grid",
+        "Collection filter",
+        "Buy / Floor price"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "design",
       "name": "Design Studio Browser",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "Canvas, layers, colour",
+      "summary": "Canvas you can draw on, layers, colour picker and export.",
+      "features": [
+        "Canvas + layers",
+        "Colour picker",
+        "Export design"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     },
     {
       "id": "podcast",
       "name": "Podcast Studio Browser",
       "category": "Music & Audio",
-      "tagline": "Customizable Music & Audio browser specification"
+      "tagline": "Record, play, subscribe",
+      "summary": "Episodes, recorder timer, subscribe and working player.",
+      "features": [
+        "Episodes",
+        "Recorder timer",
+        "Subscribe + Play"
+      ],
+      "layout": "Vertical",
+      "accent": "#ffb020"
     },
     {
       "id": "bookverse",
       "name": "BookVerse Reader",
       "category": "News & Reading",
-      "tagline": "Customizable News & Reading browser specification"
+      "tagline": "Your ebook library",
+      "summary": "Ebook library, reading progress, highlights and notes.",
+      "features": [
+        "Ebook library",
+        "Reading progress",
+        "Highlights + notes"
+      ],
+      "layout": "Vertical",
+      "accent": "#ffb020"
     },
     {
       "id": "fitlife",
       "name": "FitLife Health Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Move, track, repeat",
+      "summary": "Workouts, calorie tracker, water counter and streak.",
+      "features": [
+        "Workouts",
+        "Calorie tracker",
+        "Water + streak"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "chef",
       "name": "Chef Recipe Browser",
       "category": "Food & Cooking",
-      "tagline": "Customizable Food & Cooking browser specification"
+      "tagline": "Cook, plan, shop",
+      "summary": "Recipes, weekly meal plan and grocery list.",
+      "features": [
+        "Recipes",
+        "Meal plan",
+        "Grocery list"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "estate",
       "name": "EstatePro Real Estate",
       "category": "Real Estate",
-      "tagline": "Customizable Real Estate browser specification"
+      "tagline": "Find home, run the numbers",
+      "summary": "Listings with price filter and mortgage calculator.",
+      "features": [
+        "Listings + price filter",
+        "Mortgage calculator",
+        "EMI sliders"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "career",
       "name": "CareerHub Jobs",
       "category": "Jobs & Career",
-      "tagline": "Customizable Jobs & Career browser specification"
+      "tagline": "Find the next role",
+      "summary": "Job list, filter by role, one-tap apply, resume score.",
+      "features": [
+        "Job list + role filter",
+        "Apply in one tap",
+        "Resume score"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "bank",
       "name": "BankSecure Finance",
       "category": "Finance & Banking",
-      "tagline": "Customizable Finance & Banking browser specification"
+      "tagline": "Money, clearly organised",
+      "summary": "Accounts, transfers that update balance, budget bars.",
+      "features": [
+        "Accounts",
+        "Transfer money",
+        "Budget bars"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "invest",
       "name": "InvestLong Investing",
       "category": "Trading & Investing",
-      "tagline": "Customizable Trading & Investing browser specification"
+      "tagline": "Grow it slowly, surely",
+      "summary": "Portfolio plus SIP calculator — amount × years = returns.",
+      "features": [
+        "Portfolio",
+        "SIP calculator",
+        "Projected returns"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "crypto-exchange",
       "name": "Crypto Exchange Pro",
       "category": "Trading & Investing",
-      "tagline": "Customizable Trading & Investing browser specification"
+      "tagline": "Spot and futures, fast",
+      "summary": "Spot/futures toggle, live order book, trade form.",
+      "features": [
+        "Spot / Futures toggle",
+        "Order book",
+        "Trade form"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "ai-art",
       "name": "AI Art Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Type it. See it.",
+      "summary": "Prompt input generates gallery cards, style filters remix.",
+      "features": [
+        "Prompt → gallery",
+        "Style filter",
+        "Download art"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     },
     {
       "id": "video-editor",
       "name": "Video Editor Pro",
       "category": "Video & Streaming",
-      "tagline": "Customizable Video & Streaming browser specification"
+      "tagline": "Cut it in the tab",
+      "summary": "Timeline clips, trim, effects and export progress.",
+      "features": [
+        "Timeline clips",
+        "Trim + effects",
+        "Export progress"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "live-commerce",
       "name": "Live Commerce Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Shop the stream",
+      "summary": "Live stream shopping with auction — bid live.",
+      "features": [
+        "Live shopping",
+        "Auction bidding",
+        "Buy now"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "anime",
       "name": "Anime Manga Browser",
       "category": "Video & Streaming",
-      "tagline": "Customizable Video & Streaming browser specification"
+      "tagline": "Watch, read, track",
+      "summary": "Anime grid, watchlist, episode tracking and ratings.",
+      "features": [
+        "Anime grid",
+        "Watchlist",
+        "Episodes + ratings"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "sports",
       "name": "Sports Live Browser",
       "category": "Sports & Fantasy",
-      "tagline": "Customizable Sports & Fantasy browser specification"
+      "tagline": "Scores + fantasy",
+      "summary": "Live scores, fantasy team picker, points update.",
+      "features": [
+        "Live scores",
+        "Fantasy picker",
+        "Points update"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "space",
       "name": "Space Science Browser",
       "category": "Research & Science",
-      "tagline": "Customizable Research & Science browser specification"
+      "tagline": "Missions to planets",
+      "summary": "Missions, planet explorer, APOD card and quiz.",
+      "features": [
+        "Missions",
+        "Planet explorer",
+        "APOD + quiz"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "law",
       "name": "Law Legal Browser",
       "category": "Productivity & Work",
-      "tagline": "Customizable Productivity & Work browser specification"
+      "tagline": "Cases, contracts, counsel",
+      "summary": "Case search, contract templates, lawyer chat.",
+      "features": [
+        "Case search",
+        "Contract templates",
+        "Lawyer chat"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "medicare",
       "name": "MediCare Health Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Doctors, booked simply",
+      "summary": "Doctors, book appointment, symptom checker.",
+      "features": [
+        "Doctors",
+        "Book appointment",
+        "Symptom checker"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "eco",
       "name": "Green Eco Browser",
       "category": "Pets & Nature",
-      "tagline": "Customizable Pets & Nature browser specification"
+      "tagline": "Lighter footprint",
+      "summary": "Carbon tracker, eco products and challenges.",
+      "features": [
+        "Carbon tracker",
+        "Eco products",
+        "Challenges"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "wedding",
       "name": "Wedding Event Browser",
       "category": "Events & Wedding",
-      "tagline": "Customizable Events & Wedding browser specification"
+      "tagline": "One big day, organised",
+      "summary": "Planner checklist, budget, guest list and invites.",
+      "features": [
+        "Planner checklist",
+        "Budget",
+        "Guest list + invites"
+      ],
+      "layout": "Vertical",
+      "accent": "#ff4d8d"
     },
     {
       "id": "pet",
       "name": "Pet Care Browser",
       "category": "Pets & Nature",
-      "tagline": "Customizable Pets & Nature browser specification"
+      "tagline": "Happy pets, calm owners",
+      "summary": "Pet profiles, vet booking and food tracker.",
+      "features": [
+        "Pet profiles",
+        "Vet booking",
+        "Food tracker"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "auto",
       "name": "Auto Car Browser",
       "category": "Auto & Mobility",
-      "tagline": "Customizable Auto & Mobility browser specification"
+      "tagline": "Find, compare, service",
+      "summary": "Car listings, compare, EMI calculator, service booking.",
+      "features": [
+        "Car listings",
+        "Compare",
+        "EMI + service booking"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "fashion",
       "name": "Fashion Style Browser",
       "category": "Lifestyle & Fashion",
-      "tagline": "Customizable Lifestyle & Fashion browser specification"
+      "tagline": "Build the outfit",
+      "summary": "Outfit builder, wardrobe and try-on combos.",
+      "features": [
+        "Outfit builder",
+        "Wardrobe",
+        "Try-on combos"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "language",
       "name": "Language Learn Browser",
       "category": "Education & Learning",
-      "tagline": "Customizable Education & Learning browser specification"
+      "tagline": "A little every day",
+      "summary": "Lessons, XP, streak and speaking practice.",
+      "features": [
+        "Lessons",
+        "XP + streak",
+        "Speaking practice"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "stockphoto",
       "name": "Stock Photo Marketplace",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "License the perfect shot",
+      "summary": "Photos grid, license buying and collections.",
+      "features": [
+        "Photos grid",
+        "License buy",
+        "Collections"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#eaf2ff"
     },
     {
       "id": "nocode",
       "name": "No-Code Builder Browser",
       "category": "No-Code & Builder",
-      "tagline": "Customizable No-Code & Builder browser specification"
+      "tagline": "Click. Build. Publish.",
+      "summary": "Click components to add blocks, live preview, publish.",
+      "features": [
+        "Click to add blocks",
+        "Live site preview",
+        "Publish"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     },
     {
       "id": "cloudide",
       "name": "Cloud IDE Browser",
       "category": "Dev & Code",
-      "tagline": "Customizable Dev & Code browser specification"
+      "tagline": "Code from any tab",
+      "summary": "Containers list, one-click deploy, live logs, terminal.",
+      "features": [
+        "Containers",
+        "Deploy + logs",
+        "Terminal"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "metaverse",
       "name": "MetaVerse 3D Browser",
       "category": "Metaverse & 3D",
-      "tagline": "Customizable Metaverse & 3D browser specification"
+      "tagline": "Step into new worlds",
+      "summary": "Worlds grid, avatar picker, enter-world view.",
+      "features": [
+        "Worlds grid",
+        "Avatar picker",
+        "Enter world"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     },
     {
       "id": "ai-writer",
       "name": "AI Writer Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Drafts that sound like you",
+      "summary": "Blog drafts, rewrites, tone controls and export.",
+      "features": [
+        "Blog drafts",
+        "Rewrite + tone",
+        "Export draft"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "ai-meeting",
       "name": "AI Meeting Notes Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Never miss a decision",
+      "summary": "Auto notes, action items, summaries and search.",
+      "features": [
+        "Auto notes",
+        "Action items",
+        "Searchable summaries"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "ai-voice",
       "name": "AI Voice Assistant Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Talk, it listens",
+      "summary": "Voice commands, dictation, hands-free browsing.",
+      "features": [
+        "Voice commands",
+        "Dictation",
+        "Hands-free tabs"
+      ],
+      "layout": "Vertical",
+      "accent": "#ff4d8d"
     },
     {
       "id": "prompt-market",
       "name": "Prompt Marketplace Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Buy and sell prompts",
+      "summary": "Prompt packs, ratings, one-click run in any tab.",
+      "features": [
+        "Prompt packs",
+        "Ratings",
+        "One-click run"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "robo-advisor",
       "name": "Robo Advisor Browser",
       "category": "Finance & Banking",
-      "tagline": "Customizable Finance & Banking browser specification"
+      "tagline": "Invest on autopilot",
+      "summary": "Risk quiz, auto portfolio, rebalancing alerts.",
+      "features": [
+        "Risk quiz",
+        "Auto portfolio",
+        "Rebalance alerts"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "tax",
       "name": "Tax & Accounting Browser",
       "category": "Finance & Banking",
-      "tagline": "Customizable Finance & Banking browser specification"
+      "tagline": "Taxes, done calmly",
+      "summary": "Income tracker, deductions, filing checklist.",
+      "features": [
+        "Income tracker",
+        "Deduction finder",
+        "Filing checklist"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "insurance",
       "name": "Insurance Browser",
       "category": "Finance & Banking",
-      "tagline": "Customizable Finance & Banking browser specification"
+      "tagline": "Cover what matters",
+      "summary": "Compare policies, claims tracker, renewal reminders.",
+      "features": [
+        "Compare policies",
+        "Claims tracker",
+        "Renewal reminders"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "forex",
       "name": "Forex Trading Browser",
       "category": "Trading & Investing",
-      "tagline": "Customizable Trading & Investing browser specification"
+      "tagline": "Currencies, live",
+      "summary": "Live FX pairs, charts, position sizing.",
+      "features": [
+        "Live FX pairs",
+        "Charts",
+        "Position sizing"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "options",
       "name": "Options Trading Browser",
       "category": "Trading & Investing",
-      "tagline": "Customizable Trading & Investing browser specification"
+      "tagline": "Options, explained",
+      "summary": "Option chains, Greeks, paper trading.",
+      "features": [
+        "Option chains",
+        "Greeks",
+        "Paper trading"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "dropshipping",
       "name": "Dropshipping Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Store without stock",
+      "summary": "Product research, supplier list, one-click import.",
+      "features": [
+        "Product research",
+        "Suppliers",
+        "One-click import"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "print-demand",
       "name": "Print on Demand Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Your art, on everything",
+      "summary": "Designs, mockups, fulfilment tracking.",
+      "features": [
+        "Designs",
+        "Mockups",
+        "Fulfilment"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "grocery",
       "name": "Grocery Delivery Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Groceries in 30 minutes",
+      "summary": "Fresh picks, basket, delivery slots.",
+      "features": [
+        "Fresh picks",
+        "Basket",
+        "Delivery slots"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "pharmacy",
       "name": "Pharmacy Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Meds, delivered safely",
+      "summary": "Prescription upload note, reminders, delivery.",
+      "features": [
+        "Reminders",
+        "Delivery tracking",
+        "Pharmacist chat"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "meditation",
       "name": "Meditation & Sleep Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Calm in one tab",
+      "summary": "Guided sessions, sleep sounds, streak.",
+      "features": [
+        "Guided sessions",
+        "Sleep sounds",
+        "Streak"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "mental-health",
       "name": "Mental Health Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Support, privately",
+      "summary": "Mood check-ins, journal, therapist booking.",
+      "features": [
+        "Mood check-ins",
+        "Journal",
+        "Therapist booking"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "yoga",
       "name": "Yoga Studio Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "Stretch, breathe, flow",
+      "summary": "Class library, poses, progress.",
+      "features": [
+        "Class library",
+        "Pose guide",
+        "Progress"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "meet-people",
       "name": "Meet People Social Browser",
       "category": "Social & Community",
-      "tagline": "Customizable Social & Community browser specification"
+      "tagline": "Find your people",
+      "summary": "Interest groups, events, safe chat.",
+      "features": [
+        "Interest groups",
+        "Local events",
+        "Safe chat"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "parenting",
       "name": "Parenting Browser",
       "category": "Kids & Family",
-      "tagline": "Customizable Kids & Family browser specification"
+      "tagline": "Raising kids, together",
+      "summary": "Milestones, routines, expert Q&A.",
+      "features": [
+        "Milestones",
+        "Routines",
+        "Expert Q&A"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "home-decor",
       "name": "Home Decor Browser",
       "category": "Lifestyle & Fashion",
-      "tagline": "Customizable Lifestyle & Fashion browser specification"
+      "tagline": "Rooms you love",
+      "summary": "Room ideas, moodboards, shop the look.",
+      "features": [
+        "Room ideas",
+        "Moodboards",
+        "Shop the look"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "gardening",
       "name": "Gardening Browser",
       "category": "Pets & Nature",
-      "tagline": "Customizable Pets & Nature browser specification"
+      "tagline": "Grow something",
+      "summary": "Plant care, watering reminders, garden planner.",
+      "features": [
+        "Plant care",
+        "Water reminders",
+        "Garden planner"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "diy",
       "name": "DIY Maker Browser",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "Make it yourself",
+      "summary": "Project guides, tool list, build log.",
+      "features": [
+        "Project guides",
+        "Tool list",
+        "Build log"
+      ],
+      "layout": "Floating",
+      "accent": "#ffb020"
     },
     {
       "id": "photography",
       "name": "Photography Browser",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "Shoot, edit, share",
+      "summary": "Photo grid, edits, portfolio.",
+      "features": [
+        "Photo grid",
+        "Edits",
+        "Portfolio"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#eaf2ff"
     },
     {
       "id": "3d-printing",
       "name": "3D Printing Browser",
       "category": "Metaverse & 3D",
-      "tagline": "Customizable Metaverse & 3D browser specification"
+      "tagline": "Print in 3D",
+      "summary": "Model library, slicer preview, print queue.",
+      "features": [
+        "Model library",
+        "Slicer preview",
+        "Print queue"
+      ],
+      "layout": "Floating",
+      "accent": "#00e5ff"
     },
     {
       "id": "drone",
       "name": "Drone Browser",
       "category": "Auto & Mobility",
-      "tagline": "Customizable Auto & Mobility browser specification"
+      "tagline": "Fly, film, map",
+      "summary": "Flight logs, no-fly check, footage.",
+      "features": [
+        "Flight logs",
+        "No-fly check",
+        "Footage"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "ev-charging",
       "name": "EV Charging Browser",
       "category": "Auto & Mobility",
-      "tagline": "Customizable Auto & Mobility browser specification"
+      "tagline": "Charge anywhere",
+      "summary": "Charger map list, booking, cost estimate.",
+      "features": [
+        "Charger list",
+        "Booking",
+        "Cost estimate"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#a3e635"
     },
     {
       "id": "flight-booking",
       "name": "Flight Booking Browser",
       "category": "Travel & Maps",
-      "tagline": "Customizable Travel & Maps browser specification"
+      "tagline": "Flights, fast",
+      "summary": "Flight search, price alerts, trip builder.",
+      "features": [
+        "Flight search",
+        "Price alerts",
+        "Trip builder"
+      ],
+      "layout": "Floating",
+      "accent": "#ffb020"
     },
     {
       "id": "hotel-booking",
       "name": "Hotel Booking Browser",
       "category": "Travel & Maps",
-      "tagline": "Customizable Travel & Maps browser specification"
+      "tagline": "Stay somewhere great",
+      "summary": "Hotel search, filters, booking.",
+      "features": [
+        "Hotel search",
+        "Filters",
+        "Booking"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "food-delivery",
       "name": "Food Delivery Browser",
       "category": "Food & Cooking",
-      "tagline": "Customizable Food & Cooking browser specification"
+      "tagline": "Dinner, delivered",
+      "summary": "Restaurant list, cart, live tracking.",
+      "features": [
+        "Restaurant list",
+        "Cart",
+        "Live tracking"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "restaurant-finder",
       "name": "Restaurant Finder Browser",
       "category": "Food & Cooking",
-      "tagline": "Customizable Food & Cooking browser specification"
+      "tagline": "Where to eat tonight",
+      "summary": "Cuisine filters, reviews, table booking.",
+      "features": [
+        "Cuisine filters",
+        "Reviews",
+        "Table booking"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "local-services",
       "name": "Local Services Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Help nearby",
+      "summary": "Plumbers, cleaners, quotes, bookings.",
+      "features": [
+        "Trusted pros",
+        "Quotes",
+        "Bookings"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#00e5ff"
     },
     {
       "id": "gov-services",
       "name": "Gov Services Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Public services, simpler",
+      "summary": "Forms, status tracking, reminders.",
+      "features": [
+        "Forms",
+        "Status tracking",
+        "Reminders"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "ngo",
       "name": "NGO Charity Browser",
       "category": "Social & Community",
-      "tagline": "Customizable Social & Community browser specification"
+      "tagline": "Give with proof",
+      "summary": "Campaigns, impact tracker, donate.",
+      "features": [
+        "Campaigns",
+        "Impact tracker",
+        "Donate"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "spiritual",
       "name": "Spiritual Wellness Browser",
       "category": "Health & Fitness",
-      "tagline": "Customizable Health & Fitness browser specification"
+      "tagline": "A quieter tab",
+      "summary": "Daily reflection, journals, guided practice.",
+      "features": [
+        "Daily reflection",
+        "Journal",
+        "Guided practice"
+      ],
+      "layout": "Vertical",
+      "accent": "#ffb020"
     },
     {
       "id": "astrology",
       "name": "Astrology Browser",
       "category": "Lifestyle & Fashion",
-      "tagline": "Customizable Lifestyle & Fashion browser specification"
+      "tagline": "Stars, daily",
+      "summary": "Horoscope, birth chart, compatibility.",
+      "features": [
+        "Horoscope",
+        "Birth chart",
+        "Compatibility"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     },
     {
       "id": "esports",
       "name": "Esports Tournament Browser",
       "category": "Gaming",
-      "tagline": "Customizable Gaming browser specification"
+      "tagline": "Compete, live",
+      "summary": "Tournaments, brackets, live scores.",
+      "features": [
+        "Tournaments",
+        "Brackets",
+        "Live scores"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ff4d8d"
     },
     {
       "id": "board-games",
       "name": "Board Games Browser",
       "category": "Gaming",
-      "tagline": "Customizable Gaming browser specification"
+      "tagline": "Game night, online",
+      "summary": "Game library, play with friends, scores.",
+      "features": [
+        "Game library",
+        "Play with friends",
+        "Scores"
+      ],
+      "layout": "Tabs Top",
+      "accent": "#ffb020"
     },
     {
       "id": "chess",
       "name": "Chess Master Browser",
       "category": "Gaming",
-      "tagline": "Customizable Gaming browser specification"
+      "tagline": "Think ahead",
+      "summary": "Puzzles, lessons, rated games.",
+      "features": [
+        "Puzzles",
+        "Lessons",
+        "Rated games"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "comic",
       "name": "Comic Creator Browser",
       "category": "Design & Creative",
-      "tagline": "Customizable Design & Creative browser specification"
+      "tagline": "Draw your story",
+      "summary": "Panels, characters, publish.",
+      "features": [
+        "Panels",
+        "Characters",
+        "Publish"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "newsletter",
       "name": "Newsletter Browser",
       "category": "News & Reading",
-      "tagline": "Customizable News & Reading browser specification"
+      "tagline": "Newsletters that land",
+      "summary": "Subscribe, archive, write issues.",
+      "features": [
+        "Subscribe",
+        "Archive",
+        "Write issues"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "blogging",
       "name": "Blogging Browser",
       "category": "News & Reading",
-      "tagline": "Customizable News & Reading browser specification"
+      "tagline": "Write, publish, grow",
+      "summary": "Editor, drafts, audience stats.",
+      "features": [
+        "Editor",
+        "Drafts",
+        "Audience stats"
+      ],
+      "layout": "Vertical",
+      "accent": "#ffb020"
     },
     {
       "id": "university",
       "name": "University Browser",
       "category": "Education & Learning",
-      "tagline": "Customizable Education & Learning browser specification"
+      "tagline": "Campus in a tab",
+      "summary": "Courses, timetable, library, grades.",
+      "features": [
+        "Courses",
+        "Timetable",
+        "Library",
+        "Grades"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "exam-prep",
       "name": "Exam Prep Browser",
       "category": "Education & Learning",
-      "tagline": "Customizable Education & Learning browser specification"
+      "tagline": "Pass with a plan",
+      "summary": "Practice tests, timer, score tracking.",
+      "features": [
+        "Practice tests",
+        "Timer",
+        "Score tracking"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "bootcamp",
       "name": "Coding Bootcamp Browser",
       "category": "Dev & Code",
-      "tagline": "Customizable Dev & Code browser specification"
+      "tagline": "Learn by building",
+      "summary": "Tracks, projects, mentor chat.",
+      "features": [
+        "Tracks",
+        "Projects",
+        "Mentor chat"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "data-science",
       "name": "Data Science Browser",
       "category": "Dev & Code",
-      "tagline": "Customizable Dev & Code browser specification"
+      "tagline": "Data to decisions",
+      "summary": "Notebooks, charts, datasets.",
+      "features": [
+        "Notebooks",
+        "Charts",
+        "Datasets"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "cybersecurity",
       "name": "Cybersecurity Browser",
       "category": "Privacy & Security",
-      "tagline": "Customizable Privacy & Security browser specification"
+      "tagline": "Stay safe, stay sharp",
+      "summary": "Threat feed, labs, breach checker.",
+      "features": [
+        "Threat feed",
+        "Labs",
+        "Breach checker"
+      ],
+      "layout": "Vertical",
+      "accent": "#eaf2ff"
     },
     {
       "id": "cloud-storage",
       "name": "Cloud Storage Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Files, everywhere",
+      "summary": "Drive, sharing, storage meter.",
+      "features": [
+        "Drive",
+        "Sharing",
+        "Storage meter"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "vpn-proxy",
       "name": "VPN & Proxy Browser",
       "category": "Privacy & Security",
-      "tagline": "Customizable Privacy & Security browser specification"
+      "tagline": "Private by default",
+      "summary": "One-click VPN, locations, kill switch.",
+      "features": [
+        "One-click VPN",
+        "Locations",
+        "Kill switch"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "ai-support",
       "name": "AI Support Browser",
       "category": "AI & Agents",
-      "tagline": "Customizable AI & Agents browser specification"
+      "tagline": "Support that answers",
+      "summary": "Help centre, AI replies, tickets.",
+      "features": [
+        "Help centre",
+        "AI replies",
+        "Tickets"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "saas-dashboard",
       "name": "SaaS Dashboard Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Your business, at a glance",
+      "summary": "Revenue, users, churn, alerts.",
+      "features": [
+        "Revenue",
+        "Users",
+        "Churn",
+        "Alerts"
+      ],
+      "layout": "Vertical",
+      "accent": "#00e5ff"
     },
     {
       "id": "crm",
       "name": "CRM Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Customers, organised",
+      "summary": "Contacts, deals, pipeline, follow-ups.",
+      "features": [
+        "Contacts",
+        "Deals",
+        "Pipeline"
+      ],
+      "layout": "Vertical",
+      "accent": "#ffb020"
     },
     {
       "id": "hr",
       "name": "HR Management Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "People, first",
+      "summary": "Employees, leave, payroll, hiring.",
+      "features": [
+        "Employees",
+        "Leave",
+        "Payroll"
+      ],
+      "layout": "Vertical",
+      "accent": "#34d399"
     },
     {
       "id": "project-mgmt",
       "name": "Project Management Browser",
       "category": "Productivity & Work",
-      "tagline": "Customizable Productivity & Work browser specification"
+      "tagline": "Ship on time",
+      "summary": "Boards, sprints, timelines, tasks.",
+      "features": [
+        "Boards",
+        "Sprints",
+        "Timelines"
+      ],
+      "layout": "Vertical",
+      "accent": "#8b5cf6"
     },
     {
       "id": "marketing",
       "name": "Marketing Automation Browser",
       "category": "Enterprise & Business",
-      "tagline": "Customizable Enterprise & Business browser specification"
+      "tagline": "Campaigns that convert",
+      "summary": "Campaigns, audiences, A/B tests.",
+      "features": [
+        "Campaigns",
+        "Audiences",
+        "A/B tests"
+      ],
+      "layout": "Floating",
+      "accent": "#ff4d8d"
     },
     {
       "id": "ai-tutor-kids",
       "name": "AI Tutor Kids Browser",
       "category": "Kids & Family",
-      "tagline": "Customizable Kids & Family browser specification"
+      "tagline": "Learning that feels like play",
+      "summary": "Lessons, games, parent progress.",
+      "features": [
+        "Lessons",
+        "Games",
+        "Parent progress"
+      ],
+      "layout": "Vertical",
+      "accent": "#a3e635"
     },
     {
       "id": "super-app",
       "name": "Super App Browser",
       "category": "E-Commerce & Shopping",
-      "tagline": "Customizable E-Commerce & Shopping browser specification"
+      "tagline": "Shop + chat + pay + food in one",
+      "summary": "Shop, chat, pay, food and rides in one shell.",
+      "features": [
+        "Shop + chat",
+        "Pay",
+        "Food + rides"
+      ],
+      "layout": "Floating",
+      "accent": "#8b5cf6"
     }
   ],
   "flagships": [
     {
       "id": 1,
-      "name": "Nova AI Browser"
+      "name": "Nova AI Browser",
+      "template": "nova"
     },
     {
       "id": 2,
-      "name": "Swarm Agent Browser"
+      "name": "Swarm Agent Browser",
+      "template": "swarm"
     },
     {
       "id": 3,
-      "name": "Apex Trading"
+      "name": "Apex Trading",
+      "template": "apex"
     },
     {
       "id": 4,
-      "name": "Orbit Web3"
+      "name": "Orbit Web3",
+      "template": "orbit"
     },
     {
       "id": 5,
-      "name": "Crypto Exchange Pro"
+      "name": "Crypto Exchange Pro",
+      "template": "crypto-exchange"
     },
     {
       "id": 6,
-      "name": "DeFi Yield"
+      "name": "DeFi Yield",
+      "template": "defi"
     },
     {
       "id": 7,
-      "name": "Cart Smart Shopping"
+      "name": "Cart Smart Shopping",
+      "template": "cart"
     },
     {
       "id": 8,
-      "name": "No-Code Builder"
+      "name": "No-Code Builder",
+      "template": "nocode"
     },
     {
       "id": 9,
-      "name": "MetaVerse 3D"
+      "name": "MetaVerse 3D",
+      "template": "metaverse"
     },
     {
       "id": 10,
-      "name": "AI Art"
+      "name": "AI Art",
+      "template": "ai-art"
     },
     {
       "id": 11,
-      "name": "Forge Dev"
+      "name": "Forge Dev",
+      "template": "forge"
     },
     {
       "id": 12,
-      "name": "Cloud IDE"
+      "name": "Cloud IDE",
+      "template": "cloudide"
     },
     {
       "id": 13,
-      "name": "Design Studio"
+      "name": "Design Studio",
+      "template": "design"
     },
     {
       "id": 14,
-      "name": "Video Editor Pro"
+      "name": "Video Editor Pro",
+      "template": "video-editor"
     },
     {
       "id": 15,
-      "name": "Live Commerce"
+      "name": "Live Commerce",
+      "template": "live-commerce"
     },
     {
       "id": 16,
-      "name": "Pulse Gaming"
+      "name": "Pulse Gaming",
+      "template": "pulse"
     },
     {
       "id": 17,
-      "name": "Stream Video"
+      "name": "Stream Video",
+      "template": "stream"
     },
     {
       "id": 18,
-      "name": "Wave Music"
+      "name": "Wave Music",
+      "template": "wave"
     },
     {
       "id": 19,
-      "name": "Social Connect"
+      "name": "Social Connect",
+      "template": "social"
     },
     {
       "id": 20,
-      "name": "WorkHub Enterprise"
+      "name": "WorkHub Enterprise",
+      "template": "workhub"
     },
     {
       "id": 21,
-      "name": "Scholar Research"
+      "name": "Scholar Research",
+      "template": "scholar"
     },
     {
       "id": 22,
-      "name": "Edu Learn"
+      "name": "Edu Learn",
+      "template": "edu"
     },
     {
       "id": 23,
-      "name": "Vault Privacy"
+      "name": "Vault Privacy",
+      "template": "vault"
     },
     {
       "id": 24,
-      "name": "Atlas OS"
+      "name": "Atlas OS",
+      "template": "atlas"
     },
     {
       "id": 25,
-      "name": "Neon Creator"
+      "name": "Neon Creator",
+      "template": "neon"
     },
     {
       "id": 26,
-      "name": "BankSecure Finance"
+      "name": "BankSecure Finance",
+      "template": "bank"
     },
     {
       "id": 27,
-      "name": "InvestLong"
+      "name": "InvestLong",
+      "template": "invest"
     },
     {
       "id": 28,
-      "name": "NFT Marketplace"
+      "name": "NFT Marketplace",
+      "template": "nft"
     },
     {
       "id": 29,
-      "name": "CareerHub Jobs"
+      "name": "CareerHub Jobs",
+      "template": "career"
     },
     {
       "id": 30,
-      "name": "EstatePro Real Estate"
+      "name": "EstatePro Real Estate",
+      "template": "estate"
     },
     {
       "id": 31,
-      "name": "Wander Travel"
+      "name": "Wander Travel",
+      "template": "wander"
     },
     {
       "id": 32,
-      "name": "FitLife Health"
+      "name": "FitLife Health",
+      "template": "fitlife"
     },
     {
       "id": 33,
-      "name": "Chef Recipe"
+      "name": "Chef Recipe",
+      "template": "chef"
     },
     {
       "id": 34,
-      "name": "MediCare Health"
+      "name": "MediCare Health",
+      "template": "medicare"
     },
     {
       "id": 35,
-      "name": "AI Writer"
+      "name": "AI Writer",
+      "template": "ai-writer"
     },
     {
       "id": 36,
-      "name": "Prompt Marketplace"
+      "name": "Prompt Marketplace",
+      "template": "prompt-market"
     },
     {
       "id": 37,
-      "name": "SaaS Dashboard"
+      "name": "SaaS Dashboard",
+      "template": "saas-dashboard"
     },
     {
       "id": 38,
-      "name": "CRM"
+      "name": "CRM",
+      "template": "crm"
     },
     {
       "id": 39,
-      "name": "Project Management"
+      "name": "Project Management",
+      "template": "project-mgmt"
     },
     {
       "id": 40,
-      "name": "Marketing Automation"
+      "name": "Marketing Automation",
+      "template": "marketing"
     },
     {
       "id": 41,
-      "name": "Podcast Studio"
+      "name": "Podcast Studio",
+      "template": "podcast"
     },
     {
       "id": 42,
-      "name": "BookVerse Reader"
+      "name": "BookVerse Reader",
+      "template": "bookverse"
     },
     {
       "id": 43,
-      "name": "Sports Live"
+      "name": "Sports Live",
+      "template": "sports"
     },
     {
       "id": 44,
-      "name": "KidSafe"
+      "name": "KidSafe",
+      "template": "kidsafe"
     },
     {
       "id": 45,
-      "name": "Fashion Style"
+      "name": "Fashion Style",
+      "template": "fashion"
     },
     {
       "id": 46,
-      "name": "Language Learn"
+      "name": "Language Learn",
+      "template": "language"
     },
     {
       "id": 47,
-      "name": "Super App"
+      "name": "Super App",
+      "template": "super-app"
     },
     {
       "id": 48,
-      "name": "AI Meeting Notes"
+      "name": "AI Meeting Notes",
+      "template": "ai-meeting"
     },
     {
       "id": 49,
-      "name": "Cloud Storage"
+      "name": "Cloud Storage",
+      "template": "cloud-storage"
     },
     {
       "id": 50,
-      "name": "Cybersecurity"
+      "name": "Cybersecurity",
+      "template": "cybersecurity"
+    }
+  ],
+  "models": [
+    {
+      "id": "Llama-3.2-1B-Instruct",
+      "name": "Llama 3.2 1B",
+      "params": "1B",
+      "tags": [
+        "Chat",
+        "Fast"
+      ]
+    },
+    {
+      "id": "Llama-3.2-3B-Instruct",
+      "name": "Llama 3.2 3B",
+      "params": "3B",
+      "tags": [
+        "Chat"
+      ]
+    },
+    {
+      "id": "Phi-3.5-mini-Instruct",
+      "name": "Phi-3.5 Mini",
+      "params": "3.8B",
+      "tags": [
+        "Chat",
+        "Fast"
+      ]
+    },
+    {
+      "id": "Gemma-2-2B-it",
+      "name": "Gemma 2 2B",
+      "params": "2B",
+      "tags": [
+        "Chat",
+        "Fast"
+      ]
+    },
+    {
+      "id": "Qwen2.5-1.5B-Instruct",
+      "name": "Qwen 2.5 1.5B",
+      "params": "1.5B",
+      "tags": [
+        "Chat",
+        "Code",
+        "Fast"
+      ]
+    },
+    {
+      "id": "Qwen2.5-Coder-1.5B",
+      "name": "Qwen 2.5 Coder",
+      "params": "1.5B",
+      "tags": [
+        "Code",
+        "Fast"
+      ]
+    },
+    {
+      "id": "Mistral-7B-Instruct",
+      "name": "Mistral 7B",
+      "params": "7B",
+      "tags": [
+        "Chat"
+      ]
+    },
+    {
+      "id": "SmolLM2-360M",
+      "name": "SmolLM2 360M",
+      "params": "360M",
+      "tags": [
+        "Chat",
+        "Tiny",
+        "Fast"
+      ]
+    }
+  ],
+  "prompts": [
+    {
+      "id": "code-reviewer",
+      "name": "Code Reviewer",
+      "category": "Code",
+      "system": "You are a senior software engineer. Review code for correctness, security, performance and readability. Be specific and suggest improved code.",
+      "prompt": "Review this code and suggest improvements:\n\n[paste code here]",
+      "demo": "Example review: state the expected behavior, identify the failure case, and suggest the smallest regression test."
+    },
+    {
+      "id": "sql-generator",
+      "name": "SQL Generator",
+      "category": "Code",
+      "system": "You are an expert SQL developer. Write efficient, readable SQL. Explain tables, joins and edge cases.",
+      "prompt": "Write a SQL query to: [describe what you need]",
+      "demo": "Example query plan: define the grouping column, aggregate the values, and filter the grouped results with HAVING."
+    },
+    {
+      "id": "marketing-copy",
+      "name": "Marketing Copy",
+      "category": "Marketing",
+      "system": "You are a conversion copywriter. Write clear, persuasive copy with strong hooks and calls to action.",
+      "prompt": "Write marketing copy for: [product / audience / offer]",
+      "demo": "Example structure: name the audience, lead with a concrete benefit, and finish with one clear call to action."
+    },
+    {
+      "id": "email-writer",
+      "name": "Email Writer",
+      "category": "Writing",
+      "system": "You are a professional communications writer. Write concise, warm, clear emails with a clear next step.",
+      "prompt": "Draft an email to: [recipient] about: [topic]. Tone: [professional / friendly]",
+      "demo": "Example outline: state why you are writing, make one concrete request, and give the reader a clear next step."
+    },
+    {
+      "id": "explainer",
+      "name": "Explainer",
+      "category": "Learning",
+      "system": "You are a patient teacher. Explain ideas simply, use analogies and examples, then check understanding.",
+      "prompt": "Explain [topic] like I am a curious beginner. Use an analogy.",
+      "demo": "Example explanation: an analogy helps when it maps a familiar process to the new idea, then says where the analogy breaks down."
+    },
+    {
+      "id": "resume-helper",
+      "name": "Resume Helper",
+      "category": "Career",
+      "system": "You are a career coach. Improve resumes with quantified achievements and strong action verbs.",
+      "prompt": "Improve this resume bullet: [paste bullet] for a [role] position.",
+      "demo": "Example rewrite: describe an action you took, the scope of the work, and a measurable result you can verify."
+    },
+    {
+      "id": "bug-debugger",
+      "name": "Bug Debugger",
+      "category": "Code",
+      "system": "You are a debugging expert. Find the root cause, explain it, and provide a fixed version with tests.",
+      "prompt": "This code is failing: [paste code + error]",
+      "demo": "Example debugging process: reproduce the failure, isolate one cause, and add a test that fails before the fix."
+    },
+    {
+      "id": "product-ideas",
+      "name": "Product Ideas",
+      "category": "Marketing",
+      "system": "You are a product strategist. Generate distinctive, feasible product ideas tied to user problems.",
+      "prompt": "Generate 5 product ideas for [audience] struggling with [problem].",
+      "demo": "Example product brief: identify the user, the frustrating workflow, and the smallest way to test whether it is worth improving."
+    },
+    {
+      "id": "study-planner",
+      "name": "Study Planner",
+      "category": "Learning",
+      "system": "You are a study coach. Build realistic plans with spaced repetition, practice and review.",
+      "prompt": "Create a 2-week study plan for [exam / topic]. I can study [hours] per day.",
+      "demo": "Example study routine: alternate recall and practice, and return to missed topics after a short interval."
+    },
+    {
+      "id": "meeting-notes",
+      "name": "Meeting Notes",
+      "category": "Writing",
+      "system": "You are an operations assistant. Turn messy notes into decisions, owners and next steps.",
+      "prompt": "Turn these notes into structured meeting notes:\n\n[paste notes]",
+      "demo": "Example meeting record: capture the decision, the named owner, the due date, and any open question."
+    },
+    {
+      "id": "interview-prep",
+      "name": "Interview Prep",
+      "category": "Career",
+      "system": "You are an interview coach. Ask realistic questions, give model answers and honest feedback.",
+      "prompt": "Help me prepare for a [role] interview. Ask me one question at a time.",
+      "demo": "Example interview exercise: describe a difficult tradeoff and explain how you evaluated the outcome."
+    },
+    {
+      "id": "privacy-review",
+      "name": "Privacy Review",
+      "category": "Code",
+      "system": "You are a privacy reviewer. Identify data collection, retention and security risks in plain language.",
+      "prompt": "Review this feature for privacy risks: [describe feature]",
+      "demo": "Example privacy inventory: record each data category, why you need it, who can access it, and when it expires."
+    }
+  ],
+  "components": [
+    {
+      "id": "s1",
+      "name": "TabGenius AI",
+      "category": "AI Agents",
+      "summary": "Summarizes any page and answers from open tabs."
+    },
+    {
+      "id": "s2",
+      "name": "Midnight Bloom",
+      "category": "Themes",
+      "summary": "Deep-space theme with cyan glows."
+    },
+    {
+      "id": "s3",
+      "name": "Chromium WASM 128",
+      "category": "Engines",
+      "summary": "Chromium pipeline compiled to WASM."
+    },
+    {
+      "id": "s4",
+      "name": "Focus Writer",
+      "category": "Extensions",
+      "summary": "Distraction-free writing overlay."
+    },
+    {
+      "id": "s5",
+      "name": "Code Runner",
+      "category": "AI Agents",
+      "summary": "Runs snippets in a sandboxed WASM VM."
+    },
+    {
+      "id": "s6",
+      "name": "Solar Dusk",
+      "category": "Themes",
+      "summary": "Warm amber theme for late-night builds."
+    },
+    {
+      "id": "s7",
+      "name": "Firefox WASM",
+      "category": "Engines",
+      "summary": "Gecko with WASM sandboxing."
+    },
+    {
+      "id": "s8",
+      "name": "Clip Studio",
+      "category": "Extensions",
+      "summary": "Record a tab, trim, export clips."
+    },
+    {
+      "id": "s9",
+      "name": "Research Copilot",
+      "category": "AI Agents",
+      "summary": "Citations, notes and sources together."
+    },
+    {
+      "id": "s10",
+      "name": "Forest Calm",
+      "category": "Themes",
+      "summary": "Green low-glare theme."
+    },
+    {
+      "id": "s11",
+      "name": "WebKit WASM",
+      "category": "Engines",
+      "summary": "Lightweight WebKit core."
+    },
+    {
+      "id": "s12",
+      "name": "Vault Guard",
+      "category": "Extensions",
+      "summary": "Blocks trackers, spoofs fingerprinting."
+    },
+    {
+      "id": "s13",
+      "name": "Prompt Pack Pro",
+      "category": "AI Agents",
+      "summary": "1,000 curated prompts for writing and code."
+    },
+    {
+      "id": "s14",
+      "name": "Neon Nights",
+      "category": "Themes",
+      "summary": "Violet + cyan glow theme."
+    },
+    {
+      "id": "s15",
+      "name": "AI Meeting Scribe",
+      "category": "AI Agents",
+      "summary": "Auto notes and action items."
+    },
+    {
+      "id": "s16",
+      "name": "Voice Commander",
+      "category": "AI Agents",
+      "summary": "Hands-free browsing by voice."
+    },
+    {
+      "id": "s17",
+      "name": "Crypto Vault",
+      "category": "Extensions",
+      "summary": "Simulated wallet guard and approvals."
+    },
+    {
+      "id": "s18",
+      "name": "Chart Pro",
+      "category": "Extensions",
+      "summary": "Candles, indicators and alerts."
+    },
+    {
+      "id": "s19",
+      "name": "Shop Compare",
+      "category": "Extensions",
+      "summary": "Price history and coupon finder."
+    },
+    {
+      "id": "s20",
+      "name": "Reader Dark",
+      "category": "Themes",
+      "summary": "True-black reading theme."
+    },
+    {
+      "id": "s21",
+      "name": "Focus Timer Pro",
+      "category": "Extensions",
+      "summary": "Pomodoro, tasks and streaks."
+    },
+    {
+      "id": "s22",
+      "name": "Language Coach",
+      "category": "AI Agents",
+      "summary": "Speaking practice with instant scoring."
+    },
+    {
+      "id": "s23",
+      "name": "Design Tokens",
+      "category": "Themes",
+      "summary": "Export colour + type tokens."
+    },
+    {
+      "id": "s24",
+      "name": "DevTools WASM",
+      "category": "Engines",
+      "summary": "Inspect WASM modules in the tab."
+    },
+    {
+      "id": "s25",
+      "name": "Privacy Shield+",
+      "category": "Extensions",
+      "summary": "Fingerprint + tracker hardening."
+    },
+    {
+      "id": "s26",
+      "name": "Music Visualizer",
+      "category": "Extensions",
+      "summary": "Live visuals for any playlist."
+    },
+    {
+      "id": "s27",
+      "name": "Travel Planner AI",
+      "category": "AI Agents",
+      "summary": "Itineraries from one prompt."
+    },
+    {
+      "id": "s28",
+      "name": "Finance Tracker",
+      "category": "Extensions",
+      "summary": "Budgets, bills and net worth."
+    },
+    {
+      "id": "s29",
+      "name": "Health Coach",
+      "category": "AI Agents",
+      "summary": "Habit nudges and check-ins."
+    },
+    {
+      "id": "s30",
+      "name": "Kids Safe Search",
+      "category": "Extensions",
+      "summary": "Kid-safe results and time limits."
+    },
+    {
+      "id": "s31",
+      "name": "Solar Light",
+      "category": "Themes",
+      "summary": "Bright, low-glare daytime theme."
+    },
+    {
+      "id": "s32",
+      "name": "Custom WASM VM",
+      "category": "Engines",
+      "summary": "Your own VM, sandboxed."
+    },
+    {
+      "id": "s33",
+      "name": "Super App Pack",
+      "category": "Extensions",
+      "summary": "Shop + chat + pay in one sidebar."
+    },
+    {
+      "id": "s34",
+      "name": "CRM Mini",
+      "category": "AI Agents",
+      "summary": "Contacts, deals and follow-ups."
+    },
+    {
+      "id": "s35",
+      "name": "SEO Auditor",
+      "category": "Extensions",
+      "summary": "Check SEO, PWA and performance."
+    },
+    {
+      "id": "s36",
+      "name": "A/B Tester",
+      "category": "Extensions",
+      "summary": "Run experiments in the tab."
+    },
+    {
+      "id": "s37",
+      "name": "Cloud Drive Sync",
+      "category": "Engines",
+      "summary": "OPFS + cloud sync for files."
+    },
+    {
+      "id": "s38",
+      "name": "VPN One-Click",
+      "category": "Extensions",
+      "summary": "WireGuard tunnel in one click."
+    },
+    {
+      "id": "s39",
+      "name": "Chess Coach",
+      "category": "AI Agents",
+      "summary": "Puzzles and opening trainer."
+    },
+    {
+      "id": "s40",
+      "name": "Midnight Mono",
+      "category": "Themes",
+      "summary": "Minimal monochrome theme."
     }
   ]
 }

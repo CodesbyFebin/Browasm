@@ -1,3 +1,31 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0e19"><title>Browasm — Browser Building Factory</title><meta name="description" content="Design, customize and export browser projects with 105 templates, local persistence and WebAssembly runtime."><link rel="stylesheet" href="/style.css"></head>
-<body><header><div class="brand">◈ BROWASM <span class="version">v0.2</span></div><span class="subtitle">Build the next browser.</span><span class="chip">LOCAL FACTORY</span></header><main><aside><div class="sidenav-heading">WORKSPACE</div><button data-view="catalog">◫ &nbsp; Template library</button><button data-view="flagship">✦ &nbsp; Flagship collection</button><button data-view="builder">⚒ &nbsp; Builder studio</button><button data-view="lab">⬡ &nbsp; WASM runtime lab</button><button data-view="projects">▤ &nbsp; Saved builds</button><div class="sidebar-footer"><span class="dot"></span> Local-first runtime<br><small>SQLite · No vendor lock-in</small></div></aside><article id="view"><p>Loading factory…</p></article></main><div id="toast" role="status" aria-live="polite"></div><script type="module" src="/app.js"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0e19">
+  <title>Browasm — Browser Building Factory</title>
+  <meta name="description" content="Design and export browser projects, plan runtimes, and try WebAssembly and prompt templates locally.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><div class="brand">◈ BROWASM</div><span class="subtitle">Browser Building Factory</span></header>
+  <main>
+    <aside aria-label="Workspace">
+      <div class="sidenav-heading">WORKSPACE</div>
+      <button data-view="catalog">Template library</button>
+      <button data-view="flagship">Flagship collection</button>
+      <button data-view="components">Component catalog</button>
+      <button data-view="builder">Builder studio</button>
+      <button data-view="projects">Saved builds</button>
+      <button data-view="runtime">Runtime control</button>
+      <button data-view="lab">WASM runtime lab</button>
+      <button data-view="chat">WebLLM studio</button>
+      <div class="sidebar-footer"><span class="dot"></span> Local workspace<br><small>SQLite storage</small></div>
+    </aside>
+    <article id="view"><p>Loading Browasm…</p></article>
+  </main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
