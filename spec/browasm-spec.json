@@ -20,6 +20,7 @@
       "server.mjs": "SQLite schema, migration, domain logic and HTTP route table",
       "package.json": "Node engines and npm entry points",
       ".nvmrc": "Default development Node major",
+      ".gitmodules": "Upstream source repositories at archived revisions",
       ".env.example": "Local runtime configuration examples",
       ".gitignore": "Ignore local databases and environment overrides",
       "LICENSE": "MIT license",
@@ -31,7 +32,69 @@
       "smoke.test.mjs": "Seven integration tests",
       ".github/workflows/ci.yml": "Node 22 and 24 test matrix",
       "spec/browasm-spec.json": "Generated blueprint for the shipped source"
-    }
+    },
+    "gitSubmodules": [
+      {
+        "path": "vendor/wasmedge",
+        "repository": "https://github.com/WasmEdge/WasmEdge.git",
+        "commit": "07d475955d504f07c5da9549c08684588dfe5e73"
+      },
+      {
+        "path": "vendor/go-app",
+        "repository": "https://github.com/maxence-charriere/go-app.git",
+        "commit": "6c366ee8a8c6ddab708a2222eb019ffbb9a00c2c"
+      },
+      {
+        "path": "vendor/pyodide",
+        "repository": "https://github.com/pyodide/pyodide.git",
+        "commit": "9c23cae0b517e1658c2d042ebf93a8d1ba40126a"
+      },
+      {
+        "path": "vendor/v86",
+        "repository": "https://github.com/copy/v86.git",
+        "commit": "3d290f2fcdde31e41a70374fc87fc6ba19bc6849"
+      },
+      {
+        "path": "vendor/vim-wasm",
+        "repository": "https://github.com/rhysd/vim.wasm.git",
+        "commit": "f8eae828a41d1811f955f3387a6bb86402991518"
+      },
+      {
+        "path": "vendor/wasm-bindgen",
+        "repository": "https://github.com/wasm-bindgen/wasm-bindgen.git",
+        "commit": "22608f1fcbe330cdd7d9ff72b4df2863da4887c9"
+      },
+      {
+        "path": "vendor/wasm-micro-runtime",
+        "repository": "https://github.com/bytecodealliance/wasm-micro-runtime.git",
+        "commit": "e14f74585e841401c626c217217e88eb8ab27094"
+      },
+      {
+        "path": "vendor/wasm3",
+        "repository": "https://github.com/wasm3/wasm3.git",
+        "commit": "28ecb9af6d2040e474a70f7cb7f43666740141fb"
+      },
+      {
+        "path": "vendor/wasmer",
+        "repository": "https://github.com/wasmerio/wasmer.git",
+        "commit": "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c"
+      },
+      {
+        "path": "vendor/wasmtime",
+        "repository": "https://github.com/bytecodealliance/wasmtime.git",
+        "commit": "ecd2589d64ee1201f41839e5cb98b23a0f204374"
+      },
+      {
+        "path": "vendor/webvm",
+        "repository": "https://github.com/leaningtech/webvm.git",
+        "commit": "57c9df237ad08ce821005093b48193c606278614"
+      },
+      {
+        "path": "vendor/yew",
+        "repository": "https://github.com/yewstack/yew.git",
+        "commit": "585469ff26f086e7306bb6371aed420ccf90abf4"
+      }
+    ]
   },
   "domains": [
     {
@@ -976,7 +1039,8 @@
       "flagships": 50,
       "components": 12,
       "models": 5,
-      "presets": 4
+      "presets": 4,
+      "upstreamSources": 12
     },
     "templateFields": [
       "id",

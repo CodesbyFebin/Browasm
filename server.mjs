@@ -87,6 +87,7 @@ transaction(() => {
 });
 
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'public/catalog.json'), 'utf8'));
+const knownSources = new Set(catalog.sources.map(source => source.id));
 const catalogById = new Map(catalog.templates.map(t => [t.id, t]));
 const extensionById = new Map(catalog.extensions.map(e => [e.id, e]));
 const modelById = new Map(catalog.models.map(m => [m.id, m]));
@@ -199,6 +200,13 @@ function validConfig(x) {
         !integer(cpu, 1, 64) || !integer(memory, 64, 65536) || !integer(replicas, 1, 100)) fail(422, 'Invalid runtime plan');
     config.runtime = { kind, target, cpu, memory, replicas };
   }
+  if (x.sourceIds !== undefined) {
+    if (!Array.isArray(x.sourceIds) || x.sourceIds.length > knownSources.size ||
+        !x.sourceIds.every(id => knownSources.has(id)) || new Set(x.sourceIds).size !== x.sourceIds.length) {
+      fail(422, 'Select distinct upstream sources from the catalog');
+    }
+    config.sourceIds = [...x.sourceIds];
+  }
   return config;
 }
 
@@ -254,6 +262,12 @@ function projectExport(id) {
     format: 'browasm/project-v3', id: p.id, version: p.version,
     config: p.config, notes, bookmarks, extensions,
   };
+  if (p.config.sourceIds?.length) {
+    content.sources = p.config.sourceIds.map(id => {
+      const { name, repository, commit, archive, sha256 } = catalog.sources.find(source => source.id === id);
+      return { id, name, repository, commit, archive, sha256 };
+    });
+  }
   return { ...content, sha256: sha256(canonical(content)) };
 }
 
@@ -388,7 +402,7 @@ route('PUT', '/api/projects/:id', async ctx => {
   const config = validConfig(await readBody(ctx.req));
   return receipted('project.update', id, { name: config.name }, () => {
     const current = project(id);
-    for (const key of ['layout', 'runtime']) {
+    for (const key of ['layout', 'runtime', 'sourceIds']) {
       if (config[key] === undefined && current.config[key] !== undefined) config[key] = current.config[key];
     }
     const at = nextStamp(current.updated);
@@ -819,6 +833,29 @@ const staticFiles = {
   '/catalog.json': ['catalog.json', 'application/json; charset=utf-8'],
 };
 
+const sourceAssets = new Map(catalog.sources.flatMap(source => [
+  [`/source-docs/${source.id}.txt`, { source, file: source.readme, type: 'text/plain; charset=utf-8' }],
+  ...(source.example ? [[`/source-examples/${source.id}/${source.example.filename}`, {
+    source, file: source.example.path, type: 'application/wasm', digest: source.example.sha256,
+  }]] : []),
+]));
+
+function sourceAsset({ source, file, digest }) {
+  const base = path.join(root, source.path);
+  let candidate;
+  try { candidate = fs.realpathSync(path.join(base, file)); }
+  catch (error) {
+    if (error.code === 'ENOENT') fail(404, 'Source checkout missing. Run git submodule update --init.');
+    throw error;
+  }
+  if (!candidate.startsWith(base + path.sep)) fail(404, 'Source file not available');
+  const data = fs.readFileSync(candidate);
+  if (digest && createHash('sha256').update(data).digest('hex') !== digest) {
+    fail(409, 'The example differs from the pinned upstream file');
+  }
+  return data;
+}
+
 function idOf(ctx) {
   const id = ctx.params.id;
   if (!uuid(id)) fail(404, 'Project not found');
@@ -872,6 +909,13 @@ const server = http.createServer(async (req, res) => {
         return reply(res, 200, out, head);
       }
       fail(404, 'API route not found');
+    }
+
+    const asset = sourceAssets.get(pathname);
+    if (method === 'GET' && asset) {
+      const body = sourceAsset(asset);
+      res.writeHead(200, { 'Content-Type': asset.type, 'Content-Length': body.length, 'Cache-Control': 'no-cache' });
+      return res.end(head ? undefined : body);
     }
 
     if (method === 'GET' && Object.hasOwn(staticFiles, pathname)) {

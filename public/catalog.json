@@ -1050,5 +1050,260 @@
    "name": "Test plan",
    "body": "Write the test cases that would have caught the bug described below.\n\n{{input}}"
   }
- ]
+ ],
+  "sources": [
+    {
+      "id": "wasmedge",
+      "archive": "WasmEdge-master.zip",
+      "repository": "https://github.com/WasmEdge/WasmEdge.git",
+      "commit": "07d475955d504f07c5da9549c08684588dfe5e73",
+      "sha256": "ae1fbfe8226781b3e04d6b87af8066c4694b3bb063c94b019e80d39dd950b1ac",
+      "files": 1350,
+      "gitlinks": 0,
+      "name": "WasmEdge",
+      "role": "Native runtime",
+      "description": "A native WebAssembly and WASI runtime. Start with the CMake build and its API documentation.",
+      "path": "vendor/wasmedge",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "CMakeLists.txt"
+    },
+    {
+      "id": "go-app",
+      "archive": "go-app-master.zip",
+      "repository": "https://github.com/maxence-charriere/go-app.git",
+      "commit": "6c366ee8a8c6ddab708a2222eb019ffbb9a00c2c",
+      "sha256": "56dd8e58a747ed3985c84940615dd7f5fa378917299c507de1a17ba6157da090",
+      "files": 105,
+      "gitlinks": 0,
+      "name": "go-app",
+      "role": "Application framework",
+      "description": "Go components for progressive web apps compiled to WebAssembly. The Go module defines the toolchain and dependencies.",
+      "path": "vendor/go-app",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "go.mod"
+    },
+    {
+      "id": "pyodide",
+      "archive": "pyodide-main.zip",
+      "repository": "https://github.com/pyodide/pyodide.git",
+      "commit": "9c23cae0b517e1658c2d042ebf93a8d1ba40126a",
+      "sha256": "1819e5cb3df3299a70a67eeaa9ce95ec3b7576aadea42cb3119b68573cb776b4",
+      "files": 572,
+      "gitlinks": 1,
+      "name": "Pyodide",
+      "role": "Browser language runtime",
+      "description": "CPython and its JavaScript bridge compiled for WebAssembly. The build uses Pyodide’s Python and Emscripten toolchains.",
+      "path": "vendor/pyodide",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "Makefile"
+    },
+    {
+      "id": "v86",
+      "archive": "v86-master.zip",
+      "repository": "https://github.com/copy/v86.git",
+      "commit": "3d290f2fcdde31e41a70374fc87fc6ba19bc6849",
+      "sha256": "a02bbd5127f8ab44da05d70bd226e855223141447f8b0ecba5fe9d28719b7e2f",
+      "files": 594,
+      "gitlinks": 0,
+      "name": "v86",
+      "role": "Browser emulator",
+      "description": "An x86 PC emulator that translates CPU instructions to WebAssembly in the browser. A bootable guest also needs a compatible image.",
+      "path": "vendor/v86",
+      "readme": "Readme.md",
+      "licenses": [
+        "LICENSE",
+        "LICENSE.MIT"
+      ],
+      "buildFile": "Makefile"
+    },
+    {
+      "id": "vim-wasm",
+      "archive": "vim.wasm-wasm.zip",
+      "repository": "https://github.com/rhysd/vim.wasm.git",
+      "commit": "f8eae828a41d1811f955f3387a6bb86402991518",
+      "sha256": "83701e3bfeb39b850eb07c4243c89bdd683498574ddf0f29a7aeb9597732fc28",
+      "files": 4340,
+      "gitlinks": 0,
+      "name": "vim.wasm",
+      "role": "Browser application",
+      "description": "A WebAssembly port of Vim that uses a worker and shared memory. Building the browser editor requires Emscripten.",
+      "path": "vendor/vim-wasm",
+      "readme": "README.md",
+      "licenses": [
+        "runtime/doc/uganda.txt"
+      ],
+      "buildFile": "wasm/README.md"
+    },
+    {
+      "id": "wasm-bindgen",
+      "archive": "wasm-bindgen-main.zip",
+      "repository": "https://github.com/wasm-bindgen/wasm-bindgen.git",
+      "commit": "22608f1fcbe330cdd7d9ff72b4df2863da4887c9",
+      "sha256": "ec28cb14250e522863329b387bb225801a89db5db22beee81a78d91d9b25149e",
+      "files": 4349,
+      "gitlinks": 0,
+      "name": "wasm-bindgen",
+      "role": "Build tool",
+      "description": "Rust and JavaScript bindings with build tooling and examples for browser WebAssembly.",
+      "path": "vendor/wasm-bindgen",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "buildFile": "Cargo.toml",
+      "example": {
+        "filename": "add.wasm",
+        "path": "examples/wasm-in-wasm/src/add.wasm",
+        "sha256": "6eeaec3f18adbffe83d6f5746571f99d33c6796a6e7adfae9d4895560875fc0c",
+        "export": "add",
+        "arguments": [
+          20,
+          22
+        ],
+        "result": "42",
+        "operandType": "i32"
+      }
+    },
+    {
+      "id": "wasm-micro-runtime",
+      "archive": "wasm-micro-runtime-main.zip",
+      "repository": "https://github.com/bytecodealliance/wasm-micro-runtime.git",
+      "commit": "e14f74585e841401c626c217217e88eb8ab27094",
+      "sha256": "0e1dedac8ac8af6f803d1f5a067cdbeeaed7166b2394871e43a22a2602daca58",
+      "files": 2191,
+      "gitlinks": 1,
+      "name": "Wasm Micro Runtime",
+      "role": "Native runtime",
+      "description": "A portable, small-footprint WebAssembly runtime for embedded and host environments.",
+      "path": "vendor/wasm-micro-runtime",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "product-mini/platforms/linux/CMakeLists.txt"
+    },
+    {
+      "id": "wasm3",
+      "archive": "wasm3-main.zip",
+      "repository": "https://github.com/wasm3/wasm3.git",
+      "commit": "28ecb9af6d2040e474a70f7cb7f43666740141fb",
+      "sha256": "632c79c1ac99af7645a49eeb932894cc943e01e7b78452f4c158b5ece2187cf5",
+      "files": 430,
+      "gitlinks": 0,
+      "name": "Wasm3",
+      "role": "Native runtime",
+      "description": "A small WebAssembly interpreter with embedded ports and standalone samples.",
+      "path": "vendor/wasm3",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "CMakeLists.txt",
+      "example": {
+        "filename": "fib32.wasm",
+        "path": "test/lang/fib32.wasm",
+        "sha256": "80073d9035c403b6caf62252600c5bda29cf2fb5e3f814ba723640fe047a6b87",
+        "export": "fib",
+        "arguments": [
+          10
+        ],
+        "result": "55",
+        "operandType": "i32"
+      }
+    },
+    {
+      "id": "wasmer",
+      "archive": "wasmer-main.zip",
+      "repository": "https://github.com/wasmerio/wasmer.git",
+      "commit": "5684dea91d0d2d70d13ba667b77dcb2ff5ea123c",
+      "sha256": "94871decdacb69b9cf9df7d7dc1ab0665dda86b98929a10053b6fead38ddc23a",
+      "files": 2357,
+      "gitlinks": 3,
+      "name": "Wasmer",
+      "role": "Native runtime",
+      "description": "A WebAssembly and WASIX runtime with a CLI, APIs, and benchmark modules.",
+      "path": "vendor/wasmer",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "Cargo.toml",
+      "example": {
+        "filename": "fib-iter.wasm",
+        "path": "benches/mods/fib_iter.wasm",
+        "sha256": "caa04ca9ccfb7bb071d13ba836482b7b1b85ee64a2ff2c4592c95801dadd0735",
+        "export": "run",
+        "arguments": [
+          10
+        ],
+        "result": "55",
+        "operandType": "i64"
+      }
+    },
+    {
+      "id": "wasmtime",
+      "archive": "wasmtime-main.zip",
+      "repository": "https://github.com/bytecodealliance/wasmtime.git",
+      "commit": "ecd2589d64ee1201f41839e5cb98b23a0f204374",
+      "sha256": "0fded96e642d82ef58e0e7778972fb97303721275f5e970a0a9356f46e6437f9",
+      "files": 7773,
+      "gitlinks": 3,
+      "name": "Wasmtime",
+      "role": "Native runtime",
+      "description": "A WebAssembly runtime with WASI and component-model support. The CLI and embedding libraries are defined in the Rust workspace.",
+      "path": "vendor/wasmtime",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE"
+      ],
+      "buildFile": "Cargo.toml"
+    },
+    {
+      "id": "webvm",
+      "archive": "webvm-main.zip",
+      "repository": "https://github.com/leaningtech/webvm.git",
+      "commit": "57c9df237ad08ce821005093b48193c606278614",
+      "sha256": "d31206144b5a247e79b4e0052304ee6a66038cac0e4820099b2d22f520cf3779",
+      "files": 103,
+      "gitlinks": 0,
+      "name": "WebVM",
+      "role": "Browser virtual machine",
+      "description": "A browser-based Linux workspace powered by CheerpX. The application source and its external execution engine have separate requirements.",
+      "path": "vendor/webvm",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE.txt"
+      ],
+      "buildFile": "package.json"
+    },
+    {
+      "id": "yew",
+      "archive": "yew-master.zip",
+      "repository": "https://github.com/yewstack/yew.git",
+      "commit": "585469ff26f086e7306bb6371aed420ccf90abf4",
+      "sha256": "dece19ea577935f320a314aec7fd740f3463178b8d26676094237171e21d753d",
+      "files": 1792,
+      "gitlinks": 0,
+      "name": "Yew",
+      "role": "Application framework",
+      "description": "A Rust framework for reactive browser interfaces compiled to WebAssembly. Example apps live in its Cargo workspace.",
+      "path": "vendor/yew",
+      "readme": "README.md",
+      "licenses": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "buildFile": "Cargo.toml"
+    }
+  ]
 }

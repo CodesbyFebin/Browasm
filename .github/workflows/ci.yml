@@ -19,3 +19,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm run check
+
+  source-pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: git submodule update --init --depth 1 --jobs 4
+      - run: npm run check:sources
+      - run: npm test

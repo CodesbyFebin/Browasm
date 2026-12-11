@@ -520,6 +520,14 @@ async function viewBuilder(visible, refresh) {
         <label class="check"><input type="checkbox" id="b-notes" ${S.cfg.notes ? 'checked' : ''}> Project notes</label>
         <label class="check"><input type="checkbox" id="b-bookmarks" ${S.cfg.bookmarks ? 'checked' : ''}> Bookmarks</label>
 
+        <details class="source-picker">
+          <summary>Upstream sources</summary>
+          <p class="muted">Select the source projects to include in this build’s export.</p>
+          ${S.catalog.sources.map(source => `
+            <label class="check"><input type="checkbox" data-build-source="${esc(source.id)}"
+              ${S.cfg.sourceIds?.includes(source.id) ? 'checked' : ''}> ${esc(source.name)}</label>`).join('')}
+        </details>
+
         <div class="toolbar">
           <button class="primary" id="b-save">${S.projectId ? 'Update build' : 'Save build'}</button>
           <button id="b-duplicate">Save as new</button>
@@ -554,6 +562,7 @@ async function viewBuilder(visible, refresh) {
     accent: el('b-accent').value,
     notes: el('b-notes').checked,
     bookmarks: el('b-bookmarks').checked,
+    sourceIds: [...view.querySelectorAll('[data-build-source]:checked')].map(input => input.dataset.buildSource),
   });
 
   function paint() {
@@ -565,6 +574,7 @@ async function viewBuilder(visible, refresh) {
 
   ['b-name', 'b-template', 'b-theme', 'b-accent', 'b-notes', 'b-bookmarks']
     .forEach(id => { el(id).oninput = paint; el(id).onchange = paint; });
+  view.querySelectorAll('[data-build-source]').forEach(input => { input.onchange = paint; });
 
   let extrasVersion = 0;
   async function renderExtras() {
@@ -758,6 +768,7 @@ async function viewWasm(visible) {
       </div>
     </div>`;
 
+  showSourceExamples();
   const { instance } = await WebAssembly.instantiate(bytes);
   if (!visible()) return;
 
@@ -789,6 +800,44 @@ async function viewWasm(visible) {
       javascript: { ms: +jsMs.toFixed(2), opsPerSec: Math.round(n / (jsMs / 1000)), result: acc2 },
       note: 'A one-instruction call across the JS boundary is the worst case for WASM; this measures overhead, not speed-up.',
     }, null, 2);
+  };
+}
+
+function showSourceExamples() {
+  const section = document.createElement('section');
+  section.className = 'panel source-panel';
+  const sources = S.catalog.sources.filter(source => source.example);
+  section.innerHTML = `
+    <h2>Upstream WebAssembly examples</h2>
+    <p class="muted">These modules come from the pinned source projects. Your browser runs them in its WebAssembly engine.</p>
+    <div class="toolbar">${sources.map(source => `<button data-example="${esc(source.id)}">
+      ${esc(source.name)} · ${esc(source.example.export)}(${source.example.arguments.join(', ')})
+    </button>`).join('')}</div>
+    <pre class="code" aria-live="polite">Choose an example.</pre>`;
+  view.append(section);
+  const output = section.querySelector('pre');
+  let requestId = 0;
+  section.onclick = async event => {
+    const id = event.target.closest('[data-example]')?.dataset.example;
+    const source = sources.find(source => source.id === id);
+    if (!source) return;
+    const current = ++requestId;
+    const example = source.example;
+    output.textContent = 'Loading the pinned module…';
+    try {
+      const response = await request(`/source-examples/${id}/${example.filename}`);
+      if (!response.ok) throw new Error((await response.json()).error);
+      const module = await WebAssembly.compile(await response.arrayBuffer());
+      if (WebAssembly.Module.imports(module).length) throw new Error('This example should have no host imports');
+      const args = example.operandType === 'i64' ? example.arguments.map(value => BigInt(value)) : example.arguments;
+      const result = String(new WebAssembly.Instance(module).exports[example.export](...args));
+      if (result !== example.result) throw new Error('The example returned an unexpected result');
+      if (section.isConnected && current === requestId) {
+        output.textContent = JSON.stringify({ source: source.name, commit: source.commit, result }, null, 2);
+      }
+    } catch (error) {
+      if (section.isConnected && current === requestId) output.textContent = error.message;
+    }
   };
 }
 
@@ -829,6 +878,44 @@ async function viewStore(visible, refresh) {
     try { await api('extensions/' + b.dataset.remove, { method: 'DELETE' }); toast('Removed'); refresh(); }
     catch (error) { toast(error.message, 'err'); }
   });
+  showSources();
+}
+
+function showSources() {
+  const section = document.createElement('section');
+  section.className = 'panel source-panel';
+  section.innerHTML = `
+    <h2>Upstream source projects</h2>
+    <p class="muted">These source trees are pinned to the commits in the uploaded ZIPs. Attach them to a build in Builder Studio.</p>
+    <div class="grid cols">${S.catalog.sources.map(source => {
+      const upstream = source.repository.replace(/\.git$/, '');
+      const tree = `${upstream}/tree/${source.commit}`;
+      return `<section class="card">
+        <small>${esc(source.role)}</small>
+        <h3>${esc(source.name)}</h3>
+        <p>${esc(source.description)}</p>
+        <p class="mono muted">${esc(source.commit.slice(0, 12))} · ${source.files} archive entries</p>
+        <p>Build entry: <a href="${esc(tree + '/' + source.buildFile)}" target="_blank" rel="noopener noreferrer">${esc(source.buildFile)}</a></p>
+        <div class="toolbar">
+          <button data-read-source="${esc(source.id)}">Read local README</button>
+          <a href="${esc(tree)}" target="_blank" rel="noopener noreferrer">Pinned source</a>
+          ${source.licenses.map((file, index) => `<a href="${esc(tree + '/' + file)}" target="_blank" rel="noopener noreferrer">License${source.licenses.length > 1 ? ' ' + (index + 1) : ''}</a>`).join('')}
+        </div>
+      </section>`;
+    }).join('')}</div>`;
+  view.append(section);
+  section.onclick = async event => {
+    const id = event.target.closest('[data-read-source]')?.dataset.readSource;
+    const source = S.catalog.sources.find(source => source.id === id);
+    if (!source) return;
+    const panel = openModal(source.name + ' README', '<pre class="code tall" aria-live="polite">Loading README…</pre>');
+    const output = panel.querySelector('pre');
+    try {
+      const response = await request(`/source-docs/${source.id}.txt`);
+      if (!response.ok) throw new Error((await response.json()).error);
+      output.textContent = await response.text();
+    } catch (error) { output.textContent = error.message; }
+  };
 }
 
 /* ------------------------------------------------------------------ export */
