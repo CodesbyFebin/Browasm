@@ -41,6 +41,15 @@ CREATE TABLE IF NOT EXISTS workloads(
   created TEXT NOT NULL, updated TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS extensions(
   id TEXT PRIMARY KEY, installed TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS team(
+  id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, role TEXT NOT NULL, status TEXT NOT NULL, created TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS releases(
+  id TEXT PRIMARY KEY, project_id TEXT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, bytes INTEGER NOT NULL, created TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS releases_project_idx ON releases(project_id);
+CREATE TABLE IF NOT EXISTS jobs(
+  id TEXT PRIMARY KEY, kind TEXT NOT NULL, label TEXT NOT NULL, status TEXT NOT NULL,
+  log TEXT NOT NULL, created TEXT NOT NULL, finished TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS presets(
   id TEXT PRIMARY KEY, name TEXT NOT NULL, body TEXT NOT NULL, created TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS receipts(
@@ -343,7 +352,7 @@ const uuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 
 /* --- meta --- */
 route('GET', '/api/health', () => ({
-  status: 'ok', uptime: Math.round((Date.now() - startedAt) / 1000),
+  status: 'ok', runtimeVersion: '2.1.0', uptime: Math.round((Date.now() - startedAt) / 1000),
   templates: catalog.templates.length, flagships: catalog.flagships.length, version: 3,
 }));
 
@@ -646,11 +655,11 @@ route('GET', '/api/manifests', () => {
 });
 
 /* --- extensions --- */
-route('GET', '/api/extensions', () => catalog.extensions.map(e => ({
+route('GET', '/api/components', () => catalog.extensions.map(e => ({
   ...e, installed: Boolean(db.prepare('SELECT 1 FROM extensions WHERE id=?').get(e.id)),
 })));
 
-route('POST', '/api/extensions/:id/install', ctx => {
+route('POST', '/api/components/:id/install', ctx => {
   if (!extensionById.has(ctx.params.id)) fail(404, 'Extension not found');
   return receipted('extension.install', ctx.params.id, {}, () => {
     db.prepare('INSERT OR IGNORE INTO extensions(id,installed) VALUES(?,?)').run(ctx.params.id, now());
@@ -658,7 +667,7 @@ route('POST', '/api/extensions/:id/install', ctx => {
   });
 });
 
-route('DELETE', '/api/extensions/:id', ctx => {
+route('DELETE', '/api/components/:id', ctx => {
   if (!extensionById.has(ctx.params.id)) fail(404, 'Extension not found');
   return receipted('extension.remove', ctx.params.id, {}, () => {
     db.prepare('DELETE FROM extensions WHERE id=?').run(ctx.params.id);
@@ -678,7 +687,9 @@ route('GET', '/api/receipts', ctx => {
 route('GET', '/api/receipts/verify', () => verifyChain());
 
 /* --- self test --- */
-route('GET', '/api/selftest', () => {
+route('GET', '/api/selftest', () => runSelftest());
+
+function runSelftest() {
   const results = [];
   const check = (name, fn) => {
     const t0 = process.hrtime.bigint();
@@ -748,12 +759,14 @@ route('GET', '/api/selftest', () => {
     expect(notes === 0 && marks === 0, 'orphan rows remain');
     return 'notes and bookmarks removed with the project';
   }));
-  check('wasm module executes', () => {
-    const bytes = Uint8Array.from([0, 97, 115, 109, 1, 0, 0, 0, 1, 7, 1, 96, 2, 127, 127, 1, 127, 3, 2, 1, 0, 7, 7, 1, 3, 97, 100, 100, 0, 0, 10, 9, 1, 7, 0, 32, 0, 32, 1, 106, 11]);
-    const module = new WebAssembly.Module(bytes);
-    const instance = new WebAssembly.Instance(module);
-    expect(instance.exports.add(20, 22) === 42, 'add(20,22) was not 42');
-    return '41-byte module returns 42';
+  check('wasm modules execute', () => {
+    const executable = catalog.modules.filter(module => module.bytes);
+    expect(executable.length === 2, 'expected two executable modules');
+    const results = executable.map(module => new WebAssembly.Instance(
+      new WebAssembly.Module(Uint8Array.from(module.bytes))
+    ).exports[module.export](20, 22));
+    expect(results[0] === 42 && results[1] === 440, 'unexpected arithmetic result');
+    return 'add returned 42 and multiply returned 440';
   });
   check('note writes move project.updated', () => fixture(() => {
     const id = randomUUID();
@@ -774,8 +787,15 @@ route('GET', '/api/selftest', () => {
     return 'verified with a temporary project';
   }));
 
+  check('resource catalog and viewer boundary', () => {
+    expect(catalog.resources.length === 50, 'expected 50 resources');
+    expect(new Set(catalog.resources.map(resource => resource.section)).size === 4, 'expected four resource sections');
+    expect(!visibleTables.has('sqlite_master'), 'SQLite internals exposed');
+    return '50 resources, four sections, whitelisted database tables';
+  });
+
   return { ran: now(), passed: results.filter(r => r.pass).length, total: results.length, results };
-});
+}
 
 /* --- settings --- */
 route('GET', '/api/settings', () => ({
@@ -805,6 +825,151 @@ route('PUT', '/api/settings', async ctx => {
   });
 });
 
+/* --- releases --- */
+const releaseQuery = `
+  SELECT r.*, json_extract(receipts.payload, '$.sha256') AS sha256
+  FROM releases r
+  JOIN receipts ON receipts.action='release.create' AND receipts.subject=r.id
+`;
+route('GET', '/api/releases', () => db.prepare(releaseQuery + ' ORDER BY r.created DESC, r.id').all());
+
+route('POST', '/api/projects/:id/release', ctx => {
+  const projectId = idOf(ctx);
+  const id = randomUUID();
+  const payload = {};
+  return receipted('release.create', id, payload, () => {
+    const bundle = projectExport(projectId);
+    const row = { id, project_id: projectId, name: bundle.config.name, bytes: Buffer.byteLength(JSON.stringify(bundle)),
+      created: now(), sha256: bundle.sha256 };
+    db.prepare('INSERT INTO releases(id,project_id,name,bytes,created) VALUES(?,?,?,?,?)')
+      .run(row.id, row.project_id, row.name, row.bytes, row.created);
+    Object.assign(payload, { projectId, sha256: row.sha256, bytes: row.bytes });
+    return created(row);
+  });
+});
+
+route('DELETE', '/api/releases/:id', ({ params: { id } }) => {
+  return receipted('release.delete', id, {}, () => {
+    if (!db.prepare('DELETE FROM releases WHERE id=?').run(id).changes) fail(404, 'Release not found');
+    return { deleted: true };
+  });
+});
+
+/* --- local diagnostics --- */
+const requestLog = [];
+const visibleTables = new Map([
+  ['projects', ['id', 'config', 'version', 'updated']],
+  ['project_notes', ['project_id', 'updated']],
+  ['project_bookmarks', ['id', 'project_id', 'title', 'created']],
+  ['chats', ['id', 'title', 'model', 'created', 'updated']],
+  ['messages', ['id', 'chat_id', 'role', 'created']],
+  ['workloads', ['id', 'name', 'runtime', 'cpu', 'memory', 'replicas', 'status', 'created', 'updated']],
+  ['extensions', ['id', 'installed']],
+  ['team', ['id', 'email', 'role', 'status', 'created']],
+  ['releases', ['id', 'project_id', 'name', 'bytes', 'created']],
+  ['jobs', ['id', 'kind', 'label', 'status', 'created', 'finished']],
+  ['presets', ['id', 'name', 'created']],
+  ['receipts', ['seq', 'id', 'action', 'subject', 'prev', 'hash', 'created']],
+  ['settings', ['key']],
+]);
+
+route('GET', '/api/resources', () => ({
+  source: catalog.resourceSource,
+  sections: [...new Set(catalog.resources.map(resource => resource.section))],
+  entries: catalog.resources,
+}));
+route('GET', '/api/logs', () => [...requestLog].reverse());
+route('GET', '/api/db/tables', () => [...visibleTables.keys()]);
+route('GET', '/api/db/:table', ({ params: { table } }) => {
+  const columns = visibleTables.get(table);
+  if (!columns) fail(404, 'Table is not available');
+  const rows = db.prepare(`SELECT ${columns.join(', ')} FROM ${table} ORDER BY rowid DESC LIMIT 100`).all();
+  return { table, columns, rows, total: db.prepare(`SELECT count(*) AS count FROM ${table}`).get().count };
+});
+
+route('GET', '/api/analytics', () => ({
+  projectsByTemplate: db.prepare(`SELECT json_extract(config, '$.template') AS label, count(*) AS count
+    FROM projects WHERE json_valid(config) GROUP BY label ORDER BY count DESC, label`).all(),
+  receiptsByDay: db.prepare(`SELECT substr(created, 1, 10) AS label, count(*) AS count FROM receipts
+    GROUP BY label ORDER BY label DESC LIMIT 30`).all().reverse(),
+  workloadsByStatus: db.prepare('SELECT status AS label, count(*) AS count FROM workloads GROUP BY status ORDER BY status').all(),
+}));
+
+/* --- local team records --- */
+const teamRoles = new Set(['owner', 'editor', 'viewer']);
+function validMember(body) {
+  const email = text(body.email, 'Email', 254).trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail(422, 'Enter a valid email');
+  if (!teamRoles.has(body.role)) fail(422, 'Unknown team role');
+  return { email, role: body.role };
+}
+function checkMemberEmail(email, id) {
+  if (db.prepare('SELECT id FROM team WHERE email=? AND id<>?').get(email, id)) {
+    fail(409, 'That email is already recorded');
+  }
+}
+
+route('GET', '/api/team', () => db.prepare('SELECT * FROM team ORDER BY created DESC, id').all());
+route('POST', '/api/team', async ({ req }) => {
+  const member = validMember(await readBody(req));
+  const row = { id: randomUUID(), ...member, status: 'recorded', created: now() };
+  return receipted('team.create', row.id, { role: row.role }, () => {
+    checkMemberEmail(row.email, row.id);
+    db.prepare('INSERT INTO team(id,email,role,status,created) VALUES(?,?,?,?,?)')
+      .run(row.id, row.email, row.role, row.status, row.created);
+    return created(row);
+  });
+});
+route('PUT', '/api/team/:id', async ({ req, params: { id } }) => {
+  const body = await readBody(req);
+  const payload = {};
+  return receipted('team.update', id, payload, () => {
+    const existing = db.prepare('SELECT * FROM team WHERE id=?').get(id);
+    if (!existing) fail(404, 'Team record not found');
+    const member = validMember({ ...existing, ...body });
+    checkMemberEmail(member.email, id);
+    payload.role = member.role;
+    db.prepare('UPDATE team SET email=?, role=? WHERE id=?').run(member.email, member.role, id);
+    return { ...existing, ...member };
+  });
+});
+route('DELETE', '/api/team/:id', ({ params: { id } }) => {
+  return receipted('team.delete', id, {}, () => {
+    if (!db.prepare('DELETE FROM team WHERE id=?').run(id).changes) fail(404, 'Team record not found');
+    return { deleted: true };
+  });
+});
+
+/* --- deterministic local jobs --- */
+const jobTypes = new Map([
+  ['selftest', { label: 'Run self-tests', run: () => {
+    const checks = runSelftest();
+    return { pass: checks.passed === checks.total, log: `${checks.passed} of ${checks.total} self-checks passed.` };
+  } }],
+  ['receipts', { label: 'Verify receipt chain', run: () => {
+    const chain = verifyChain();
+    return { pass: chain.ok, log: chain.ok ? `Verified ${chain.links} receipts.` : `First broken receipt: ${chain.at}.` };
+  } }],
+  ['catalog', { label: 'Check template links', run: () => {
+    const valid = catalog.flagships.filter(flagship => catalogById.has(flagship.template)).length;
+    return { pass: valid === catalog.flagships.length, log: `${valid} of ${catalog.flagships.length} flagship links resolved.` };
+  } }],
+]);
+route('GET', '/api/jobs', () => db.prepare('SELECT * FROM jobs ORDER BY created DESC, id').all());
+route('POST', '/api/jobs/:kind/run', ({ params: { kind } }) => {
+  const job = jobTypes.get(kind);
+  if (!job) fail(404, 'Unknown local job');
+  const id = randomUUID();
+  const started = now();
+  const result = job.run();
+  const row = { id, kind, label: job.label, status: result.pass ? 'completed' : 'failed', log: result.log, created: started, finished: now() };
+  return receipted('job.run', id, { kind, status: row.status }, () => {
+    db.prepare('INSERT INTO jobs(id,kind,label,status,log,created,finished) VALUES(?,?,?,?,?,?,?)')
+      .run(row.id, row.kind, row.label, row.status, row.log, row.created, row.finished);
+    return created(row);
+  });
+});
+
 /* ------------------------------------------------------------------ stub responder */
 
 /**
@@ -829,6 +994,11 @@ function stubReply(prompt, model) {
 const staticFiles = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/core.js': ['core.js', 'text/javascript; charset=utf-8'],
+  '/views-factory.js': ['views-factory.js', 'text/javascript; charset=utf-8'],
+  '/views-runtime.js': ['views-runtime.js', 'text/javascript; charset=utf-8'],
+  '/views-ai.js': ['views-ai.js', 'text/javascript; charset=utf-8'],
+  '/views-workspace.js': ['views-workspace.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/catalog.json': ['catalog.json', 'application/json; charset=utf-8'],
 };
@@ -879,6 +1049,12 @@ function securityHeaders(res) {
 
 const server = http.createServer(async (req, res) => {
   securityHeaders(res);
+  const started = performance.now();
+  let requestRoute = 'unmatched';
+  res.once('finish', () => {
+    requestLog.push({method:req.method, route:requestRoute, status:res.statusCode, ms:Math.round(performance.now() - started), at:now()});
+    if (requestLog.length > 100) requestLog.shift();
+  });
   const head = req.method === 'HEAD';
   const method = head ? 'GET' : req.method;
   try {
@@ -898,10 +1074,12 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname.startsWith('/api/')) {
       checkAuth(req);
+      const apiPath = pathname.replace(/^\/api\/extensions(?=\/|$)/, '/api/components');
       for (const entry of routes) {
         if (entry.method !== method) continue;
-        const params = matchPattern(entry.pattern, pathname);
+        const params = matchPattern(entry.pattern, apiPath);
         if (!params) continue;
+        requestRoute = entry.pattern;
         const out = await entry.handler({ req, res, url, params });
         if (out?.[CREATED]) {
           return reply(res, 201, out.body, head);

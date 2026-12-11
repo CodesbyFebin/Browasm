@@ -1,38 +1,74 @@
 {
-  "specVersion": "1.0.0",
+  "specVersion": "2.0.0",
   "product": {
     "name": "Browasm",
-    "tagline": "Browser engineering and runtime workspace",
-    "positioning": "A local application for designing browser configurations, planning workloads and trying prompt workflows.",
-    "honestyRule": "Label every surface according to the capabilities it actually provides.",
-    "audience": [
-      "Browser prototype builders",
-      "WebAssembly learners",
-      "Local workflow developers"
-    ]
+    "tagline": "One local workspace for browser configuration design, WebAssembly experiments, workload planning and LLM prompting.",
+    "positioning": "A design and record tool. Not a browser engine, not a runtime host, not a model runner.",
+    "honestyRule": "Every surface is labelled real, simulated or absent. No feature may imply a capability the build does not have.",
+    "audience": "Solo developers and designers who prototype browser concepts and want their work persisted locally."
   },
   "stack": {
-    "runtime": ">=22.13.0",
+    "runtime": "Node.js >= 22.13.0",
+    "reason": "node:sqlite is built in; no dependency is needed for persistence",
     "dependencies": [],
-    "moduleSystem": "module",
-    "fileMap": {
-      "start.mjs": "Runtime floor, startup and spec generation",
-      "server.mjs": "SQLite schema, migration, domain logic and HTTP route table",
-      "package.json": "Node engines and npm entry points",
-      ".nvmrc": "Default development Node major",
-      ".gitmodules": "Upstream source repositories at archived revisions",
-      ".env.example": "Local runtime configuration examples",
-      ".gitignore": "Ignore local databases and environment overrides",
-      "LICENSE": "MIT license",
-      "README.md": "Setup, capability states, API, migration and audit notes",
-      "public/index.html": "Workspace shell, palette and accessible dialogs",
-      "public/style.css": "Theme tokens and responsive layout",
-      "public/app.js": "Hash router, all fifteen views and client behavior",
-      "public/catalog.json": "Factory templates, flagship links, components, models and prompt defaults",
-      "smoke.test.mjs": "Seven integration tests",
-      ".github/workflows/ci.yml": "Node 22 and 24 test matrix",
-      "spec/browasm-spec.json": "Generated blueprint for the shipped source"
-    },
+    "moduleSystem": "ES modules, type=module",
+    "frontend": "Vanilla HTML, CSS custom properties, one ES module per concern; no bundler, no framework",
+    "database": "SQLite via node:sqlite, WAL, foreign keys on",
+    "entrypoint": "start.mjs (version guard) -> server.mjs",
+    "files": [
+      {
+        "path": "start.mjs",
+        "role": "version guard, then dynamic import of the server"
+      },
+      {
+        "path": "server.mjs",
+        "role": "schema, route table, domain rules, HTTP server"
+      },
+      {
+        "path": "public/index.html",
+        "role": "shell: nav, top bar, view outlet, dialogs"
+      },
+      {
+        "path": "public/style.css",
+        "role": "tokens, layout, components"
+      },
+      {
+        "path": "public/core.js",
+        "role": "state, api client, escaping, router, palette, dialogs, boot"
+      },
+      {
+        "path": "public/views-factory.js",
+        "role": "dashboard, templates, flagship, builder, wasm, components, export"
+      },
+      {
+        "path": "public/views-runtime.js",
+        "role": "workloads, manifests, agent jobs, releases, provenance, self-test"
+      },
+      {
+        "path": "public/views-ai.js",
+        "role": "chat, models, prompt lab"
+      },
+      {
+        "path": "public/views-workspace.js",
+        "role": "analytics, team, settings, full-stack lab, guide"
+      },
+      {
+        "path": "public/app.js",
+        "role": "imports the view modules and boots"
+      },
+      {
+        "path": "public/catalog.json",
+        "role": "data: 105 templates, 50 flagships, 40 components, 8 modules, 5 models, 4 presets"
+      },
+      {
+        "path": "smoke.test.mjs",
+        "role": "Nine HTTP-level tests"
+      },
+      {
+        "path": "FIXES.md",
+        "role": "defect list for the single-file build this merged"
+      }
+    ],
     "gitSubmodules": [
       {
         "path": "vendor/wasmedge",
@@ -99,45 +135,28 @@
   "domains": [
     {
       "id": "factory",
-      "owns": [
-        "Templates",
-        "Flagship mapping",
-        "Projects",
-        "Notes",
-        "Bookmarks",
-        "Browser previews",
-        "Exports",
-        "Component selections",
-        "WASM lab"
-      ]
+      "label": "Factory",
+      "owns": "Template catalog, build configuration, components, export bundles"
     },
     {
       "id": "runtime",
-      "owns": [
-        "Workload registry",
-        "Simulated workload states",
-        "Kubernetes YAML",
-        "Receipt chain",
-        "Diagnostics"
-      ]
+      "label": "Runtime",
+      "owns": "Workloads, manifests, local jobs, release records, receipts, self-tests"
     },
     {
       "id": "ai",
-      "owns": [
-        "Conversations",
-        "Messages",
-        "Model references",
-        "Prompt presets",
-        "Stub responder"
-      ]
+      "label": "AI",
+      "owns": "Conversations, model references, prompt presets"
     },
     {
-      "id": "help",
-      "owns": [
-        "Run guide",
-        "Capability descriptions",
-        "Local setup"
-      ]
+      "id": "workspace",
+      "label": "Workspace",
+      "owns": "SQLite analytics, local team records, persisted settings"
+    },
+    {
+      "id": "devtools",
+      "label": "Devtools",
+      "owns": "Local API, database and request inspection, resource library, run guide"
     }
   ],
   "views": [
@@ -149,11 +168,11 @@
       "route": "#dashboard"
     },
     {
-      "id": "library",
-      "label": "Template library",
+      "id": "templates",
+      "label": "Templates",
       "glyph": "◫",
       "domain": "factory",
-      "route": "#library"
+      "route": "#templates"
     },
     {
       "id": "flagship",
@@ -178,7 +197,7 @@
     },
     {
       "id": "store",
-      "label": "Component store",
+      "label": "Components",
       "glyph": "▦",
       "domain": "factory",
       "route": "#store"
@@ -203,6 +222,20 @@
       "glyph": "⌗",
       "domain": "runtime",
       "route": "#k8s"
+    },
+    {
+      "id": "agents",
+      "label": "Agent jobs",
+      "glyph": "◍",
+      "domain": "runtime",
+      "route": "#agents"
+    },
+    {
+      "id": "releases",
+      "label": "Releases",
+      "glyph": "⤴",
+      "domain": "runtime",
+      "route": "#releases"
     },
     {
       "id": "receipts",
@@ -240,10 +273,45 @@
       "route": "#promptlab"
     },
     {
+      "id": "analytics",
+      "label": "Analytics",
+      "glyph": "◫",
+      "domain": "workspace",
+      "route": "#analytics"
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "glyph": "◍",
+      "domain": "workspace",
+      "route": "#team"
+    },
+    {
+      "id": "settings",
+      "label": "Settings",
+      "glyph": "⚙",
+      "domain": "workspace",
+      "route": "#settings"
+    },
+    {
+      "id": "stacklab",
+      "label": "Full-stack lab",
+      "glyph": "⧉",
+      "domain": "devtools",
+      "route": "#stacklab"
+    },
+    {
+      "id": "resources",
+      "label": "WASM resources",
+      "glyph": "⌸",
+      "domain": "devtools",
+      "route": "#resources"
+    },
+    {
       "id": "guide",
       "label": "Run guide",
       "glyph": "?",
-      "domain": "help",
+      "domain": "devtools",
       "route": "#guide"
     }
   ],
@@ -528,7 +596,7 @@
     },
     {
       "method": "GET",
-      "path": "/api/extensions",
+      "path": "/api/components",
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -536,7 +604,7 @@
     },
     {
       "method": "POST",
-      "path": "/api/extensions/:id/install",
+      "path": "/api/components/:id/install",
       "params": [
         "id"
       ],
@@ -546,7 +614,7 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/extensions/:id",
+      "path": "/api/components/:id",
       "params": [
         "id"
       ],
@@ -593,6 +661,130 @@
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
       "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/releases",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:id/release",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/releases/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/resources",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/logs",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/db/tables",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/db/:table",
+      "params": [
+        "table"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/team",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/team",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/team/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/team/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/jobs",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/jobs/:kind/run",
+      "params": [
+        "kind"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
     }
   ],
   "tables": [
@@ -615,8 +807,7 @@
           "name": "updated",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     },
     {
       "name": "project_notes",
@@ -632,14 +823,6 @@
         {
           "name": "updated",
           "type": "TEXT"
-        }
-      ],
-      "foreignKeys": [
-        {
-          "column": "project_id",
-          "referencedTable": "projects",
-          "referencedColumn": "id",
-          "onDelete": "CASCADE"
         }
       ]
     },
@@ -666,14 +849,6 @@
           "name": "created",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": [
-        {
-          "column": "project_id",
-          "referencedTable": "projects",
-          "referencedColumn": "id",
-          "onDelete": "CASCADE"
-        }
       ]
     },
     {
@@ -699,8 +874,7 @@
           "name": "updated",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     },
     {
       "name": "messages",
@@ -724,14 +898,6 @@
         {
           "name": "created",
           "type": "TEXT"
-        }
-      ],
-      "foreignKeys": [
-        {
-          "column": "chat_id",
-          "referencedTable": "chats",
-          "referencedColumn": "id",
-          "onDelete": "CASCADE"
         }
       ]
     },
@@ -778,8 +944,7 @@
           "name": "updated",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     },
     {
       "name": "extensions",
@@ -792,8 +957,90 @@
           "name": "installed",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
+    },
+    {
+      "name": "team",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "email",
+          "type": "TEXT"
+        },
+        {
+          "name": "role",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "name": "releases",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "bytes",
+          "type": "INTEGER"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ]
+    },
+    {
+      "name": "jobs",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "kind",
+          "type": "TEXT"
+        },
+        {
+          "name": "label",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "log",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        },
+        {
+          "name": "finished",
+          "type": "TEXT"
+        }
+      ]
     },
     {
       "name": "presets",
@@ -814,8 +1061,7 @@
           "name": "created",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     },
     {
       "name": "receipts",
@@ -852,8 +1098,7 @@
           "name": "created",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     },
     {
       "name": "settings",
@@ -866,304 +1111,321 @@
           "name": "value",
           "type": "TEXT"
         }
-      ],
-      "foreignKeys": []
+      ]
     }
   ],
   "invariants": [
     {
       "id": "I1",
-      "rule": "Reject a Host outside the configured origins with status 421."
+      "rule": "A request whose Host is not in BROWASM_ORIGINS is rejected with 421 before routing."
     },
     {
       "id": "I2",
-      "rule": "Reject foreign Origins on every write and require an exact JSON media type on body routes."
+      "rule": "A non-GET request carrying an Origin outside the allowlist is rejected with 403."
     },
     {
       "id": "I3",
-      "rule": "Match routes by method and exact segment count so appended segments return 404."
+      "rule": "Body content type must be exactly application/json; anything else is 415."
     },
     {
       "id": "I4",
-      "rule": "Only created(body) carries a status override and arrays remain ordinary response bodies."
+      "rule": "Bodies over 65536 bytes are rejected with 413 while streaming, not after buffering."
     },
     {
       "id": "I5",
-      "rule": "Render HttpError through the HTTP request boundary and keep unexpected errors generic."
+      "rule": "Route patterns match on segment count; extra segments are a 404, never a silent match."
     },
     {
       "id": "I6",
-      "rule": "Enable foreign keys and cascade children when a project or conversation is deleted."
+      "rule": "Every successful write appends exactly one receipt: sha256(canonical({action, subject, payload, prev, created}))."
     },
     {
       "id": "I7",
-      "rule": "Advance the parent project timestamp when notes or bookmarks change."
+      "rule": "Writing notes or a bookmark updates the parent project's updated timestamp."
     },
     {
       "id": "I8",
-      "rule": "Keep unsaved notes in a module-level project buffer across view renders."
+      "rule": "Deleting a project cascades to its notes and bookmarks; no orphan rows."
     },
     {
       "id": "I9",
-      "rule": "Hash key-sorted export JSON including the project id and verify it with SubtleCrypto."
+      "rule": "Export checksums hash a key-sorted JSON body that includes the project id, and can be recomputed in the browser."
     },
     {
       "id": "I10",
-      "rule": "Commit each API mutation with its receipt and verify the chain from its genesis."
+      "rule": "Stored config JSON is parsed defensively; a corrupt row returns 500 with a message, never an unhandled throw."
     },
     {
       "id": "I11",
-      "rule": "Store server-owned data in SQLite and preserve existing projects and chat messages on upgrade."
+      "rule": "The UI never overwrites unsaved notes: a dirty buffer survives re-render and navigation."
     },
     {
       "id": "I12",
-      "rule": "Put destructive actions and text entry in accessible dialogs and focus the current heading."
+      "rule": "Simulated surfaces carry a visible label in the view and in the run guide."
+    },
+    {
+      "id": "I12b",
+      "rule": "A release records a checksum and never claims a URL or a deployment."
     },
     {
       "id": "I13",
-      "rule": "Bound loading time and keep stale requests from replacing the current view."
+      "rule": "No inline script and no external asset: script-src 'self', connect-src 'self'."
     },
     {
       "id": "I14",
-      "rule": "Label simulated actions and stub replies and use only fields present in the shipped catalog."
+      "rule": "The server exits with a readable message, not a stack trace, on an unsupported Node version or a busy port."
+    },
+    {
+      "id": "I15",
+      "rule": "The database viewer is read-only and serves only whitelisted table names."
+    },
+    {
+      "id": "I16",
+      "rule": "Only modules carrying executable bytes may be presented as WebAssembly; the rest say reference."
+    },
+    {
+      "id": "I17",
+      "rule": "Analytics values are SQL results; an empty database yields empty charts."
     }
   ],
   "tokens": {
     "dark": {
-      "--accent": "#72e6c4",
-      "--accent-ink": "#06231d",
-      "--bg": "#0a0f18",
-      "--bg-soft": "#0f1725",
-      "--panel": "#121c2b",
-      "--line": "#253449",
-      "--line-soft": "#1b2739",
-      "--ink": "#e9eef7",
-      "--ok": "#6ee7b7",
-      "--warn": "#f3c46b",
-      "--bad": "#f2879a"
+      "accent": "#72e6c4",
+      "accent-ink": "#06231d",
+      "bg": "#0a0f18",
+      "bg-soft": "#0f1725",
+      "panel": "#121c2b",
+      "line": "#253449",
+      "line-soft": "#1b2739",
+      "ink": "#e9eef7",
+      "ok": "#6ee7b7",
+      "warn": "#f3c46b",
+      "bad": "#f2879a",
+      "radius": "12px",
+      "mono": "ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, monospace"
     },
     "light": {
-      "--accent": "#72e6c4",
-      "--accent-ink": "#04231d",
-      "--bg": "#f5f7f9",
-      "--bg-soft": "#ffffff",
-      "--panel": "#ffffff",
-      "--line": "#d8e0e9",
-      "--line-soft": "#e6ecf2",
-      "--ink": "#16202b",
-      "--ok": "#0f7d5c",
-      "--warn": "#9a6a10",
-      "--bad": "#b3324a"
+      "bg": "#f5f7f9",
+      "bg-soft": "#ffffff",
+      "panel": "#ffffff",
+      "line": "#d8e0e9",
+      "line-soft": "#e6ecf2",
+      "ink": "#16202b",
+      "accent-ink": "#04231d",
+      "ok": "#0f7d5c",
+      "warn": "#9a6a10",
+      "bad": "#b3324a"
     },
-    "typeScale": [
-      "17px",
-      "10px",
-      "9.5px",
-      "13px",
-      "9px",
-      "11px",
-      "12px",
-      "clamp(23px, 2.6vw, 31px)",
-      "16px",
-      "13.5px",
-      "11.5px",
-      "12.5px",
-      "14px",
-      "23px",
-      "15px"
-    ],
+    "type": {
+      "base": "14px/1.55",
+      "h1": "clamp(23px, 2.6vw, 31px)",
+      "h2": "16px",
+      "h3": "13.5px",
+      "kicker": "9.5px uppercase 1.7px",
+      "muted": "12px",
+      "mono": "11.5px/1.6"
+    },
     "space": [
-      "0",
-      "18px 12px 24px",
-      "4px",
-      "9px",
-      "4px 10px 16px",
-      "2px 7px",
-      "14px 10px 6px",
-      "8px 10px",
-      "1px 6px",
-      "14px 10px 0",
-      "12px",
-      "12px 26px",
-      "8px",
-      "4px 6px",
-      "26px 26px 70px",
-      "8px 11px",
-      "4px 8px",
-      "3px",
-      "16px",
-      "10px",
-      "13px 16px",
-      "14px",
-      "6px",
-      "13px 14px",
-      "5px",
-      "3px 7px",
-      "11px 13px",
-      "30px",
-      "9px 12px",
-      "5px 11px",
-      "9px 10px",
-      "14px 16px",
-      "11px 15px",
-      "16px 14px 60px",
-      "10px 14px"
+      4,
+      6,
+      8,
+      12,
+      14,
+      16,
+      18,
+      22,
+      26
     ],
-    "radius": [
-      "4px",
-      "20px",
-      "9px",
-      "50%",
-      "5px",
-      "7px",
-      "var(--radius)",
-      "0 8px 8px 0",
-      "9px 9px 0 0",
-      "0 0 9px 9px",
-      "8px",
-      "11px",
-      "14px",
-      "0",
-      "10px"
-    ],
-    "breakpoints": [
-      "1080px",
-      "780px"
-    ],
-    "motion": []
+    "radius": {
+      "card": "12px",
+      "control": "9px",
+      "pill": "20px",
+      "dialog": "14px"
+    },
+    "breakpoints": {
+      "compact": "1080px",
+      "mobile": "780px"
+    },
+    "motion": {
+      "toast": "3400ms visible",
+      "transition": "120ms ease"
+    }
   },
   "catalog": {
-    "counts": {
-      "templates": 105,
-      "categories": 30,
-      "flagships": 50,
-      "components": 12,
-      "models": 5,
-      "presets": 4,
-      "upstreamSources": 12
-    },
+    "templates": 105,
+    "categories": 30,
+    "flagships": 50,
+    "components": 40,
+    "modules": 8,
+    "executableModules": 2,
+    "sources": 12,
+    "models": 5,
+    "presets": 4,
     "templateFields": [
       "id",
       "name",
       "category",
-      "tagline"
-    ]
+      "tagline",
+      "summary",
+      "score",
+      "features",
+      "engine",
+      "theme",
+      "layout",
+      "accent",
+      "gradient",
+      "users",
+      "homeType",
+      "badge",
+      "rating",
+      "demoItems",
+      "emoji",
+      "primaryAction",
+      "isNew",
+      "toggles"
+    ],
+    "resources": 50,
+    "resourceSections": 4
   },
   "capabilityStates": {
     "real": [
       "SQLite persistence",
-      "Input validation",
-      "HTTPS iframe preview",
-      "Canonical checksums",
-      "Hash-linked receipts",
-      "WebAssembly execution and timing",
-      "Kubernetes YAML generation",
-      "Prompt rendering"
+      "validation",
+      "receipt chain",
+      "export checksums",
+      "WASM execution",
+      "throughput benchmark",
+      "manifest generation",
+      "self-test",
+      "API tester",
+      "database viewer",
+      "request log",
+      "analytics",
+      "agent jobs"
     ],
     "simulated": [
-      "Workload start, stop and restart",
-      "Component selection state",
-      "Deterministic chat replies"
+      "workload start and stop",
+      "chat generation (labelled stub)"
+    ],
+    "recordOnly": [
+      "releases: checksummed bundle, no hosting"
     ],
     "absent": [
-      "Browser engine",
-      "Native installers",
-      "Container execution",
-      "Cluster deployment",
-      "WebLLM inference",
+      "WebLLM weights",
+      "WebGPU inference",
+      "container execution",
+      "live cluster",
+      "browser engine",
+      "installers",
       "VPN",
-      "Wallets and payments",
-      "Multi-user hosting"
+      "wallets",
+      "multi-user identity"
     ]
   },
   "buildPhases": [
     {
-      "phase": 1,
+      "n": 1,
       "name": "Scaffold and guard",
-      "done": "npm start prints URL, database and auth mode; Node 20 exits with one sentence."
+      "done": "start.mjs refuses Node < 22.13; server boots with a banner"
     },
     {
-      "phase": 2,
+      "n": 2,
       "name": "Schema and domain",
-      "done": "Ten SQLite tables are available; deleting a project leaves zero orphan notes or bookmarks."
+      "done": "Thirteen tables, cascade verified, canonical JSON helper"
     },
     {
-      "phase": 3,
+      "n": 3,
       "name": "Route table and security",
-      "done": "A foreign Host gets 421 and an extra export segment gets 404."
+      "done": "52 routes, Host allowlist, origin check, exact content type"
     },
     {
-      "phase": 4,
+      "n": 4,
       "name": "Factory domain",
-      "done": "The project export checksum matches an independent canonical recomputation."
+      "done": "projects, notes, bookmarks, export checksum, components"
     },
     {
-      "phase": 5,
+      "n": 5,
       "name": "Runtime domain",
-      "done": "Changing receipt 1 makes verification fail at sequence 1 after restart."
+      "done": "workloads, manifests, receipts, self-test"
     },
     {
-      "phase": 6,
+      "n": 6,
       "name": "AI domain",
-      "done": "A posted chat message receives a stored reply that explicitly names the stub."
+      "done": "chats, messages, presets, labelled stub reply"
     },
     {
-      "phase": 7,
+      "n": 7,
       "name": "Shell and views",
-      "done": "Fifteen hash-routed views support heading focus, a command palette and dialogs."
+      "done": "Twenty-two views, router, palette, dialogs, focus management"
     },
     {
-      "phase": 8,
+      "n": 8,
       "name": "Proof",
-      "done": "The seven tests, nine live checks, and mobile headless pass succeed; the README records capabilities and audit fixes."
+      "done": "Nine tests green on 22 and 24, ten self-checks, headless pass clean"
     }
   ],
   "acceptance": [
     {
-      "check": "npm run check on Node 22 and 24",
-      "expect": "Syntax and generated spec checks pass, with seven tests per version."
+      "check": "npm run check",
+      "expect": "syntax ok, 9 tests pass"
     },
     {
-      "check": "Raw socket POST with Host evil.example",
-      "expect": "421 Unknown Host header"
+      "check": "POST /api/projects with Host: evil.example",
+      "expect": "421"
     },
     {
-      "check": "POST with a foreign Origin",
-      "expect": "403 Origin denied"
+      "check": "POST /api/projects with a foreign Origin",
+      "expect": "403"
     },
     {
-      "check": "GET /api/projects/:id/export/<uuid>",
-      "expect": "404 API route not found"
+      "check": "GET /api/projects/:id/export/:uuid",
+      "expect": "404"
     },
     {
-      "check": "PUT notes then GET the project",
-      "expect": "The project updated stamp advances."
+      "check": "PUT notes then GET project",
+      "expect": "updated timestamp moved"
     },
     {
       "check": "GET /api/selftest",
-      "expect": "9 of 9 pass."
+      "expect": "10 of 10 pass"
     },
     {
-      "check": "Change receipt row 1, restart, then verify",
-      "expect": "ok is false at sequence 1."
+      "check": "GET /api/resources",
+      "expect": "50 entries in 4 sections, CC0 source"
     },
     {
-      "check": "Headless navigation at width 390px",
-      "expect": "All 15 views focus their h1 without console errors or page overflow."
+      "check": "GET /api/db/sqlite_master",
+      "expect": "404, the viewer is whitelisted"
+    },
+    {
+      "check": "POST /api/projects/:id/release",
+      "expect": "checksum present, no url field"
+    },
+    {
+      "check": "Reload after saving a build",
+      "expect": "the build is still listed"
+    },
+    {
+      "check": "Tamper with receipt row 1, restart, verify",
+      "expect": "ok:false at seq 1"
+    },
+    {
+      "check": "Browser pass over 22 views",
+      "expect": "no console errors, no horizontal overflow at 390px"
     },
     {
       "check": "POST /api/chats/:id/messages",
-      "expect": "The stored assistant reply includes stub responder."
+      "expect": "reply contains 'stub responder'"
     }
   ],
   "nonGoals": [
-    "Ship a browser engine",
-    "Generate native installers",
-    "Run processes or containers",
-    "Manage a live cluster",
-    "Bundle or execute language models",
-    "Provide a VPN",
-    "Handle wallets or payments",
-    "Host multiple users"
+    "Native Chromium or CEF shell",
+    "Installers",
+    "Container execution",
+    "Live cluster integration",
+    "VPN, wallets, payments",
+    "Multi-user identity",
+    "Bundled model weights",
+    "Detailed per-template specifications beyond the catalog fields"
   ]
 }

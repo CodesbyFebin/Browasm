@@ -1,4 +1,4 @@
-# Browasm
+# Browasm v2.1
 
 Browasm is a local workspace for designing browser configurations, running WebAssembly examples, and planning workloads. It serves a browser UI and HTTP API from a single Node.js process, with projects, notes, bookmarks, chats, and receipts stored in SQLite.
 
@@ -18,11 +18,15 @@ Open [http://127.0.0.1:4173](http://127.0.0.1:4173). The startup banner shows th
 
 | Goal | Where to start | What you get |
 |---|---|---|
-| Design a browser configuration | **Template library → Builder Studio** | 105 templates across 30 categories, including 50 linked flagship concepts. Save the configuration, add notes and bookmarks, and preview HTTPS pages in a sandboxed iframe. |
+| Design a browser configuration | **Templates → Builder Studio** | 105 templates across 30 categories, including 50 linked flagship concepts. Save the configuration, add notes and bookmarks, and preview HTTPS pages in a sandboxed iframe. |
 | Share a build | **Export & bundle** | JSON with the project ID, configuration, notes, bookmarks, component selections, and any attached source pins. Verify its SHA-256 in the browser before downloading. |
-| Run WebAssembly | **WASM Lab** | Run signed 32-bit addition in the browser and compare the measured timing with JavaScript. Fetch the optional source kit to run three upstream modules. |
+| Run WebAssembly | **WASM Lab** | Run signed 32-bit addition or multiplication in the browser. Benchmark addition against JavaScript or fetch the optional source kit to run three upstream modules. |
 | Draft a workload | **Multi-VM Control → Kubernetes** | Record runtime, CPU, memory, replica count, and command. Preview or download Kubernetes deployment YAML. |
-| Inspect changes | **Provenance → Tests & CI** | Review the receipt chain, verify its hashes, and run nine live diagnostics against the server. |
+| Inspect changes | **Provenance → Tests & CI** | Review the receipt chain, verify its hashes, and run ten live diagnostics against the server. |
+| Inspect the local app | **Full-stack lab → Analytics** | Call read-only API endpoints, browse whitelisted SQLite rows, review recent request metadata, and see SQL-derived activity summaries. |
+| Record and verify | **Agent jobs → Releases** | Run fixed local checks and record a saved project's checksum and size. |
+| Keep a local roster | **Team → Settings** | Store roster entries and workspace preferences in SQLite. |
+| Discover WASM projects | **WASM resources** | 50 external links across four sections, sourced from [mbasso/awesome-wasm](https://github.com/mbasso/awesome-wasm) (CC0-1.0). |
 | Try a prompt workflow | **Prompt Lab → Chat Workspace** | Render and save reusable prompts. Conversations and deterministic stub replies persist in SQLite. |
 
 ## Upstream source kit
@@ -40,7 +44,7 @@ npm run check:sources
 | Browser runtimes and applications | Pyodide, v86, vim.wasm, WebVM |
 | Application frameworks and build tools | go-app, Yew, wasm-bindgen |
 
-Open **Component Store → Upstream source projects** to read local READMEs and find pinned build entry points and licenses. Select sources under **Builder Studio → Upstream sources** to include their commits and archive checksums in a project export. **WASM Lab → Upstream WebAssembly examples** runs the wasm-bindgen addition module plus Fibonacci modules from Wasm3 and Wasmer. Browasm checks each module against its catalog digest before serving it, and the browser executes it in its WebAssembly engine.
+Open **Components → Upstream source projects** to read local READMEs and find pinned build entry points and licenses. Select sources under **Builder Studio → Upstream sources** to include their commits and archive checksums in a project export. **WASM Lab → Upstream WebAssembly examples** runs the wasm-bindgen addition module plus Fibonacci modules from Wasm3 and Wasmer. Browasm checks each module against its catalog digest before serving it, and the browser executes it in its WebAssembly engine.
 
 To build an upstream runtime or application, follow its own README and toolchain instructions. Initialize nested submodules when that project requires them.
 
@@ -49,10 +53,12 @@ To build an upstream runtime or application, follow its own README and toolchain
 | Capability | Status | Behavior |
 |---|---|---|
 | Storage, validation, receipts, and export checksums | Real | SQLite stores workspace data. Each successful API mutation commits its change and receipt in one transaction. Export checksums cover canonical JSON that includes the project ID. |
-| WASM execution and timing | Real | The browser executes the built-in 41-byte module and the optional pinned samples. Benchmark values are measured locally. |
+| WASM execution and timing | Real | The browser executes the built-in arithmetic modules and the optional pinned samples. Benchmark values are measured locally. |
 | Kubernetes manifests | Real | Browasm generates deployment YAML from saved workloads. WASM and generic container plans use an image placeholder that you must replace before applying the manifest. |
 | Workload lifecycle | Simulated | Start, stop, and restart update the stored status and write a receipt. |
 | Component installation | Simulated | Browasm records a component selection for project exports. |
+| Agent jobs, full-stack diagnostics, and analytics | Real | Jobs execute fixed Browasm checks. The lab exposes bounded read-only local data. Charts use live SQL results. |
+| Releases and team roster | Real local records | Releases retain export checksums and sizes. Team entries retain email and role records. Hosting, deployment, invitations, and access management are absent. |
 | Chat replies | Stub | The API returns deterministic local text that identifies itself as a stub. Model entries are references. |
 | Browser engine, native installers, runtime execution, and cluster management | Absent | Browasm provides configurations, samples, and manifests. Full engine builds and deployment use external tools. |
 | WebLLM inference, hosted multi-user accounts, VPN, wallets, and payments | Absent | Outside the current app's scope. |
@@ -108,12 +114,26 @@ curl -fsS "$base_url/api/projects/$project_id/export"
 | PUT, DELETE | `/api/workloads/:id` | Update and remove a workload |
 | POST | `/api/workloads/:id/:action` | Simulate `start`, `stop`, or `restart` |
 | GET | `/api/manifests` | Get generated Kubernetes YAML |
-| GET | `/api/extensions` | List components and selection state |
-| POST | `/api/extensions/:id/install` | Select a component |
-| DELETE | `/api/extensions/:id` | Remove a component selection |
+| GET | `/api/components` | List components and selection state |
+| POST | `/api/components/:id/install` | Select a component |
+| DELETE | `/api/components/:id` | Remove a component selection |
 | GET | `/api/receipts`, `/api/receipts/verify` | List receipts and verify the chain |
-| GET | `/api/selftest` | Run nine live diagnostics |
+| GET | `/api/selftest` | Run ten live diagnostics |
 | GET, PUT | `/api/settings` | Theme, accent, and default model reference |
+
+| GET | `/api/releases` | List checksummed local release records |
+| POST | `/api/projects/:id/release` | Record a project export checksum and size |
+| DELETE | `/api/releases/:id` | Remove a release record |
+| GET | `/api/resources` | List 50 resource links and their source metadata |
+| GET | `/api/logs` | List recent request metadata |
+| GET | `/api/db/tables`, `/api/db/:table` | List allowed tables or read selected columns and a bounded row set |
+| GET | `/api/analytics` | Query SQLite summaries |
+| GET, POST | `/api/team` | List and create local roster records |
+| PUT, DELETE | `/api/team/:id` | Edit or remove a roster record |
+| GET | `/api/jobs` | List local job results |
+| POST | `/api/jobs/:kind/run` | Run `selftest`, `receipts`, or `catalog` locally |
+
+The three legacy `/api/extensions` paths still resolve to the canonical component routes. See [v2.1 audit fixes](FIXES.md).
 
 See the [machine-readable spec](spec/browasm-spec.json) for the individual routes, database tables, and view definitions.
 
@@ -122,7 +142,7 @@ See the [machine-readable spec](spec/browasm-spec.json) for the individual route
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts Browasm in watch mode. |
-| `npm test` | Runs the seven smoke tests in [smoke.test.mjs](smoke.test.mjs). |
+| `npm test` | Runs the nine smoke tests in [smoke.test.mjs](smoke.test.mjs). |
 | `npm run check` | Checks syntax and spec consistency, then runs the smoke tests. |
 | `npm run check:sources` | Checks submodule revisions, tracked checkout status, entry points, licenses, and the three WASM examples. |
 | `node start.mjs --write-spec` | Regenerates the spec after route, schema, view, token, or catalog changes. |
