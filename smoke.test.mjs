@@ -218,6 +218,21 @@ test('workloads, manifests, extensions, chats and the self-test endpoint', async
     assert.equal(manifests.count, 1);
     assert.match(manifests.yaml, /kind: Deployment/);
     assert.match(manifests.yaml, /replicas: 2/);
+    for (const runtime of ['container', 'node', 'python']) {
+      assert.equal((await fetch(srv.base + '/api/workloads', json('POST', { name: runtime, runtime }))).status, 201);
+    }
+    const allManifests = await fetch(srv.base + '/api/manifests').then(response => response.json());
+    assert.equal(allManifests.count, 4);
+    const docs = allManifests.yaml.split('\n---\n');
+    const placeholders = docs.filter(doc => doc.includes('# PLACEHOLDER:'));
+    assert.equal(placeholders.length, 2);
+    for (const runtime of ['wasm', 'container']) {
+      const doc = docs.find(doc => doc.includes(`- name: ${runtime}\n`));
+      assert.match(doc, /# PLACEHOLDER:[^\n]+\n\s+image: replace-me\.invalid\/runtime:tag/);
+    }
+    assert.match(docs.find(doc => doc.includes('- name: node\n')), /image: node:22-alpine/);
+    assert.match(docs.find(doc => doc.includes('- name: python\n')), /image: python:3\.12-slim/);
+
 
     const extensions = await fetch(srv.base + '/api/extensions').then(r => r.json());
     assert.equal(extensions.length, 40);
@@ -245,7 +260,7 @@ test('workloads, manifests, extensions, chats and the self-test endpoint', async
 
     const stats = await fetch(srv.base + '/api/stats').then(r => r.json());
     assert.equal(stats.chain.ok, true);
-    assert.equal(stats.counts.workloads, 1);
+    assert.equal(stats.counts.workloads, 4);
   } finally {
     await srv.stop();
   }
@@ -405,5 +420,82 @@ test('release records, roster changes, and local jobs persist with one receipt e
   } finally {
     await srv.stop();
     fs.rmSync(dir, { recursive:true, force:true });
+  }
+});
+
+test('a blocked receipt rolls back a project write and successful retry commits once', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browasm-receipt-rollback-'));
+  let srv;
+  let db;
+  try {
+    const dbPath = path.join(dir, 'workspace.db');
+    srv = await boot({ BROWASM_DB: dbPath });
+    db = new DatabaseSync(dbPath);
+    db.exec(`CREATE TRIGGER blocked_receipt BEFORE INSERT ON receipts
+      BEGIN SELECT RAISE(ABORT, 'blocked receipt for rollback test'); END`);
+    const post = () => fetch(srv.base + '/api/projects', json('POST', config));
+    const count = db.prepare('SELECT (SELECT count(*) FROM projects) projects, (SELECT count(*) FROM receipts) receipts');
+    const rejected = await post();
+    assert.equal(rejected.status, 500);
+    assert.deepEqual({ ...count.get() }, { projects: 0, receipts: 0 });
+
+    db.exec('DROP TRIGGER blocked_receipt');
+    const successful = await post();
+    assert.equal(successful.status, 201);
+    assert.deepEqual({ ...count.get() }, { projects: 1, receipts: 1 });
+    const project = await successful.json();
+    const receipt = db.prepare('SELECT action, subject FROM receipts').get();
+    assert.deepEqual({ ...receipt }, { action: 'project.create', subject: project.id });
+  } finally {
+    db?.close();
+    if (srv) await srv.stop();
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('malformed or incomplete bodies do not acquire the SQLite write lock', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browasm-body-before-transaction-'));
+  let srv;
+  let db;
+  let pending;
+  try {
+    const dbPath = path.join(dir, 'workspace.db');
+    srv = await boot({ BROWASM_DB: dbPath });
+    db = new DatabaseSync(dbPath);
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      for (const [type, body, status] of [
+        ['text/plain', '{}', 415],
+        ['application/json', '\x7b', 400],
+        ['application/json', JSON.stringify({ text: 'x'.repeat(66000) }), 413],
+      ]) {
+        const response = await fetch(srv.base + '/api/projects', {
+          method: 'POST', headers: { 'Content-Type': type }, body,
+          signal: AbortSignal.timeout(2500),
+        });
+        assert.equal(response.status, status);
+      }
+    } finally { db.exec('ROLLBACK'); }
+
+    const payload = JSON.stringify(config);
+    pending = await new Promise((resolve, reject) => {
+      const socket = net.connect(srv.port, '127.0.0.1', () => {
+        const headers = ['POST /api/projects HTTP/1.1', `Host: 127.0.0.1:${srv.port}`,
+          'Content-Type: application/json', `Content-Length: ${Buffer.byteLength(payload)}`,
+          'Connection: close', '', ''].join('\r\n');
+        socket.write(headers + payload[0], () => resolve(socket));
+      });
+      socket.once('error', reject);
+    });
+    const independent = await fetch(srv.base + '/api/projects', {
+      ...json('POST', { ...config, name: 'Independent project' }), signal: AbortSignal.timeout(2500),
+    });
+    assert.equal(independent.status, 201);
+    assert.equal(db.prepare('SELECT count(*) n FROM projects').get().n, 1);
+  } finally {
+    pending?.destroy();
+    db?.close();
+    if (srv) await srv.stop();
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });

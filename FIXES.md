@@ -7,6 +7,8 @@
 | Full-stack lab | Inspect only same-origin read endpoints, explicitly allowed tables and columns, and bounded request metadata. |
 | Analytics | Group actual project, workload, and receipt rows in SQLite. Empty data produces empty charts. |
 | Template and WASM previews | Render the prototype catalog as a concept preview and separate executable modules from reference entries. |
+| Atomic writes | Parse write bodies before opening SQLite transactions. A blocked-receipt trigger and a partial-body test cover rollback and lock timing. |
+| Manifest images | Mark image placeholders with a dedicated YAML comment. |
 | Compatibility | Preserve current databases, upstream source pins, installed component IDs, and legacy component API URLs. |
 
 The [README](README.md#audit-fixes) records prior audit fixes. The [generated spec](spec/browasm-spec.json) defines the shipped routes, tables, views, and acceptance checks.

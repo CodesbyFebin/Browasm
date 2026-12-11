@@ -52,18 +52,18 @@ To build an upstream runtime or application, follow its own README and toolchain
 
 | Capability | Status | Behavior |
 |---|---|---|
-| Storage, validation, receipts, and export checksums | Real | SQLite stores workspace data. Each successful API mutation commits its change and receipt in one transaction. Export checksums cover canonical JSON that includes the project ID. |
+| Storage, validation, receipts, and export checksums | Real | SQLite stores workspace data. The server parses request bodies before taking the SQLite write lock. Each successful API mutation commits its change and receipt together, and a receipt failure rolls back the write. Export checksums cover canonical JSON that includes the project ID. |
 | WASM execution and timing | Real | The browser executes the built-in arithmetic modules and the optional pinned samples. Benchmark values are measured locally. |
-| Kubernetes manifests | Real | Browasm generates deployment YAML from saved workloads. WASM and generic container plans use an image placeholder that you must replace before applying the manifest. |
+| Kubernetes manifests | Real | Browasm generates deployment YAML from saved workloads. WASM and generic container plans explicitly mark the image placeholder in the YAML. Replace it before applying the manifest. Node and Python plans use their public images. |
 | Workload lifecycle | Simulated | Start, stop, and restart update the stored status and write a receipt. |
-| Component installation | Simulated | Browasm records a component selection for project exports. |
+| Component installation | Recorded only | Browasm stores a component selection for project exports. The app executes no component code. |
 | Agent jobs, full-stack diagnostics, and analytics | Real | Jobs execute fixed Browasm checks. The lab exposes bounded read-only local data. Charts use live SQL results. |
 | Releases and team roster | Real local records | Releases retain export checksums and sizes. Team entries retain email and role records. Hosting, deployment, invitations, and access management are absent. |
 | Chat replies | Stub | The API returns deterministic local text that identifies itself as a stub. Model entries are references. |
 | Browser engine, native installers, runtime execution, and cluster management | Absent | Browasm provides configurations, samples, and manifests. Full engine builds and deployment use external tools. |
 | WebLLM inference, hosted multi-user accounts, VPN, wallets, and payments | Absent | Outside the current app's scope. |
 
-Receipt verification identifies the first broken link in the local hash chain. Project checksums and receipts provide integrity checks without external signatures or timestamps.
+Receipt verification identifies the first broken link in the local hash chain. Project checksums and receipts detect changes. They carry no signature, external timestamp, or third-party attestation.
 
 ## Configuration and data
 
@@ -142,7 +142,7 @@ See the [machine-readable spec](spec/browasm-spec.json) for the individual route
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts Browasm in watch mode. |
-| `npm test` | Runs the nine smoke tests in [smoke.test.mjs](smoke.test.mjs). |
+| `npm test` | Runs the eleven smoke tests in [smoke.test.mjs](smoke.test.mjs). |
 | `npm run check` | Checks syntax and spec consistency, then runs the smoke tests. |
 | `npm run check:sources` | Checks submodule revisions, tracked checkout status, entry points, licenses, and the three WASM examples. |
 | `node start.mjs --write-spec` | Regenerates the spec after route, schema, view, token, or catalog changes. |
@@ -170,6 +170,8 @@ The [CI workflow](.github/workflows/ci.yml) runs app checks on Node 22 and 24 an
 | S15 | Export integrity checks ignored the project identity | Stable key ordering and project ID in the checksum input |
 | S16 | The project had no license file | MIT license for Browasm |
 | S17 | Late responses could affect another screen or project | Asynchronous view updates check the active navigation or project |
+| S18 | A write and its receipt could diverge if committed separately | The dispatcher parses the body first, then commits the synchronous handler and receipt in one transaction. A trigger test proves rollback. |
+| S19 | Placeholder images could look ready to deploy | Generated YAML adds an explicit placeholder comment for WASM and generic containers. |
 
 ## License
 

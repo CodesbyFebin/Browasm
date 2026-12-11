@@ -29,7 +29,7 @@ because of the built-in node:sqlite.
           <tr><td><b>Templates</b></td><td class="muted">105 concepts, 30 categories, search, compare, builder hand-off</td></tr>
           <tr><td><b>Builder studio</b></td><td class="muted">Config, live HTTPS preview, notes, bookmarks, SQLite</td></tr>
           <tr><td><b>WASM lab</b></td><td class="muted">Real module execution and a measured benchmark</td></tr>
-          <tr><td><b>Components</b></td><td class="muted">40 component concepts with simulated selection</td></tr>
+          <tr><td><b>Components</b></td><td class="muted">40 component concepts with recorded selections</td></tr>
           <tr><td><b>Multi-VM control</b></td><td class="muted">Workload registry and status changes (simulated execution)</td></tr>
           <tr><td><b>Kubernetes</b></td><td class="muted">Deployment YAML generated from workloads</td></tr>
           <tr><td><b>Provenance</b></td><td class="muted">Hash-chained receipts for every write</td></tr>
@@ -102,7 +102,7 @@ because of the built-in node:sqlite.
             <td>Generated from your workload rows; nothing is applied to a cluster</td></tr>
           <tr><td>Workload start and stop</td><td><span class="badge warn">simulated</span></td>
             <td>Status is stored and receipted; no process or container starts</td></tr>
-          <tr><td>Component selection</td><td><span class="badge warn">simulated</span></td>
+          <tr><td>Component selection</td><td><span class="badge warn">recorded only</span></td>
             <td>SQLite records selections for exports. No extension runtime is provided.</td></tr>
           <tr><td>Agent jobs, analytics, history and inspection</td><td><span class="badge ok">real</span></td>
             <td>Built-in checks, SQL reports, local records, and bounded diagnostic reads.</td></tr>
