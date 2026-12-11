@@ -42,11 +42,10 @@ CMD ["node", "start.mjs"]
 # --- Optional: enable the z-ai SDK backend inside the container ----------------
 # To use the hosted GLM backend, install the CLI in the image and rebuild:
 #
-#   RUN npm i -g z-ai-web-dev-sdk@0.0.18
+#   RUN npm i -g bun@1.4.5 z-ai-web-dev-sdk@0.0.18
 #   ENV BROWASM_ZAI=1
 #
 # Pinned on purpose: the package ships the `z-ai` CLI this build shells out to, and an
-# unpinned install would change the model backend without a code change. node:22-slim
-# already includes npm, so no other package is needed.
+# unpinned install would change the CLI without a code change. Its executable uses Bun.
 #
-# Then run with -e BROWASM_ZAI=1 (and optionally BROWASM_ZAI_MODEL / BROWASM_ZAI_SYSTEM).
+# Mount a private .z-ai-config at /app/.z-ai-config, then set BROWASM_ZAI=1.

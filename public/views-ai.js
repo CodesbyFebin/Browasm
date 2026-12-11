@@ -11,16 +11,13 @@ export async function viewChat(visible, refresh) {
   const models = S.catalog.models;
   const mode = S.inference?.mode || 'stub';
   const live = mode === 'ollama' || mode === 'zai';
-  const backendLabel = mode === 'zai'
-    ? `z-ai (hosted GLM${S.inference.model ? ' · ' + esc(S.inference.model) : ' · CLI default model'})`
-    : mode === 'ollama' ? `Ollama · ${esc(S.inference.model)}` : null;
 
   view.innerHTML = `
     <div class="kicker">AI workspace</div>
     <h1>Chat workspace</h1>
     <p class="lead">${mode === 'zai'
-      ? `<span class="badge ok">z-ai live</span> Sends turns to the hosted model through the z-ai SDK
-         (${S.inference.model ? 'model <strong>' + esc(S.inference.model) + '</strong>' : 'CLI default model'}).`
+      ? `<span class="badge ok">Hosted Z.ai</span> Sends your prompt and recent conversation to Z.ai.
+         Each reply shows the model when the provider reports it.`
       : mode === 'ollama'
         ? `<span class="badge ok">Ollama configured</span> Sends turns to the loopback model <strong>${esc(S.inference.model)}</strong>.`
         : '<span class="badge warn">Stub</span> Replies are labeled deterministic examples.'}
@@ -79,7 +76,7 @@ export async function viewChat(visible, refresh) {
   el('c-messages').innerHTML = messages.length
     ? messages.map(m => `<div class="msg ${m.role === 'user' ? 'user' : 'assistant'}">
         <span class="who">${m.role === 'user' ? 'You'
-          : m.provider === 'zai' ? 'z-ai · ' + esc(m.model || 'CLI default')
+          : m.provider === 'zai' ? 'z-ai · ' + esc(m.model || 'model unreported')
           : m.provider === 'ollama' ? 'Ollama · ' + esc(m.model)
           : 'Stub responder'}</span>${esc(m.content)}</div>`).join('')
     : '<div class="empty">No messages yet. Say something.</div>';
@@ -90,7 +87,7 @@ export async function viewChat(visible, refresh) {
     if (!content) return;
     el('c-send').disabled = true;
     try {
-      await api('chats/' + active.id + '/messages', { ...send('POST', { content }), signal: AbortSignal.timeout(65_000) });
+      await api('chats/' + active.id + '/messages', { ...send('POST', { content }), signal: AbortSignal.timeout(125_000) });
       if (!visible()) return;
       el('c-input').value = '';
       await refresh();
@@ -125,6 +122,7 @@ export async function viewChat(visible, refresh) {
 export async function viewModels(visible, refresh) {
   const settings = await api('settings');
   if (!visible()) return;
+  const mode = S.inference?.mode || 'stub';
   const models = S.catalog.models;
   view.innerHTML = `
     <div class="kicker">AI workspace</div>

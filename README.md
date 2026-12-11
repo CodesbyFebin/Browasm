@@ -73,14 +73,16 @@ The chat route (`POST /api/chats/:id/messages`) resolves one backend at startup,
 precedence. Whichever resolves first is active; the others are ignored. The active backend is disclosed
 at `GET /api/health` (`inference.provider`) and stored on every assistant reply (`messages.provider`).
 
-1. **z-ai SDK (primary, real hosted model).** When the `z-ai` CLI is on `PATH` and `BROWASM_ZAI=1`
-   the server shells out to `z-ai chat` for each turn. This is a real
-   language model — currently a hosted GLM model. No weights ship with the app.
+1. **z-ai SDK (primary, real hosted model).** When Bun and the `z-ai` CLI are on `PATH` and `BROWASM_ZAI=1`
+   the server calls `z-ai chat` with your latest prompt and up to 12 prior turns. The provider
+   chooses the model. Browasm records its reported name per reply when available. Keep the CLI's
+   `.z-ai-config` in your home directory with restricted permissions. It contains the provider URL
+   and credentials. The opt-in live check is `BROWASM_TEST_LIVE_ZAI=1 npm test`.
 
    ```bash
    BROWASM_ZAI=1 npm start
    # Optional overrides:
-   BROWASM_ZAI_SYSTEM="You are a concise assistant." npm start
+   BROWASM_ZAI=1 BROWASM_ZAI_SYSTEM="You are a concise assistant." npm start
    ```
 
 2. **Local Ollama.** Used only when the z-ai backend is not configured. Start a local Ollama service with
@@ -229,7 +231,6 @@ file is the only state; persist it on a volume to survive restarts.
 NODE_ENV=production HOST=0.0.0.0 PORT=4173 \
 BROWASM_DB=/data/browasm.db \
 BROWASM_ORIGINS=https://your-host \
-BROWASM_ZAI=1 \
 node start.mjs
 ```
 
@@ -243,15 +244,17 @@ volume, and a healthcheck hits `/api/health`.
 
 ```bash
 docker build -t browasm .
-docker run -d -p 4173:4173 \
-  -e BROWASM_ORIGINS=https://your-host \
+docker run -d -p 127.0.0.1:4173:4173 \
+  -e BROWASM_ORIGINS=http://localhost:4173 \
   -v browasm-data:/data \
   --name browasm browasm
 ```
 
 To enable the hosted z-ai backend inside the container, install the `z-ai` CLI in the image (the
-Dockerfile documents the exact lines) and pass `-e BROWASM_ZAI=1`. Without it, the container falls back
-to the labelled stub — the app still runs and persists everything except real model replies.
+Dockerfile documents the pinned version), mount your private config with
+`--mount type=bind,src=$HOME/.z-ai-config,dst=/app/.z-ai-config,readonly`, and set `BROWASM_ZAI=1`.
+For a public deployment, put an authenticated reverse proxy in front of the container, set
+`BROWASM_ORIGINS` to the public origin, and configure the API bearer token on the server and proxy.
 
 ### Considerations
 

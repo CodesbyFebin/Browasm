@@ -31,3 +31,44 @@ jobs:
       - run: git submodule update --init --depth 1 --jobs 4
       - run: npm run check:sources
       - run: npm test
+
+  container-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --tag browasm-ci .
+      - name: Verify Docker health with defaults, a domain, a token, and both
+        shell: bash
+        run: |
+          container=''
+          cleanup() {
+            if [[ -n "$container" ]]; then docker rm -f "$container" >/dev/null; fi
+          }
+          trap cleanup EXIT
+          for config in defaults domain token both; do
+            env_args=()
+            case "$config" in
+              domain|both) env_args+=(--env BROWASM_ORIGINS=https://browasm.example) ;;
+            esac
+            case "$config" in
+              token|both) env_args+=(--env BROWASM_API_TOKEN=fixture-token) ;;
+            esac
+            container=$(docker run --detach --health-interval=2s "${env_args[@]}" browasm-ci)
+            healthy=false
+            for attempt in {1..20}; do
+              if [[ "$(docker inspect --format '{{.State.Health.Status}}' "$container")" == healthy ]]; then
+                healthy=true
+                break
+              fi
+              sleep 1
+            done
+            if [[ "$healthy" != true ]]; then
+              docker logs "$container"
+              docker inspect --format '{{json .State.Health}}' "$container"
+              exit 1
+            fi
+            printf '%s: healthy\n' "$config"
+            cleanup
+            container=''
+          done

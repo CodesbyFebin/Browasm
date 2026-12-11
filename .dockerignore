@@ -9,6 +9,10 @@ node_modules
 npm-debug.log*
 .DS_Store
 .git
+.env
+.env.*
+**/.z-ai-config
+.z-ai-config
 .github
 spec
 *.log

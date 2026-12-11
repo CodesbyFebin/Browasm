@@ -2,6 +2,7 @@ node_modules/
 *.db
 *.db-shm
 *.db-wal
+.z-ai-config
 .env
 .env.*
 !.env.example

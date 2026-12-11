@@ -18,7 +18,7 @@ try {
   // Precedence: z-ai SDK (real hosted LLM) → Ollama (local) → none (stub).
   // Whichever resolves first is the active backend; the others are ignored.
   inference = configureZai(process.env);
-  if (inference && process.env.BROWASM_ZAI_MODEL) {
+  if (process.env.BROWASM_ZAI_MODEL) {
     console.warn('BROWASM_ZAI_MODEL is ignored: `z-ai chat` has no --model flag, so the provider chooses the model.');
   }
   if (!inference) ollama = configureInference(process.env);
