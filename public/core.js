@@ -265,6 +265,7 @@ export async function boot(views) {
     }), api('settings'), api('health')]);
     S.catalog = catalog;
     S.settings = settings;
+    S.inference = health.inference ?? { mode: 'stub' };
     applyTheme();
     el('health-dot').classList.remove('bad');
     el('health-text').textContent = `${health.templates} templates · v${health.runtimeVersion}`;

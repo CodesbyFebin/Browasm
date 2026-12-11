@@ -1,4 +1,4 @@
-import { el, view, esc, api, send, toast, confirmDialog, fmtBytes, fmtTime, shortId, download } from './core.js';
+import { S, el, view, esc, api, send, toast, confirmDialog, fmtBytes, fmtTime, shortId, download } from './core.js';
 
 /* ------------------------------------------------------------------ workloads */
 
@@ -8,18 +8,20 @@ export async function viewWorkloads(visible, refresh) {
   view.innerHTML = `
     <div class="kicker">Runtime</div>
     <h1>Multi-VM control</h1>
-    <p class="lead">A workload registry with start, stop and restart state changes, each written as a receipt.
-    This is a control plane and record, not a container runtime: nothing is actually launched.</p>
+    <p class="lead">Start, stop, or restart a bundled WASM module in the local server. Other workloads record lifecycle state for planning.</p>
     <div class="split wide">
       <div class="panel flush">
         <div class="panel-head"><h2>Workloads</h2><span class="spacer"></span>
-          <span class="badge">${rows.filter(r => r.status === 'running').length} running</span></div>
+          <button class="tiny" id="wl-refresh">Refresh results</button></div>
         ${rows.length ? `<table>
           <thead><tr><th>Name</th><th>Runtime</th><th>Resources</th><th>Status</th><th class="num">Actions</th></tr></thead>
           <tbody>${rows.map(w => `
             <tr>
               <td><b>${esc(w.name)}</b><br><span class="muted mono">${esc(shortId(w.id))}</span></td>
-              <td class="mono">${esc(w.runtime)}</td>
+              <td class="mono">${esc(w.runtime)}<br>${w.execution?.mode === 'local-wasm'
+                ? `<span class="badge ok">Local WASM</span><br>${esc(w.execution.module)}
+                   ${w.execution.sample ? `<br><small>Runs: ${esc(w.execution.sample.executions)} · Result: ${esc(w.execution.sample.result)}</small>` : ''}`
+                : '<span class="badge warn">Recorded only</span>'}</td>
               <td class="muted">${esc(w.cpu)} cpu · ${esc(w.memory)} · ${esc(w.replicas)}x</td>
               <td>${w.status === 'running' ? '<span class="badge ok">running</span>' : '<span class="badge">stopped</span>'}</td>
               <td class="num" style="white-space:nowrap">
@@ -45,19 +47,29 @@ export async function viewWorkloads(visible, refresh) {
           <label class="field" style="margin:0;flex:1">Memory<input id="wl-mem" value="256Mi"></label>
           <label class="field" style="margin:0;width:80px">Replicas<input id="wl-rep" type="number" value="1" min="1" max="20"></label>
         </div>
-        <label class="field">Command<input id="wl-cmd" placeholder="optional"></label>
+        <label class="field">Local WASM module
+          <select id="wl-module"><option value="">Record lifecycle only</option>
+            ${S.catalog.modules.filter(module => module.bytes).map(module => `<option value="${esc(module.id)}">${esc(module.name)}</option>`).join('')}
+          </select>
+        </label>
+        <label class="field">Manifest command<input id="wl-cmd" placeholder="optional"></label>
         <button class="primary" id="wl-add">Create workload</button>
-        <div class="note" style="margin-top:14px"><b>Simulated execution.</b> Status changes are stored and
-        receipted; no process starts. The Kubernetes view renders manifests from these rows.</div>
+        <p class="muted">Local WASM runs one operation at a time on the Browasm server. CPU, memory, replicas, and commands are manifest settings.</p>
       </div>
     </div>`;
 
+  el('wl-refresh').onclick = refresh;
+  el('wl-runtime').onchange = () => {
+    const module = el('wl-module');
+    module.disabled = el('wl-runtime').value !== 'wasm';
+    if (module.disabled) module.value = '';
+  };
   el('wl-add').onclick = async () => {
     try {
       await api('workloads', send('POST', {
         name: el('wl-name').value, runtime: el('wl-runtime').value,
         cpu: el('wl-cpu').value, memory: el('wl-mem').value,
-        replicas: Number(el('wl-rep').value), command: el('wl-cmd').value,
+        replicas: Number(el('wl-rep').value), command: el('wl-cmd').value, module: el('wl-module').value || null,
       }));
       toast('Workload created');
       refresh();

@@ -9,12 +9,15 @@ export async function viewChat(visible, refresh) {
   if (!S.chatId && chats.length) S.chatId = chats[0].id;
   const active = chats.find(c => c.id === S.chatId) || null;
   const models = S.catalog.models;
+  const live = S.inference?.mode === 'ollama';
 
   view.innerHTML = `
     <div class="kicker">AI workspace</div>
     <h1>Chat workspace</h1>
-    <p class="lead">Conversations, model choice and prompts are stored in SQLite. Generation is a local stub:
-    WebLLM weights are not bundled with this build, and the reply says so.</p>
+    <p class="lead">${live
+      ? `<span class="badge ok">Ollama configured</span> Sends turns to the loopback model <strong>${esc(S.inference.model)}</strong>.`
+      : '<span class="badge warn">Stub</span> Replies are labeled deterministic examples.'}
+      Conversations persist in SQLite.</p>
 
     <div class="chat-shell">
       <div class="stack" style="gap:8px">
@@ -22,7 +25,7 @@ export async function viewChat(visible, refresh) {
         <div class="chat-list" id="c-list">
           ${chats.length ? chats.map(c => `
             <button data-chat="${esc(c.id)}" class="${c.id === S.chatId ? 'active' : ''}">
-              <b>${esc(c.title)}</b><br><span class="muted mono">${esc(c.model)}</span>
+              <b>${esc(c.title)}</b><br><span class="muted mono">${esc(live ? S.inference.model : c.model)}</span>
             </button>`).join('') : '<p class="muted" style="padding:8px">No conversations yet.</p>'}
         </div>
       </div>
@@ -31,9 +34,9 @@ export async function viewChat(visible, refresh) {
         <div class="panel-head">
           <h2>${esc(active ? active.title : 'No conversation')}</h2>
           <span class="spacer"></span>
-          ${active ? `<select id="c-model" style="width:auto" aria-label="Model">
+          ${active ? `${live ? '' : `<select id="c-model" style="width:auto" aria-label="Model reference">
             ${models.map(m => `<option value="${esc(m.id)}" ${m.id === active.model ? 'selected' : ''}>${esc(m.name)}</option>`).join('')}
-          </select>
+          </select>`}
           <button class="tiny" id="c-rename">Rename</button>
           <button class="tiny danger" id="c-delete">Delete</button>` : ''}
         </div>
@@ -68,7 +71,7 @@ export async function viewChat(visible, refresh) {
   if (!visible()) return;
   el('c-messages').innerHTML = messages.length
     ? messages.map(m => `<div class="msg ${m.role === 'user' ? 'user' : 'assistant'}">
-        <span class="who">${m.role === 'user' ? 'You' : 'Stub responder'}</span>${esc(m.content)}</div>`).join('')
+        <span class="who">${m.role === 'user' ? 'You' : m.provider === 'ollama' ? 'Ollama · ' + esc(m.model) : 'Stub responder'}</span>${esc(m.content)}</div>`).join('')
     : '<div class="empty">No messages yet. Say something.</div>';
   el('c-messages').scrollTop = el('c-messages').scrollHeight;
 
@@ -77,7 +80,7 @@ export async function viewChat(visible, refresh) {
     if (!content) return;
     el('c-send').disabled = true;
     try {
-      await api('chats/' + active.id + '/messages', send('POST', { content }));
+      await api('chats/' + active.id + '/messages', { ...send('POST', { content }), signal: AbortSignal.timeout(65_000) });
       if (!visible()) return;
       el('c-input').value = '';
       await refresh();
@@ -90,7 +93,7 @@ export async function viewChat(visible, refresh) {
     if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) el('c-send').click();
   };
 
-  el('c-model').onchange = async e => {
+  if (el('c-model')) el('c-model').onchange = async e => {
     try { await api('chats/' + active.id, send('PUT', { model: e.target.value })); toast('Model updated'); }
     catch (error) { toast(error.message, 'err'); }
   };
@@ -118,8 +121,8 @@ export async function viewModels(visible, refresh) {
     <h1>Model library</h1>
     <p class="lead">Models WebLLM can run in a browser through WebGPU. None of the weights ship with this
     repository; selecting a model records the choice and is used as the default for new conversations.</p>
-    <div class="note"><b>Not bundled.</b> This build has no model files and no WebGPU inference path. The chat
-    view answers with a labelled stub. Sizes are omitted on purpose rather than guessed.</div>
+    <div class="note"><b>WebGPU inference is absent.</b> These are references and no weights ship with Browasm.
+      ${S.inference?.mode === 'ollama' ? 'Chat uses the separately configured Ollama model.' : 'With no local model configured, chat uses a labeled stub.'}</div>
     <div class="grid cols">
       ${models.map(m => `
         <div class="card">
@@ -243,7 +246,7 @@ export async function viewPromptLab(visible, refresh) {
     try {
       const text = render();
       const chatRow = await api('chats', send('POST', { title: active.name, model: S.settings.loadedModel || S.catalog.models[0].id }));
-      await api('chats/' + chatRow.id + '/messages', send('POST', { content: text }));
+      await api('chats/' + chatRow.id + '/messages', { ...send('POST', { content: text }), signal: AbortSignal.timeout(65_000) });
       if (!visible()) return;
       S.chatId = chatRow.id;
       toast('Sent to chat');

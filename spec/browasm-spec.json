@@ -62,11 +62,15 @@
       },
       {
         "path": "smoke.test.mjs",
-        "role": "Eleven HTTP-level tests"
+        "role": "Thirteen HTTP-level tests"
       },
       {
         "path": "FIXES.md",
         "role": "defect list for the single-file build this merged"
+      },
+      {
+        "path": "local-inference.mjs",
+        "role": "Opt-in loopback Ollama transport"
       }
     ],
     "gitSubmodules": [
@@ -898,6 +902,14 @@
         {
           "name": "created",
           "type": "TEXT"
+        },
+        {
+          "name": "provider",
+          "type": "TEXT"
+        },
+        {
+          "name": "model",
+          "type": "TEXT"
         }
       ]
     },
@@ -942,6 +954,10 @@
         },
         {
           "name": "updated",
+          "type": "TEXT"
+        },
+        {
+          "name": "local_module",
           "type": "TEXT"
         }
       ]
@@ -1301,11 +1317,13 @@
       "database viewer",
       "request log",
       "analytics",
-      "agent jobs"
+      "agent jobs",
+      "Bundled WASM workload lifecycle",
+      "Optional loopback Ollama inference"
     ],
     "simulated": [
-      "workload start and stop",
-      "chat generation (labelled stub)"
+      "Planning-only workload lifecycle",
+      "Default chat generation (labelled stub)"
     ],
     "recordOnly": [
       "releases: checksummed bundle, no hosting"
@@ -1361,13 +1379,13 @@
     {
       "n": 8,
       "name": "Proof",
-      "done": "Eleven tests green on Node 22 and 24, ten self-checks, headless pass clean"
+      "done": "Thirteen tests green on Node 22 and 24, ten self-checks, headless pass clean"
     }
   ],
   "acceptance": [
     {
       "check": "npm run check",
-      "expect": "syntax ok, 11 tests pass"
+      "expect": "syntax ok, 13 tests pass"
     },
     {
       "check": "POST /api/projects with Host: evil.example",
@@ -1424,6 +1442,14 @@
     {
       "check": "GET /api/manifests for WASM, container, Node and Python workloads",
       "expect": "Explicit image placeholder comments for WASM and generic containers; ordinary image references for Node and Python"
+    },
+    {
+      "check": "Start, sample, restart and stop a bundled local WebAssembly workload",
+      "expect": "Real execution samples advance and stop with the workload"
+    },
+    {
+      "check": "Point Browasm to a loopback Ollama-compatible endpoint",
+      "expect": "Persist successful inference with provenance, report failure without committing the turn"
     }
   ],
   "nonGoals": [

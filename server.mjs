@@ -1,3 +1,4 @@
+import { configureInference, infer } from './local-inference.mjs';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,6 +11,10 @@ const dbPath = process.env.BROWASM_DB || path.join(root, 'browasm.db');
 const port = Number(process.env.PORT || 4173);
 const host = process.env.HOST || '127.0.0.1';
 const startedAt = Date.now();
+let inference;
+try { inference = configureInference(process.env); }
+catch (error) { console.error(error.message); process.exit(1); }
+const pendingInference = new Set();
 
 /* ------------------------------------------------------------------ database */
 
@@ -32,13 +37,13 @@ CREATE TABLE IF NOT EXISTS chats(
 CREATE TABLE IF NOT EXISTS messages(
   id TEXT PRIMARY KEY,
   chat_id TEXT NOT NULL REFERENCES chats(id) ON DELETE CASCADE,
-  role TEXT NOT NULL, content TEXT NOT NULL, created TEXT NOT NULL);
+  role TEXT NOT NULL, content TEXT NOT NULL, created TEXT NOT NULL, provider TEXT, model TEXT);
 CREATE INDEX IF NOT EXISTS messages_chat_idx ON messages(chat_id);
 CREATE TABLE IF NOT EXISTS workloads(
   id TEXT PRIMARY KEY, name TEXT NOT NULL, runtime TEXT NOT NULL,
   cpu TEXT NOT NULL, memory TEXT NOT NULL, replicas INTEGER NOT NULL,
   command TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'stopped',
-  created TEXT NOT NULL, updated TEXT NOT NULL);
+  created TEXT NOT NULL, updated TEXT NOT NULL, local_module TEXT);
 CREATE TABLE IF NOT EXISTS extensions(
   id TEXT PRIMARY KEY, installed TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS team(
@@ -81,6 +86,9 @@ transaction(() => {
     db.exec(`ALTER TABLE project_notes ADD COLUMN updated TEXT NOT NULL DEFAULT '';
       UPDATE project_notes SET updated=(SELECT updated FROM projects WHERE id=project_id)`);
   }
+  if (!columns('messages').has('provider')) db.exec('ALTER TABLE messages ADD COLUMN provider TEXT');
+  if (!columns('messages').has('model')) db.exec('ALTER TABLE messages ADD COLUMN model TEXT');
+  if (!columns('workloads').has('local_module')) db.exec('ALTER TABLE workloads ADD COLUMN local_module TEXT');
   const chatColumns = columns('chats');
   if (chatColumns.has('messages')) {
     db.exec(`ALTER TABLE chats ADD COLUMN created TEXT NOT NULL DEFAULT '';
@@ -100,6 +108,33 @@ const knownSources = new Set(catalog.sources.map(source => source.id));
 const catalogById = new Map(catalog.templates.map(t => [t.id, t]));
 const extensionById = new Map(catalog.extensions.map(e => [e.id, e]));
 const modelById = new Map(catalog.models.map(m => [m.id, m]));
+
+const localModules = new Map(catalog.modules.filter(module => module.bytes).map(module => {
+  const code = new WebAssembly.Module(Uint8Array.from(module.bytes));
+  return [module.id, new WebAssembly.Instance(code).exports[module.export]];
+}));
+const executionSamples = new Map();
+function sampleWorkload(row, executions) {
+  return { revision: row.updated, executions, result: localModules.get(row.local_module)(executions, 2) };
+}
+function workloadStatus(row) {
+  const sample = executionSamples.get(row.id);
+  const current = row.status === 'running' && sample?.revision === row.updated;
+  return { ...row, execution: row.local_module
+    ? { mode: 'local-wasm', module: row.local_module, sample: current ? sample : null }
+    : { mode: 'recorded-only' } };
+}
+const workloadTimer = setInterval(() => {
+  const active = db.prepare("SELECT id,local_module,updated FROM workloads WHERE status='running' AND local_module IS NOT NULL").all();
+  const next = new Map(active.filter(row => localModules.has(row.local_module)).map(row => {
+    const sample = executionSamples.get(row.id);
+    const executions = sample?.revision === row.updated ? sample.executions : 0;
+    return [row.id, sampleWorkload(row, executions + 1)];
+  }));
+  executionSamples.clear();
+  for (const [id, sample] of next) executionSamples.set(id, sample);
+}, 1000);
+workloadTimer.unref();
 
 /* Seed defaults once. User deletions persist across restarts. */
 transaction(() => {
@@ -328,7 +363,7 @@ function checkAuth(req) {
 /* ------------------------------------------------------------------ routes */
 
 const routes = [];
-const jsonBody = handler => ({ handler, requiredBody: true });
+const jsonBody = (handler, prepare) => ({ handler, prepare, requiredBody: true });
 function route(method, pattern, handler) {
   const entry = typeof handler === 'function' ? { handler, requiredBody: false } : handler;
   if (entry.handler.constructor.name === 'AsyncFunction') {
@@ -357,7 +392,9 @@ const uuid = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]
 
 /* --- meta --- */
 route('GET', '/api/health', () => ({
-  status: 'ok', runtimeVersion: '2.1.0', uptime: Math.round((Date.now() - startedAt) / 1000),
+  status: 'ok', runtimeVersion: '2.1.0',
+  inference: inference ? { mode: 'ollama', model: inference.model } : { mode: 'stub' },
+  uptime: Math.round((Date.now() - startedAt) / 1000),
   templates: catalog.templates.length, flagships: catalog.flagships.length, version: 3,
 }));
 
@@ -527,23 +564,41 @@ route('GET', '/api/chats/:id/messages', ctx => {
   return db.prepare('SELECT * FROM messages WHERE chat_id=? ORDER BY created, rowid').all(ctx.params.id);
 });
 
-route('POST', '/api/chats/:id/messages', jsonBody(ctx => {
-  const { body } = ctx;
+async function prepareChatTurn({ body, params: { id } }) {
   const content = text(body.content, 'Message', 8000).trim();
   if (!content) fail(422, 'Message is empty');
-  return receipted('chat.message', ctx.params.id, { mode: 'stub' }, () => {
-    const row = chat(ctx.params.id);
+  const row = chat(id);
+  if (!inference) return { content, answer: stubReply(content, row.model), row, mode: 'stub', model: row.model };
+  if (pendingInference.has(id)) fail(409, 'This conversation already has a pending reply');
+  const prior = db.prepare(`SELECT role,content FROM messages WHERE chat_id=? AND role IN ('user','assistant')
+    ORDER BY created DESC, rowid DESC LIMIT 12`).all(id).reverse();
+  const messages = prior.map(({ role, content }) => ({ role, content: content.slice(0, 8000) }));
+  messages.push({ role: 'user', content });
+  pendingInference.add(id);
+  try {
+    const answer = await infer(inference, messages);
+    return { content, answer, row, mode: 'ollama', model: inference.model };
+  } catch (error) {
+    fail(502, error.message);
+  } finally { pendingInference.delete(id); }
+}
+
+route('POST', '/api/chats/:id/messages', jsonBody(({ prepared }) => {
+  const { content, answer, row, mode, model } = prepared;
+  return receipted('chat.message', row.id, { mode, model }, () => {
+    const current = chat(row.id);
+    if (current.updated !== row.updated) fail(409, 'Conversation changed while the reply was prepared. Retry the message.');
     const at = nextStamp(row.updated);
-    const insert = db.prepare('INSERT INTO messages(id,chat_id,role,content,created) VALUES(?,?,?,?,?)');
-    insert.run(randomUUID(), row.id, 'user', content, at);
-    insert.run(randomUUID(), row.id, 'assistant', stubReply(content, row.model), at);
+    const insert = db.prepare('INSERT INTO messages(id,chat_id,role,content,created,provider,model) VALUES(?,?,?,?,?,?,?)');
+    insert.run(randomUUID(), row.id, 'user', content, at, null, null);
+    insert.run(randomUUID(), row.id, 'assistant', answer, at, mode, model);
     db.prepare('UPDATE chats SET updated=? WHERE id=?').run(at, row.id);
     return created({
       messages: db.prepare('SELECT * FROM messages WHERE chat_id=? ORDER BY created, rowid').all(row.id),
-      model: row.model, mode: 'stub',
+      model, mode,
     });
   });
-}));
+}, prepareChatTurn));
 
 /* --- prompt presets --- */
 route('GET', '/api/presets', () => db.prepare('SELECT * FROM presets ORDER BY created').all());
@@ -579,7 +634,7 @@ route('DELETE', '/api/presets/:id', ctx => {
 /* --- workloads --- */
 const RUNTIMES = ['wasm', 'node', 'python', 'container'];
 
-route('GET', '/api/workloads', () => db.prepare('SELECT * FROM workloads ORDER BY created DESC').all());
+route('GET', '/api/workloads', () => db.prepare('SELECT * FROM workloads ORDER BY created DESC').all().map(workloadStatus));
 
 route('POST', '/api/workloads', jsonBody(ctx => {
   const { body } = ctx;
@@ -592,13 +647,15 @@ route('POST', '/api/workloads', jsonBody(ctx => {
   const replicas = Number(body.replicas ?? 1);
   if (!Number.isInteger(replicas) || replicas < 1 || replicas > 20) fail(422, 'Replicas must be 1 to 20');
   const command = text(String(body.command ?? ''), 'Command', 400);
+  const module = body.module ?? null;
+  if (module !== null && (runtime !== 'wasm' || !localModules.has(module))) fail(422, 'Select a bundled WASM module for local execution');
   const id = randomUUID();
   const at = now();
-  return receipted('workload.create', id, { name, runtime, replicas }, () => {
-    db.prepare(`INSERT INTO workloads(id,name,runtime,cpu,memory,replicas,command,status,created,updated)
-              VALUES(?,?,?,?,?,?,?,'stopped',?,?)`)
-      .run(id, name, runtime, cpu, memory, replicas, command, at, at);
-    return created(workload(id));
+  return receipted('workload.create', id, { name, runtime, replicas, module }, () => {
+    db.prepare(`INSERT INTO workloads(id,name,runtime,cpu,memory,replicas,command,status,created,updated,local_module)
+              VALUES(?,?,?,?,?,?,?,'stopped',?,?,?)`)
+      .run(id, name, runtime, cpu, memory, replicas, command, at, at, module);
+    return created(workloadStatus(workload(id)));
   });
 }));
 
@@ -611,7 +668,7 @@ route('PUT', '/api/workloads/:id', jsonBody(ctx => {
   return receipted('workload.update', row.id, { name, replicas }, () => {
     workload(row.id);
     db.prepare('UPDATE workloads SET name=?,replicas=?,updated=? WHERE id=?').run(name, replicas, nextStamp(row.updated), row.id);
-    return workload(row.id);
+    return workloadStatus(workload(row.id));
   });
 }));
 
@@ -627,10 +684,13 @@ route('POST', '/api/workloads/:id/:action', ctx => {
   const { action } = ctx.params;
   if (!['start', 'stop', 'restart'].includes(action)) fail(404, 'Unknown workload action');
   const status = action === 'stop' ? 'stopped' : 'running';
-  return receipted('workload.' + action, ctx.params.id, { status }, () => {
-    const row = workload(ctx.params.id);
+  const row = workload(ctx.params.id);
+  const mode = row.local_module ? 'local-wasm' : 'recorded-only';
+  return receipted('workload.' + action, row.id, { status, mode }, () => {
     db.prepare('UPDATE workloads SET status=?,updated=? WHERE id=?').run(status, nextStamp(row.updated), row.id);
-    return workload(row.id);
+    const result = workloadStatus(workload(row.id));
+    if (result.local_module && status === 'running') result.execution.sample = sampleWorkload(result, 1);
+    return result;
   });
 });
 
@@ -1091,8 +1151,10 @@ const server = http.createServer(async (req, res) => {
         const writes = method !== 'GET';
         const hasBody = Number(req.headers['content-length']) > 0 || !!req.headers['transfer-encoding'];
         const body = writes && (entry.requiredBody || hasBody) ? await readBody(req) : undefined;
+        const context = { body, url, params };
+        const prepared = entry.prepare ? await entry.prepare(context) : undefined;
         const invoke = () => {
-          const result = entry.handler({ body, url, params });
+          const result = entry.handler({ ...context, prepared });
           if (typeof result?.then === 'function') throw new Error('Route returned an asynchronous result');
           return result;
         };
@@ -1150,6 +1212,7 @@ server.listen(port, host, () => {
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.on(signal, () => {
     server.close(() => {
+      clearInterval(workloadTimer);
       try { db.close(); } catch {}
       process.exit(0);
     });
