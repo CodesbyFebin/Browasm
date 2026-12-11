@@ -78,9 +78,12 @@ async function generateSpec(checkOnly) {
     const writes = method !== 'GET';
     const receipt = /\breceipted\(/.test(server.slice(match.index, end));
     if (writes !== receipt) throw new Error('Route and receipt declarations disagree at ' + path);
-    return {method, path, params:[...path.matchAll(/:([A-Za-z]+)/g)].map(param => param[1]),
+    const bodyRequired = /^route\([^,]+, [^,]+, jsonBody\(/.test(server.slice(match.index, end));
+    return {method, path, bodyRequired, params:[...path.matchAll(/:([A-Za-z]+)/g)].map(param => param[1]),
       auth:'bearer when BROWASM_API_TOKEN is set', writes, receipt};
   });
+  const { pages } = await import('./site-content.mjs');
+  spec.publicPages = [...pages.values()].map(({ path, title, type }) => ({ path, title, type, indexable: path !== '/seo' }));
   spec.views = [...app.matchAll(/^  \{ id: '([^']+)', label: '([^']+)', glyph: '([^']+)', group: '([^']+)'/gm)]
     .map(([, id, label, glyph, group]) => ({id, label, glyph, domain:group.toLowerCase(), route:'#' + id}));
 

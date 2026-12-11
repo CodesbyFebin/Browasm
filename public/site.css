@@ -1,0 +1,52 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.6 system-ui, sans-serif;
+  background: #0a0f18;
+  color: #e9f0fc;
+  --muted: #b0bdd3;
+  --accent: #72e6c4;
+  --border: #29384f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: #c4ffee; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.site-header, footer {
+  display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap;
+  padding: 1rem max(1rem, calc((100vw - 76rem) / 2));
+  border-bottom: 1px solid var(--border);
+}
+.site-header nav, footer nav { display: flex; gap: .45rem 1rem; flex-wrap: wrap; }
+.site-header a, footer a { font-size: .91rem; }
+.site-header .brand { color: #e9f0fc; font-size: 1.15rem; font-weight: 750; text-decoration: none; }
+.workspace { margin-inline-start: auto; }
+main { width: min(76rem, 100%); margin: auto; padding: 0 1rem 3rem; }
+.intro { padding: clamp(2rem, 7vw, 6rem) 0 2rem; border-bottom: 1px solid var(--border); }
+h1 { font-size: clamp(2rem, 6vw, 4.5rem); letter-spacing: -.05em; line-height: 1.08; margin: 0; }
+.intro p { font-size: clamp(1rem, 3vw, 1.25rem); color: var(--muted); max-width: 61ch; }
+.site-body { max-width: 65rem; padding-top: .5rem; }
+section { padding: 1.2rem 0; border-bottom: 1px solid var(--border); }
+h2 { font-size: clamp(1.2rem, 3vw, 1.65rem); line-height: 1.25; margin: 0; }
+section p { max-width: 75ch; color: var(--muted); }
+.links { padding-left: 1.25rem; display: grid; gap: .35rem; }
+.links a { overflow-wrap: anywhere; }
+.doc-actions, form { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1rem; }
+button, select {
+  border: 1px solid var(--border); border-radius: .4rem; padding: .48rem .8rem;
+  font: inherit; color: inherit; background: #172235; max-width: 100%;
+}
+button { cursor: pointer; }
+button:disabled { cursor: wait; }
+pre, .table-scroll { overflow-x: auto; }
+pre { padding: 1rem; background: #111a2a; border-radius: .45rem; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; border-bottom: 1px solid var(--border); padding: .5rem; vertical-align: top; overflow-wrap: anywhere; }
+td code { white-space: nowrap; }
+.skip { position: absolute; top: -4rem; left: 1rem; padding: .5rem; background: #111a2a; }
+.skip:focus { top: 1rem; }
+footer { border-top: 1px solid var(--border); border-bottom: 0; }
+@media (max-width: 640px) {
+  .site-header nav { flex-basis: 100%; order: 3; }
+  th, td { padding: .35rem; font-size: .875rem; }
+}

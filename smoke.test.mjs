@@ -730,3 +730,96 @@ test('a receipt payload edited to non-JSON is reported, not thrown', async () =>
     }
   }
 });
+
+test('public discovery keeps deployment metadata and workspace API auth separate', async () => {
+  const local = await boot();
+  try {
+    const about = await fetch(local.base + '/about');
+    assert.equal(about.headers.get('x-robots-tag'), 'noindex');
+    assert.match(await about.text(), /<h1>About Browasm<\/h1>/);
+    assert.match(await fetch(local.base + '/robots.txt').then(r => r.text()), /Disallow: \//);
+    assert.doesNotMatch(await fetch(local.base + '/sitemap.xml').then(r => r.text()), /<loc>/);
+  } finally { await local.stop(); }
+
+  const origin = 'https://browasm.example';
+  const srv = await boot({
+    BROWASM_PUBLIC_ORIGIN: origin, BROWASM_ORIGINS: origin, BROWASM_API_TOKEN: 'fixture-token',
+  });
+  const get = (pathname, method = 'GET') => new Promise((resolve, reject) => {
+    const request = http.request(srv.base + pathname, { method, headers: { Host: 'browasm.example' } }, response => {
+      const parts = [];
+      response.on('data', part => parts.push(part));
+      response.on('end', () => resolve({ status: response.statusCode, headers: response.headers, body: Buffer.concat(parts) }));
+      response.on('error', reject);
+    });
+    request.on('error', reject);
+    request.setTimeout(3000, () => request.destroy(new Error('Public request timed out')));
+    request.end();
+  });
+  const text = async pathname => {
+    const response = await get(pathname);
+    assert.equal(response.status, 200, pathname);
+    return response.body.toString('utf8');
+  };
+  try {
+    const spec = JSON.parse(fs.readFileSync(new URL('./spec/browasm-spec.json', import.meta.url), 'utf8'));
+    const sitemap = await text('/sitemap.xml');
+    assert.equal([...sitemap.matchAll(/<loc>/g)].length, 24);
+    for (const { path: pathname, indexable } of spec.publicPages) {
+      const response = await get(pathname);
+      assert.equal(response.status, 200, pathname);
+      assert.equal(response.headers['x-robots-tag'], indexable ? undefined : 'noindex', pathname);
+      const html = response.body.toString('utf8');
+      assert.equal([...html.matchAll(/<h1>/g)].length, 1, pathname);
+      assert.ok(html.includes('href="' + origin + pathname + '"'), pathname);
+      assert.match(html, /<meta name="description" content="[^"]+"/);
+      assert.match(html, /<meta property="og:image" content="https:\/\/browasm\.example\/browasm-social\.png"/);
+      const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1]);
+      assert.equal(schema.url, origin + pathname);
+      assert.equal(sitemap.includes('<loc>' + origin + pathname + '</loc>'), indexable, pathname);
+    }
+    const head = await get('/about', 'HEAD');
+    assert.equal(head.status, 200);
+    assert.equal(head.body.length, 0);
+    assert.ok(Number(head.headers['content-length']) > 0);
+    const image = await get('/browasm-social.png');
+    assert.equal(image.headers['content-type'], 'image/png');
+    assert.equal(image.body.readUInt32BE(16), 1200);
+    assert.equal(image.body.readUInt32BE(20), 630);
+
+    const robots = await text('/robots.txt');
+    for (const agent of ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended']) {
+      assert.ok(robots.includes('User-agent: ' + agent + '\n'), agent);
+    }
+    assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
+    assert.match(await text('/robots.ts'), /export function robots/);
+    assert.match(await text('/sitemap.ts'), /export function sitemap/);
+    for (const slug of ['index', 'how-to', 'tutorials', 'crawlers-and-llms']) {
+      const path = '/llms.mdx/docs/' + slug + '/content.md';
+      assert.match(await text(path), /^# /);
+      assert.ok((await text('/llms.txt')).includes(origin + path));
+    }
+    assert.match(await text('/llms-full.txt'), /# API reference/);
+    const { reads } = JSON.parse(await text('/catalog/reads.json'));
+    const { intents } = JSON.parse(await text('/catalog/intents.json'));
+    assert.deepEqual([...reads, ...intents].map(entry => entry.id).sort(),
+      spec.routes.map(({ method, path }) => method.toLowerCase() + ':' + path).sort());
+    assert.ok(intents.every(intent => intent.receipt));
+    const errors = JSON.parse(await text('/catalog/errors.json'));
+    assert.equal(errors.codes['421'].httpStatus, 421);
+    assert.ok(errors.chain_errors.includes('invalid payload JSON'));
+
+    const index = JSON.parse(await text('/code/index.json'));
+    const search = JSON.parse(await text('/code/search.json?q=wasm'));
+    assert.ok(search.matches.length > 0 && search.matches.length <= 50);
+    for (const entry of index.files) {
+      const source = await get(entry.url);
+      assert.equal(source.status, 200);
+      assert.equal(sha(source.body), entry.sha256, entry.path);
+    }
+    assert.equal((await get('/code/raw/server.mjs')).status, 404);
+    assert.equal((await get('/code/raw/%2e%2e%2f.env')).status, 404);
+    assert.equal((await get('/api/projects')).status, 401);
+    assert.equal((await get('/')).headers['x-robots-tag'], 'noindex');
+  } finally { await srv.stop(); }
+});
