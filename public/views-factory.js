@@ -608,7 +608,7 @@ export async function viewStore(visible, refresh) {
   view.innerHTML = `
     <div class="kicker">Factory</div>
     <h1>Components</h1>
-    <p class="lead"><span class="badge warn">Simulated</span> Select component concepts for the export bundle. Browasm stores the selection in SQLite.</p>
+    <p class="lead"><span class="badge warn">Recorded only</span> Select component concepts for the export bundle. Browasm stores the selection in SQLite.</p>
     <div class="toolbar"><span class="badge">${installed} of ${rows.length} selected</span></div>
     <div class="grid cols">
       ${rows.map(r => `

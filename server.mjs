@@ -151,11 +151,9 @@ function receipt(action, subject, payload) {
 }
 
 function receipted(action, subject, payload, write) {
-  return transaction(() => {
-    const result = write();
-    receipt(action, subject, payload);
-    return result;
-  });
+  const result = write();
+  receipt(action, subject, payload);
+  return result;
 }
 
 function verifyChain() {
@@ -330,7 +328,14 @@ function checkAuth(req) {
 /* ------------------------------------------------------------------ routes */
 
 const routes = [];
-const route = (method, pattern, handler) => routes.push({ method, pattern, handler });
+const jsonBody = handler => ({ handler, requiredBody: true });
+function route(method, pattern, handler) {
+  const entry = typeof handler === 'function' ? { handler, requiredBody: false } : handler;
+  if (entry.handler.constructor.name === 'AsyncFunction') {
+    throw new Error(`Route handlers must be synchronous: ${method} ${pattern}`);
+  }
+  routes.push({ method, pattern, ...entry });
+}
 
 function matchPattern(pattern, pathname) {
   const want = pattern.slice(1).split('/');
@@ -395,20 +400,20 @@ route('GET', '/api/projects', () => db.prepare('SELECT * FROM projects ORDER BY 
   return { id: row.id, config, version: row.version, updated: row.updated };
 }));
 
-route('POST', '/api/projects', async ctx => {
-  const config = validConfig(await readBody(ctx.req));
+route('POST', '/api/projects', jsonBody(ctx => {
+  const config = validConfig(ctx.body);
   const id = randomUUID();
   const at = now();
   return receipted('project.create', id, { name: config.name, template: config.template }, () => {
     db.prepare('INSERT INTO projects(id,config,version,updated) VALUES(?,?,?,?)').run(id, JSON.stringify(config), 3, at);
     return created({ id, config, version: 3, updated: at });
   });
-});
+}));
 
 route('GET', '/api/projects/:id', ctx => project(idOf(ctx)));
-route('PUT', '/api/projects/:id', async ctx => {
+route('PUT', '/api/projects/:id', jsonBody(ctx => {
   const id = idOf(ctx);
-  const config = validConfig(await readBody(ctx.req));
+  const config = validConfig(ctx.body);
   return receipted('project.update', id, { name: config.name }, () => {
     const current = project(id);
     for (const key of ['layout', 'runtime', 'sourceIds']) {
@@ -418,7 +423,7 @@ route('PUT', '/api/projects/:id', async ctx => {
     db.prepare('UPDATE projects SET config=?,version=?,updated=? WHERE id=?').run(JSON.stringify(config), 3, at, id);
     return { id, config, version: 3, updated: at };
   });
-});
+}));
 route('DELETE', '/api/projects/:id', ctx => {
   const id = idOf(ctx);
   return receipted('project.delete', id, {}, () => {
@@ -434,9 +439,9 @@ route('GET', '/api/projects/:id/notes', ctx => {
   project(id);
   return { content: db.prepare('SELECT content FROM project_notes WHERE project_id=?').get(id)?.content || '' };
 });
-route('PUT', '/api/projects/:id/notes', async ctx => {
+route('PUT', '/api/projects/:id/notes', jsonBody(ctx => {
   const id = idOf(ctx);
-  const body = await readBody(ctx.req);
+  const { body } = ctx;
   const content = text(body.content, 'Notes', 16000);
   return receipted('notes.update', id, { length: content.length }, () => {
     const { updated } = project(id);
@@ -446,16 +451,16 @@ route('PUT', '/api/projects/:id/notes', async ctx => {
     touch(id, updated);
     return { saved: true };
   });
-});
+}));
 
 route('GET', '/api/projects/:id/bookmarks', ctx => {
   const id = idOf(ctx);
   project(id);
   return db.prepare('SELECT id,url,title,created FROM project_bookmarks WHERE project_id=? ORDER BY created DESC').all(id);
 });
-route('POST', '/api/projects/:id/bookmarks', async ctx => {
+route('POST', '/api/projects/:id/bookmarks', jsonBody(ctx => {
   const id = idOf(ctx);
-  const body = await readBody(ctx.req);
+  const { body } = ctx;
   const url = validHttpsUrl(body.url);
   const title = body.title === undefined ? '' : text(body.title, 'Title', 120);
   const bid = randomUUID();
@@ -466,7 +471,7 @@ route('POST', '/api/projects/:id/bookmarks', async ctx => {
     touch(id, updated);
     return created({ id: bid, url, title: title.trim() || url });
   });
-});
+}));
 route('DELETE', '/api/projects/:id/bookmarks/:bookmarkId', ctx => {
   const id = idOf(ctx);
   return receipted('bookmark.delete', id, { bookmark: ctx.params.bookmarkId }, () => {
@@ -482,8 +487,8 @@ route('DELETE', '/api/projects/:id/bookmarks/:bookmarkId', ctx => {
 /* --- chats --- */
 route('GET', '/api/chats', () => db.prepare('SELECT * FROM chats ORDER BY updated DESC').all());
 
-route('POST', '/api/chats', async ctx => {
-  const body = await readBody(ctx.req);
+route('POST', '/api/chats', jsonBody(ctx => {
+  const { body } = ctx;
   const title = body.title === undefined ? 'New conversation' : text(body.title, 'Title', 120).trim() || 'New conversation';
   const model = body.model === undefined ? (catalog.models[0]?.id ?? '') : String(body.model);
   if (!modelById.has(model)) fail(422, 'Unknown model');
@@ -493,12 +498,12 @@ route('POST', '/api/chats', async ctx => {
     db.prepare('INSERT INTO chats(id,title,model,created,updated) VALUES(?,?,?,?,?)').run(id, title, model, at, at);
     return created(chat(id));
   });
-});
+}));
 
 route('GET', '/api/chats/:id', ctx => ({ ...chat(ctx.params.id) }));
 
-route('PUT', '/api/chats/:id', async ctx => {
-  const body = await readBody(ctx.req);
+route('PUT', '/api/chats/:id', jsonBody(ctx => {
+  const { body } = ctx;
   if (body.model !== undefined && !modelById.has(body.model)) fail(422, 'Unknown model');
   return receipted('chat.update', ctx.params.id, {}, () => {
     const row = chat(ctx.params.id);
@@ -507,7 +512,7 @@ route('PUT', '/api/chats/:id', async ctx => {
       .run(title, body.model ?? row.model, nextStamp(row.updated), row.id);
     return chat(row.id);
   });
-});
+}));
 
 route('DELETE', '/api/chats/:id', ctx => {
   return receipted('chat.delete', ctx.params.id, {}, () => {
@@ -522,8 +527,8 @@ route('GET', '/api/chats/:id/messages', ctx => {
   return db.prepare('SELECT * FROM messages WHERE chat_id=? ORDER BY created, rowid').all(ctx.params.id);
 });
 
-route('POST', '/api/chats/:id/messages', async ctx => {
-  const body = await readBody(ctx.req);
+route('POST', '/api/chats/:id/messages', jsonBody(ctx => {
+  const { body } = ctx;
   const content = text(body.content, 'Message', 8000).trim();
   if (!content) fail(422, 'Message is empty');
   return receipted('chat.message', ctx.params.id, { mode: 'stub' }, () => {
@@ -538,13 +543,13 @@ route('POST', '/api/chats/:id/messages', async ctx => {
       model: row.model, mode: 'stub',
     });
   });
-});
+}));
 
 /* --- prompt presets --- */
 route('GET', '/api/presets', () => db.prepare('SELECT * FROM presets ORDER BY created').all());
 
-route('POST', '/api/presets', async ctx => {
-  const body = await readBody(ctx.req);
+route('POST', '/api/presets', jsonBody(ctx => {
+  const { body } = ctx;
   const name = text(body.name, 'Name', 80).trim();
   if (!name) fail(422, 'Name is required');
   const bodyText = text(body.body, 'Prompt', 4000);
@@ -561,7 +566,7 @@ route('POST', '/api/presets', async ctx => {
     db.prepare('INSERT INTO presets(id,name,body,created) VALUES(?,?,?,?)').run(id, name, bodyText, now());
     return created({ id, name, body: bodyText });
   });
-});
+}));
 
 route('DELETE', '/api/presets/:id', ctx => {
   return receipted('preset.delete', ctx.params.id, {}, () => {
@@ -576,8 +581,8 @@ const RUNTIMES = ['wasm', 'node', 'python', 'container'];
 
 route('GET', '/api/workloads', () => db.prepare('SELECT * FROM workloads ORDER BY created DESC').all());
 
-route('POST', '/api/workloads', async ctx => {
-  const body = await readBody(ctx.req);
+route('POST', '/api/workloads', jsonBody(ctx => {
+  const { body } = ctx;
   const name = text(body.name, 'Name', 80).trim();
   if (!name) fail(422, 'Name is required');
   const runtime = String(body.runtime ?? 'wasm');
@@ -595,10 +600,10 @@ route('POST', '/api/workloads', async ctx => {
       .run(id, name, runtime, cpu, memory, replicas, command, at, at);
     return created(workload(id));
   });
-});
+}));
 
-route('PUT', '/api/workloads/:id', async ctx => {
-  const body = await readBody(ctx.req);
+route('PUT', '/api/workloads/:id', jsonBody(ctx => {
+  const { body } = ctx;
   const row = workload(ctx.params.id);
   const name = body.name === undefined ? row.name : text(body.name, 'Name', 80).trim() || row.name;
   const replicas = body.replicas === undefined ? row.replicas : Number(body.replicas);
@@ -608,7 +613,7 @@ route('PUT', '/api/workloads/:id', async ctx => {
     db.prepare('UPDATE workloads SET name=?,replicas=?,updated=? WHERE id=?').run(name, replicas, nextStamp(row.updated), row.id);
     return workload(row.id);
   });
-});
+}));
 
 route('DELETE', '/api/workloads/:id', ctx => {
   return receipted('workload.delete', ctx.params.id, {}, () => {
@@ -632,25 +637,29 @@ route('POST', '/api/workloads/:id/:action', ctx => {
 route('GET', '/api/manifests', () => {
   const rows = db.prepare('SELECT * FROM workloads ORDER BY name').all();
   const images = { node: 'node:22-alpine', python: 'python:3.12-slim' };
-  const yaml = rows.map(w => [
-    'apiVersion: apps/v1',
-    'kind: Deployment',
-    'metadata:',
-    `  name: ${(w.name.toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 25).replace(/^-+|-+$/g, '') || 'workload')}-${w.id}`,
-    '  labels: { app: browasm, workload: ' + JSON.stringify(w.id) + ' }',
-    'spec:',
-    `  replicas: ${w.replicas}`,
-    '  selector: { matchLabels: { app: ' + JSON.stringify(w.id) + ' } }',
-    '  template:',
-    '    metadata: { labels: { app: ' + JSON.stringify(w.id) + ' } }',
-    '    spec:',
-    '      containers:',
-    `        - name: ${w.runtime}`,
-    `          image: ${images[w.runtime] || 'replace-me.invalid/runtime:tag # Set your workload image'}`,
-    '          resources:',
-    `            requests: { cpu: ${JSON.stringify(w.cpu)}, memory: ${JSON.stringify(w.memory)} }`,
-    ...(w.command ? [`          command: [${JSON.stringify('/bin/sh')}, ${JSON.stringify('-c')}, ${JSON.stringify(w.command)}]`] : []),
-  ].join('\n')).join('\n---\n');
+  const yaml = rows.map(w => {
+    const image = images[w.runtime];
+    return [
+      'apiVersion: apps/v1',
+      'kind: Deployment',
+      'metadata:',
+      `  name: ${(w.name.toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 25).replace(/^-+|-+$/g, '') || 'workload')}-${w.id}`,
+      '  labels: { app: browasm, workload: ' + JSON.stringify(w.id) + ' }',
+      'spec:',
+      `  replicas: ${w.replicas}`,
+      '  selector: { matchLabels: { app: ' + JSON.stringify(w.id) + ' } }',
+      '  template:',
+      '    metadata: { labels: { app: ' + JSON.stringify(w.id) + ' } }',
+      '    spec:',
+      '      containers:',
+      `        - name: ${w.runtime}`,
+      ...(image ? [] : ['          # PLACEHOLDER: replace with your published workload image before applying.']),
+      `          image: ${image || 'replace-me.invalid/runtime:tag'}`,
+      '          resources:',
+      `            requests: { cpu: ${JSON.stringify(w.cpu)}, memory: ${JSON.stringify(w.memory)} }`,
+      ...(w.command ? [`          command: [${JSON.stringify('/bin/sh')}, ${JSON.stringify('-c')}, ${JSON.stringify(w.command)}]`] : []),
+    ].join('\n');
+  }).join('\n---\n');
   return { count: rows.length, yaml: rows.length ? yaml + '\n' : '' };
 });
 
@@ -804,8 +813,8 @@ route('GET', '/api/settings', () => ({
   accent: settings('accent', '#72e6c4'),
 }));
 
-route('PUT', '/api/settings', async ctx => {
-  const body = await readBody(ctx.req);
+route('PUT', '/api/settings', jsonBody(ctx => {
+  const { body } = ctx;
   const changes = {};
   if (body.loadedModel !== undefined) {
     if (body.loadedModel !== null && !modelById.has(String(body.loadedModel))) fail(422, 'Unknown model');
@@ -823,7 +832,7 @@ route('PUT', '/api/settings', async ctx => {
     for (const [key, value] of Object.entries(changes)) setSetting(key, value);
     return { loadedModel: settings('loadedModel', null), theme: settings('theme', 'dark'), accent: settings('accent', '#72e6c4') };
   });
-});
+}));
 
 /* --- releases --- */
 const releaseQuery = `
@@ -910,8 +919,8 @@ function checkMemberEmail(email, id) {
 }
 
 route('GET', '/api/team', () => db.prepare('SELECT * FROM team ORDER BY created DESC, id').all());
-route('POST', '/api/team', async ({ req }) => {
-  const member = validMember(await readBody(req));
+route('POST', '/api/team', jsonBody(({ body }) => {
+  const member = validMember(body);
   const row = { id: randomUUID(), ...member, status: 'recorded', created: now() };
   return receipted('team.create', row.id, { role: row.role }, () => {
     checkMemberEmail(row.email, row.id);
@@ -919,9 +928,8 @@ route('POST', '/api/team', async ({ req }) => {
       .run(row.id, row.email, row.role, row.status, row.created);
     return created(row);
   });
-});
-route('PUT', '/api/team/:id', async ({ req, params: { id } }) => {
-  const body = await readBody(req);
+}));
+route('PUT', '/api/team/:id', jsonBody(({ body, params: { id } }) => {
   const payload = {};
   return receipted('team.update', id, payload, () => {
     const existing = db.prepare('SELECT * FROM team WHERE id=?').get(id);
@@ -932,7 +940,7 @@ route('PUT', '/api/team/:id', async ({ req, params: { id } }) => {
     db.prepare('UPDATE team SET email=?, role=? WHERE id=?').run(member.email, member.role, id);
     return { ...existing, ...member };
   });
-});
+}));
 route('DELETE', '/api/team/:id', ({ params: { id } }) => {
   return receipted('team.delete', id, {}, () => {
     if (!db.prepare('DELETE FROM team WHERE id=?').run(id).changes) fail(404, 'Team record not found');
@@ -1080,7 +1088,15 @@ const server = http.createServer(async (req, res) => {
         const params = matchPattern(entry.pattern, apiPath);
         if (!params) continue;
         requestRoute = entry.pattern;
-        const out = await entry.handler({ req, res, url, params });
+        const writes = method !== 'GET';
+        const hasBody = Number(req.headers['content-length']) > 0 || !!req.headers['transfer-encoding'];
+        const body = writes && (entry.requiredBody || hasBody) ? await readBody(req) : undefined;
+        const invoke = () => {
+          const result = entry.handler({ body, url, params });
+          if (typeof result?.then === 'function') throw new Error('Route returned an asynchronous result');
+          return result;
+        };
+        const out = writes ? transaction(invoke) : invoke();
         if (out?.[CREATED]) {
           return reply(res, 201, out.body, head);
         }

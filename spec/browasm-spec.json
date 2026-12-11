@@ -62,7 +62,7 @@
       },
       {
         "path": "smoke.test.mjs",
-        "role": "Nine HTTP-level tests"
+        "role": "Eleven HTTP-level tests"
       },
       {
         "path": "FIXES.md",
@@ -1137,7 +1137,7 @@
     },
     {
       "id": "I6",
-      "rule": "Every successful write appends exactly one receipt: sha256(canonical({action, subject, payload, prev, created}))."
+      "rule": "Parse write request bodies before acquiring the SQLite write lock, then commit one synchronous handler and exactly one receipt in a single transaction."
     },
     {
       "id": "I7",
@@ -1361,13 +1361,13 @@
     {
       "n": 8,
       "name": "Proof",
-      "done": "Nine tests green on 22 and 24, ten self-checks, headless pass clean"
+      "done": "Eleven tests green on Node 22 and 24, ten self-checks, headless pass clean"
     }
   ],
   "acceptance": [
     {
       "check": "npm run check",
-      "expect": "syntax ok, 9 tests pass"
+      "expect": "syntax ok, 11 tests pass"
     },
     {
       "check": "POST /api/projects with Host: evil.example",
@@ -1416,6 +1416,14 @@
     {
       "check": "POST /api/chats/:id/messages",
       "expect": "reply contains 'stub responder'"
+    },
+    {
+      "check": "Abort receipt insertion with a SQLite trigger, then POST /api/projects",
+      "expect": "500, no project or receipt persists; dropping the trigger allows one project and one receipt"
+    },
+    {
+      "check": "GET /api/manifests for WASM, container, Node and Python workloads",
+      "expect": "Explicit image placeholder comments for WASM and generic containers; ordinary image references for Node and Python"
     }
   ],
   "nonGoals": [
