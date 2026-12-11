@@ -213,6 +213,210 @@ export async function viewFlagship() {
   draw();
 }
 
+
+/* ------------------------------------------------------------------ template home */
+
+const homeState = {};
+function homeFor(t) {
+  if (!homeState[t.id]) {
+    homeState[t.id] = {
+      cart: {}, balance: 12480, xp: 1240, progress: 42, streak: 12, water: 5, cal: 1450,
+      tasks: (t.demoItems || []).map(d => ({ t: d, done: false })), taskInput: '', booked: [],
+      liked: [], playing: (t.demoItems || [])[0] || '', q: '', blocks: (t.demoItems || []).slice(0, 2),
+      comments: [], comment: '', reading: 0,
+    };
+  }
+  return homeState[t.id];
+}
+
+const priceFor = (name, i) => 19 + (name.length * 3 + i * 17) % 120;
+const money = n => '$' + n.toLocaleString('en-US');
+
+function homeChrome(t, inner) {
+  return `<div class="home-top">
+      <span class="home-dot r"></span><span class="home-dot y"></span><span class="home-dot g"></span>
+      <span class="home-url">${esc(t.id)}.browasm.local</span>
+      <span class="badge">${esc(t.layout)}</span>
+    </div>
+    <div class="home-tabs">${(t.features || []).slice(0, 4).map((f, i) =>
+      `<span class="home-tab${i === 0 ? ' on' : ''}">${esc(f)}</span>`).join('')}</div>
+    <div class="home-body">${inner}</div>`;
+}
+
+export function renderHome(t) {
+  const h = homeFor(t);
+  const items = t.demoItems || [];
+  switch (t.homeType) {
+    case 'commerce': {
+      const count = Object.values(h.cart).reduce((a, b) => a + b, 0);
+      const total = Object.entries(h.cart).reduce((s, [k, v]) => s + v * priceFor(k, items.indexOf(k)), 0);
+      return homeChrome(t, `
+        <div class="home-row"><b>Shop</b><span class="badge">${count} in cart · ${money(total)}</span></div>
+        <input class="input" placeholder="Search products" data-home-input="q" value="${esc(h.q)}">
+        <div class="home-grid">${items.filter(i => i.toLowerCase().includes(h.q.toLowerCase())).map((i, idx) => `
+          <div class="home-card"><b>${esc(i)}</b><span class="muted">${money(priceFor(i, idx))}</span>
+            <button class="tiny primary" data-home-act="add" data-name="${esc(i)}">Add</button></div>`).join('')}</div>
+        <div class="home-row"><button class="tiny" data-home-act="checkout">Checkout</button></div>`);
+    }
+    case 'finance':
+      return homeChrome(t, `
+        <div class="home-card big"><span class="muted">Available balance</span>
+          <b class="home-big">${money(h.balance)}</b>
+          <div class="home-row"><button class="tiny primary" data-home-act="deposit">Deposit +$500</button>
+            <button class="tiny" data-home-act="send">Send $250</button></div></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b><span class="muted">+$120 on close</span>
+            <button class="tiny" data-home-act="trade" data-name="${esc(i)}">Trade</button></div>`).join('')}</div>`);
+    case 'booking':
+      return homeChrome(t, `
+        <div class="home-row"><b>Available now</b><span class="badge">${h.booked.length} booked</span></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny${h.booked.includes(i) ? '' : ' primary'}" data-home-act="book" data-name="${esc(i)}"
+              ${h.booked.includes(i) ? 'disabled' : ''}>${h.booked.includes(i) ? 'Booked' : 'Book'}</button></div>`).join('')}</div>`);
+    case 'learning':
+      return homeChrome(t, `
+        <div class="home-row"><b>Course progress</b><span class="badge ok">XP ${h.xp}</span></div>
+        <div class="bar"><span style="width:${h.progress}%"></span></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny" data-home-act="lesson" data-name="${esc(i)}">Complete +40 XP</button></div>`).join('')}</div>`);
+    case 'health':
+      return homeChrome(t, `
+        <div class="home-row"><b>Today</b><span class="badge">streak ${h.streak}</span></div>
+        <div class="home-grid">
+          <div class="home-card"><b>${h.water} glasses</b>
+            <button class="tiny primary" data-home-act="water">Log water</button></div>
+          <div class="home-card"><b>${h.cal} kcal</b>
+            <button class="tiny" data-home-act="meal">Log meal +200</button></div>
+        </div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny" data-home-act="done" data-name="${esc(i)}">Done</button></div>`).join('')}</div>`);
+    case 'player':
+      return homeChrome(t, `
+        <div class="home-card big"><span class="muted">Now playing</span><b>${esc(h.playing)}</b>
+          <div class="home-row"><button class="tiny primary" data-home-act="next">Next track</button>
+            <button class="tiny" data-home-act="like" data-name="${esc(h.playing)}">${h.liked.includes(h.playing) ? 'Liked' : 'Like'}</button></div></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny" data-home-act="play" data-name="${esc(i)}">Play</button></div>`).join('')}</div>`);
+    case 'media':
+      return homeChrome(t, `
+        <div class="home-row"><b>Videos</b><span class="badge">${h.liked.length} liked</span></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card thumb"><b>${esc(i)}</b>
+            <div class="home-row"><button class="tiny" data-home-act="like" data-name="${esc(i)}">${h.liked.includes(i) ? 'Liked' : 'Like'}</button>
+            <button class="tiny" data-home-act="share" data-name="${esc(i)}">Share</button></div></div>`).join('')}</div>`);
+    case 'feed':
+      return homeChrome(t, `
+        <div class="home-row"><input class="input" placeholder="Share something" data-home-input="comment" value="${esc(h.comment)}">
+          <button class="tiny primary" data-home-act="post">Post</button></div>
+        ${h.comments.length ? h.comments.map(c => `<p class="home-post">You: ${esc(c)}</p>`).join('')
+          : '<p class="muted">No posts yet.</p>'}
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny" data-home-act="like" data-name="${esc(i)}">${h.liked.includes(i) ? 'Liked' : 'Like'}</button></div>`).join('')}</div>`);
+    case 'reader':
+      return homeChrome(t, `
+        <div class="home-row"><b>Reading list</b><span class="badge">${h.reading}% read</span></div>
+        <div class="bar"><span style="width:${h.reading}%"></span></div>
+        <div class="home-grid">${items.map(i => `
+          <div class="home-card"><b>${esc(i)}</b>
+            <button class="tiny" data-home-act="read" data-name="${esc(i)}">Read +15%</button></div>`).join('')}</div>`);
+    case 'builder':
+      return homeChrome(t, `
+        <div class="home-row"><b>Canvas</b><span class="badge">${h.blocks.length} blocks</span></div>
+        <div class="home-canvas">${h.blocks.map((b, i) => `
+          <div class="home-block">${esc(b)} <button class="tiny" data-home-act="remove" data-idx="${i}" aria-label="Remove block">Remove</button></div>`).join('')
+          || '<p class="muted">Empty canvas. Add a block below.</p>'}</div>
+        <div class="home-row">${items.map(i => `<button class="tiny" data-home-act="add-block" data-name="${esc(i)}">+ ${esc(i)}</button>`).join('')}</div>`);
+    case 'productivity':
+      return homeChrome(t, `
+        <div class="home-row"><input class="input" placeholder="Add a task" data-home-input="taskInput" value="${esc(h.taskInput)}">
+          <button class="tiny primary" data-home-act="add-task">Add</button></div>
+        <div class="home-stack">${h.tasks.map((task, i) => `<label class="home-task">
+            <input type="checkbox" data-home-act="toggle-task" data-idx="${i}" ${task.done ? 'checked' : ''}>
+            <span class="${task.done ? 'done' : ''}">${esc(task.t)}</span></label>`).join('')}</div>
+        <p class="muted">${h.tasks.filter(x => x.done).length}/${h.tasks.length} done · XP ${h.xp}</p>`);
+    default:
+      return homeChrome(t, `
+        <div class="home-grid">
+          <div class="home-card"><b>${esc(t.score ?? '—')}</b><span class="muted">Template score</span></div>
+          <div class="home-card"><b>${esc(t.rating ?? '—')}</b><span class="muted">Rating</span></div>
+          <div class="home-card"><b>${esc(t.users ?? '—')}</b><span class="muted">Users</span></div>
+        </div>
+        <div class="home-row">${items.map(i => `
+          <button class="tiny" data-home-act="toast" data-name="${esc(i)}">${esc(i)}</button>`).join('')}</div>`);
+  }
+}
+
+export function homeClick(event, t, root) {
+  const button = event.target.closest('[data-home-act]');
+  if (!button) return;
+  const h = homeFor(t);
+  const act = button.dataset.homeAct;
+  const name = button.dataset.name || '';
+  const say = message => toast(message);
+
+  if (act === 'add') { h.cart[name] = (h.cart[name] || 0) + 1; say(name + ' added to cart'); }
+  else if (act === 'checkout') {
+    const count = Object.values(h.cart).reduce((a, c) => a + c, 0);
+    if (!count) return say('Cart is empty');
+    const total = Object.entries(h.cart).reduce((s, [k, v]) => s + v * priceFor(k, (t.demoItems || []).indexOf(k)), 0);
+    h.cart = {};
+    say('Checked out ' + count + ' item' + (count === 1 ? '' : 's') + ' · ' + money(total));
+  }
+  else if (act === 'deposit') { h.balance += 500; say('Deposit +$500'); }
+  else if (act === 'send') {
+    if (h.balance < 250) return say('Not enough balance');
+    h.balance -= 250; say('Sent $250 — balance ' + money(h.balance));
+  }
+  else if (act === 'trade') { h.balance += 120; say(name + ' closed +$120'); }
+  else if (act === 'book') { if (!h.booked.includes(name)) h.booked.push(name); say(name + ' booked'); }
+  else if (act === 'lesson') { h.xp += 40; h.progress = Math.min(100, h.progress + 10); say(name + ' complete · +40 XP'); }
+  else if (act === 'water') { h.water += 1; say('Water logged'); }
+  else if (act === 'meal') { h.cal += 200; say('Meal logged · +200 kcal'); }
+  else if (act === 'done') { h.xp += 30; say(name + ' done · +30 XP'); }
+  else if (act === 'next') {
+    const i = (t.demoItems || []).indexOf(h.playing);
+    h.playing = t.demoItems[(i + 1) % t.demoItems.length];
+    say('Playing ' + h.playing);
+  }
+  else if (act === 'play') { h.playing = name; say('Playing ' + name); }
+  else if (act === 'like') {
+    h.liked = h.liked.includes(name) ? h.liked.filter(x => x !== name) : [...h.liked, name];
+    say(h.liked.includes(name) ? 'Saved ' + name : 'Removed ' + name);
+  }
+  else if (act === 'share') say('Share sheet opened for ' + name + ' (demo)');
+  else if (act === 'post') {
+    if (!h.comment.trim()) return say('Write something first');
+    h.comments = [h.comment.trim(), ...h.comments]; h.comment = '';
+    say('Post published');
+  }
+  else if (act === 'read') { h.reading = Math.min(100, h.reading + 15); say('Read ' + name + ' · ' + h.reading + '%'); }
+  else if (act === 'add-block') { h.blocks.push(name); say(name + ' block added'); }
+  else if (act === 'remove') { h.blocks.splice(Number(button.dataset.idx), 1); say('Block removed'); }
+  else if (act === 'add-task') {
+    const value = h.taskInput.trim();
+    if (!value) return say('Type a task first');
+    h.tasks.push({ t: value, done: false }); h.taskInput = '';
+    say('Task added');
+  }
+  else if (act === 'toggle-task') {
+    const i = Number(button.dataset.idx);
+    h.tasks[i].done = !h.tasks[i].done;
+    if (h.tasks[i].done) h.xp += 10;
+  }
+  else if (act === 'toast') say(name);
+
+  if (root) {
+    root.innerHTML = renderHome(t);
+    const input = root.querySelector('[data-home-input]');
+    if (input) input.focus();
+  }
+}
+
 /* ------------------------------------------------------------------ builder */
 
 const notesBuffer = new Map();
@@ -220,11 +424,19 @@ const notesBuffer = new Map();
 export async function viewBuilder(visible, refresh) {
   const templates = S.catalog.templates;
   const projectId = S.projectId;
+  // A build saved before the catalog carried themes stores "dark" or "light".
+  const LEGACY_THEMES = { dark: 'Midnight', light: 'Mono' };
   if (projectId) {
     const project = await api('projects/' + projectId);
     if (!visible()) return;
     S.cfg = project.config;
   }
+
+  const themeName = LEGACY_THEMES[S.cfg.theme] || S.cfg.theme;
+  const engineName = S.cfg.engine || S.catalog.engines[0];
+  if (themeName !== S.cfg.theme) S.cfg.theme = themeName;
+  if (!S.cfg.engine) S.cfg.engine = engineName;
+  if (!S.cfg.toggles) S.cfg.toggles = {};
 
   view.innerHTML = `
     <div class="kicker">Factory</div>
@@ -241,13 +453,25 @@ export async function viewBuilder(visible, refresh) {
             ${templates.map(t => `<option value="${esc(t.id)}" ${S.cfg.template === t.id ? 'selected' : ''}>${esc(t.name)} — ${esc(t.category)}</option>`).join('')}
           </select>
         </label>
-        <label class="field">Theme
-          <select id="b-theme">
-            <option value="dark" ${S.cfg.theme === 'dark' ? 'selected' : ''}>Dark</option>
-            <option value="light" ${S.cfg.theme === 'light' ? 'selected' : ''}>Light</option>
-          </select>
-        </label>
+        <div class="toolbar" style="margin:0 0 12px">
+          <label class="field" style="margin:0;flex:1">Theme
+            <select id="b-theme">
+              ${Object.keys(S.catalog.themes).map(name => `<option ${themeName === name ? 'selected' : ''}>${esc(name)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="field" style="margin:0;flex:1">Engine target
+            <select id="b-engine">
+              ${S.catalog.engines.map(name => `<option ${engineName === name ? 'selected' : ''}>${esc(name)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
         <label class="field">Accent<input type="color" id="b-accent" value="${esc(S.cfg.accent)}"></label>
+        <h3 style="margin-top:6px">Features</h3>
+        ${S.catalog.toggleDefs.map(def => `
+          <label class="check" title="${esc(def.desc)}">
+            <input type="checkbox" data-toggle="${esc(def.key)}" ${S.cfg.toggles?.[def.key] ? 'checked' : ''}>
+            ${esc(def.label)}
+          </label>`).join('')}
         <label class="check"><input type="checkbox" id="b-notes" ${S.cfg.notes ? 'checked' : ''}> Project notes</label>
         <label class="check"><input type="checkbox" id="b-bookmarks" ${S.cfg.bookmarks ? 'checked' : ''}> Bookmarks</label>
 
@@ -272,7 +496,7 @@ export async function viewBuilder(visible, refresh) {
       <div class="stack">
         <div class="panel">
           <h2 id="b-brand">Preview</h2>
-          <div id="b-concept" class="concept-preview wrap-content"></div>
+          <div id="b-home" class="home-frame"></div>
           <div class="preview-chrome">
             <input id="b-url" type="url" placeholder="https://example.org" aria-label="Preview URL">
             <button class="tiny" id="b-go">Preview</button>
@@ -291,27 +515,39 @@ export async function viewBuilder(visible, refresh) {
     name: el('b-name').value,
     template: el('b-template').value,
     theme: el('b-theme').value,
+    engine: el('b-engine').value,
     accent: el('b-accent').value,
     notes: el('b-notes').checked,
     bookmarks: el('b-bookmarks').checked,
+    toggles: Object.fromEntries([...view.querySelectorAll('[data-toggle]')]
+      .map(input => [input.dataset.toggle, input.checked])),
     sourceIds: [...view.querySelectorAll('[data-build-source]:checked')].map(input => input.dataset.buildSource),
   });
+
+  const homeBox = el('b-home');
+  const paintHome = () => {
+    const template = templates.find(t => t.id === S.cfg.template) || templates[0];
+    homeBox.innerHTML = renderHome(template);
+    homeBox.onclick = event => homeClick(event, template, homeBox);
+    homeBox.oninput = event => {
+      const input = event.target.closest('[data-home-input]');
+      if (input) homeFor(template)[input.dataset.homeInput] = input.value;
+    };
+    homeBox.dataset.theme = S.cfg.theme;
+    homeBox.dataset.engine = S.cfg.engine;
+  };
 
   function paint() {
     S.cfg = readForm();
     el('b-brand').textContent = S.cfg.name || 'Preview';
     el('b-brand').style.color = S.cfg.accent;
-    const concept = templates.find(template => template.id === S.cfg.template);
-    el('b-concept').innerHTML = `<small>Rendered design concept</small>
-      <h3>${esc(concept.emoji)} ${esc(concept.name)}</h3>
-      <p>${esc(concept.summary)}</p>
-      <ul>${concept.demoItems.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
-      <p class="muted">${esc(concept.layout)} · ${esc(concept.primaryAction)}</p>`;
+    paintHome();
     el('b-json').textContent = JSON.stringify(S.cfg, null, 2);
   }
 
-  ['b-name', 'b-template', 'b-theme', 'b-accent', 'b-notes', 'b-bookmarks']
+  ['b-name', 'b-template', 'b-theme', 'b-engine', 'b-accent', 'b-notes', 'b-bookmarks']
     .forEach(id => { el(id).oninput = paint; el(id).onchange = paint; });
+  view.querySelectorAll('[data-toggle]').forEach(input => { input.onchange = paint; });
   view.querySelectorAll('[data-build-source]').forEach(input => { input.onchange = paint; });
 
   let extrasVersion = 0;

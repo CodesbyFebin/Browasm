@@ -589,3 +589,34 @@ test('configured inference uses the loopback model and records replies only on s
     await new Promise(resolve => model.close(resolve));
   }
 });
+
+test('a receipt payload edited to non-JSON is reported, not thrown', async () => {
+  const dbPath = path.join(os.tmpdir(), `browasm-payload-${Date.now()}.db`);
+  const srv = await boot({ BROWASM_DB: dbPath });
+  try {
+    await fetch(srv.base + '/api/projects', json('POST', { ...config, name: 'Payload probe' }));
+    assert.equal((await fetch(srv.base + '/api/receipts/verify').then(r => r.json())).ok, true);
+    await srv.stop();
+
+    const db = new DatabaseSync(dbPath);
+    db.prepare("UPDATE receipts SET payload='not-json{' WHERE seq=1").run();
+    db.close();
+
+    const reopened = await boot({ BROWASM_DB: dbPath });
+    try {
+      const res = await fetch(reopened.base + '/api/receipts/verify');
+      assert.equal(res.status, 200, 'a corrupt payload must not become a 500');
+      const body = await res.json();
+      assert.equal(body.ok, false);
+      assert.equal(body.at, 1);
+      assert.match(body.reason, /JSON/i);
+    } finally {
+      await reopened.stop();
+    }
+  } finally {
+    await srv.stop().catch(() => {});
+    for (const suffix of ['', '-wal', '-shm']) {
+      try { fs.unlinkSync(dbPath + suffix); } catch {}
+    }
+  }
+});

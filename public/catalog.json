@@ -13,7 +13,7 @@
         "Prompt bar + history",
         "Page summaries"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -50,7 +50,7 @@
         "Live streams",
         "FPS overlay"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Neon",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -85,7 +85,7 @@
         "Tracker blocker",
         "Password vault"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -120,7 +120,7 @@
         "Terminal + Git",
         "WASM debugger"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -156,7 +156,7 @@
         "Single task",
         "Zen mode"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Mono",
       "layout": "Tabs Top",
       "accent": "#EAF2FF",
@@ -189,7 +189,7 @@
         "File manager",
         "Terminal"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Floating",
       "accent": "#FFB020",
@@ -225,7 +225,7 @@
         "Thumbnail maker",
         "Upload queue"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -260,7 +260,7 @@
         "Flashcards",
         "Quizzes + progress"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -295,7 +295,7 @@
         "NFT gallery",
         "Token swap"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -330,7 +330,7 @@
         "Order book",
         "Buy / Sell"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -365,7 +365,7 @@
         "Coupons",
         "Working cart"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -400,7 +400,7 @@
         "Player + progress",
         "Queue"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#FF4D8D",
@@ -434,7 +434,7 @@
         "Watch page",
         "Likes + comments"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -468,7 +468,7 @@
         "Stories",
         "Messages"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -502,7 +502,7 @@
         "Citation generator",
         "Notes + PDF"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -536,7 +536,7 @@
         "Parental controls",
         "Games + learning"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -570,7 +570,7 @@
         "Meetings",
         "Team chat"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -605,7 +605,7 @@
         "Bookmarks",
         "Reader mode"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Mono",
       "layout": "Tabs Top",
       "accent": "#EAF2FF",
@@ -639,7 +639,7 @@
         "Hotel / flight search",
         "Itinerary builder"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Floating",
       "accent": "#FFB020",
@@ -673,7 +673,7 @@
         "Live log feed",
         "Task queue"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -709,7 +709,7 @@
         "Lend / Borrow",
         "Claim rewards"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -744,7 +744,7 @@
         "Collection filter",
         "Buy / Floor price"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -778,7 +778,7 @@
         "Colour picker",
         "Export design"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -812,7 +812,7 @@
         "Recorder timer",
         "Subscribe + Play"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FFB020",
@@ -844,7 +844,7 @@
         "Reading progress",
         "Highlights + notes"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FFB020",
@@ -877,7 +877,7 @@
         "Calorie tracker",
         "Water + streak"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -910,7 +910,7 @@
         "Meal plan",
         "Grocery list"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -942,7 +942,7 @@
         "Mortgage calculator",
         "EMI sliders"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -974,7 +974,7 @@
         "Apply in one tap",
         "Resume score"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -1007,7 +1007,7 @@
         "Transfer money",
         "Budget bars"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -1040,7 +1040,7 @@
         "SIP calculator",
         "Projected returns"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -1072,7 +1072,7 @@
         "Order book",
         "Trade form"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -1105,7 +1105,7 @@
         "Style filter",
         "Download art"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -1138,7 +1138,7 @@
         "Trim + effects",
         "Export progress"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -1171,7 +1171,7 @@
         "Auction bidding",
         "Buy now"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -1203,7 +1203,7 @@
         "Watchlist",
         "Episodes + ratings"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Neon",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -1235,7 +1235,7 @@
         "Fantasy picker",
         "Points update"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -1267,7 +1267,7 @@
         "Planet explorer",
         "APOD + quiz"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -1299,7 +1299,7 @@
         "Contract templates",
         "Lawyer chat"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -1332,7 +1332,7 @@
         "Book appointment",
         "Symptom checker"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -1364,7 +1364,7 @@
         "Eco products",
         "Challenges"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -1396,7 +1396,7 @@
         "Budget",
         "Guest list + invites"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FF4D8D",
@@ -1428,7 +1428,7 @@
         "Vet booking",
         "Food tracker"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -1460,7 +1460,7 @@
         "Compare",
         "EMI + service booking"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -1492,7 +1492,7 @@
         "Wardrobe",
         "Try-on combos"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -1524,7 +1524,7 @@
         "XP + streak",
         "Speaking practice"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -1556,7 +1556,7 @@
         "License buy",
         "Collections"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Mono",
       "layout": "Tabs Top",
       "accent": "#EAF2FF",
@@ -1588,7 +1588,7 @@
         "Live site preview",
         "Publish"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -1622,7 +1622,7 @@
         "Deploy + logs",
         "Terminal"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -1655,7 +1655,7 @@
         "Avatar picker",
         "Enter world"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -1688,7 +1688,7 @@
         "Rewrite + tone",
         "Export draft"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -1723,7 +1723,7 @@
         "Action items",
         "Searchable summaries"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -1757,7 +1757,7 @@
         "Dictation",
         "Hands-free tabs"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#FF4D8D",
@@ -1791,7 +1791,7 @@
         "Ratings",
         "One-click run"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -1825,7 +1825,7 @@
         "Auto portfolio",
         "Rebalance alerts"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -1858,7 +1858,7 @@
         "Deduction finder",
         "Filing checklist"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -1891,7 +1891,7 @@
         "Claims tracker",
         "Renewal reminders"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -1924,7 +1924,7 @@
         "Charts",
         "Position sizing"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -1958,7 +1958,7 @@
         "Greeks",
         "Paper trading"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -1991,7 +1991,7 @@
         "Suppliers",
         "One-click import"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -2024,7 +2024,7 @@
         "Mockups",
         "Fulfilment"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -2057,7 +2057,7 @@
         "Basket",
         "Delivery slots"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -2090,7 +2090,7 @@
         "Delivery tracking",
         "Pharmacist chat"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -2123,7 +2123,7 @@
         "Sleep sounds",
         "Streak"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -2156,7 +2156,7 @@
         "Journal",
         "Therapist booking"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -2189,7 +2189,7 @@
         "Pose guide",
         "Progress"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -2221,7 +2221,7 @@
         "Local events",
         "Safe chat"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -2254,7 +2254,7 @@
         "Routines",
         "Expert Q&A"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -2287,7 +2287,7 @@
         "Moodboards",
         "Shop the look"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -2320,7 +2320,7 @@
         "Water reminders",
         "Garden planner"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -2353,7 +2353,7 @@
         "Tool list",
         "Build log"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Floating",
       "accent": "#FFB020",
@@ -2385,7 +2385,7 @@
         "Edits",
         "Portfolio"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Mono",
       "layout": "Tabs Top",
       "accent": "#EAF2FF",
@@ -2418,7 +2418,7 @@
         "Slicer preview",
         "Print queue"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Midnight",
       "layout": "Floating",
       "accent": "#00E5FF",
@@ -2450,7 +2450,7 @@
         "No-fly check",
         "Footage"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -2482,7 +2482,7 @@
         "Booking",
         "Cost estimate"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Tabs Top",
       "accent": "#A3E635",
@@ -2514,7 +2514,7 @@
         "Price alerts",
         "Trip builder"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Floating",
       "accent": "#FFB020",
@@ -2546,7 +2546,7 @@
         "Filters",
         "Booking"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -2578,7 +2578,7 @@
         "Cart",
         "Live tracking"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -2611,7 +2611,7 @@
         "Reviews",
         "Table booking"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -2644,7 +2644,7 @@
         "Quotes",
         "Bookings"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Tabs Top",
       "accent": "#00E5FF",
@@ -2677,7 +2677,7 @@
         "Status tracking",
         "Reminders"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -2710,7 +2710,7 @@
         "Impact tracker",
         "Donate"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -2742,7 +2742,7 @@
         "Journal",
         "Guided practice"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FFB020",
@@ -2774,7 +2774,7 @@
         "Birth chart",
         "Compatibility"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -2806,7 +2806,7 @@
         "Brackets",
         "Live scores"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Tabs Top",
       "accent": "#FF4D8D",
@@ -2838,7 +2838,7 @@
         "Play with friends",
         "Scores"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Solar",
       "layout": "Tabs Top",
       "accent": "#FFB020",
@@ -2871,7 +2871,7 @@
         "Lessons",
         "Rated games"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -2903,7 +2903,7 @@
         "Characters",
         "Publish"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -2936,7 +2936,7 @@
         "Archive",
         "Write issues"
       ],
-      "engine": "WebKit WASM",
+      "engine": "WebKit target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -2968,7 +2968,7 @@
         "Drafts",
         "Audience stats"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FFB020",
@@ -3001,7 +3001,7 @@
         "Library",
         "Grades"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -3033,7 +3033,7 @@
         "Timer",
         "Score tracking"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -3065,7 +3065,7 @@
         "Projects",
         "Mentor chat"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -3097,7 +3097,7 @@
         "Charts",
         "Datasets"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -3129,7 +3129,7 @@
         "Labs",
         "Breach checker"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Mono",
       "layout": "Vertical",
       "accent": "#EAF2FF",
@@ -3162,7 +3162,7 @@
         "Sharing",
         "Storage meter"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -3194,7 +3194,7 @@
         "Locations",
         "Kill switch"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -3228,7 +3228,7 @@
         "AI replies",
         "Tickets"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -3261,7 +3261,7 @@
         "Churn",
         "Alerts"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#00E5FF",
@@ -3293,7 +3293,7 @@
         "Deals",
         "Pipeline"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Solar",
       "layout": "Vertical",
       "accent": "#FFB020",
@@ -3325,7 +3325,7 @@
         "Leave",
         "Payroll"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#34D399",
@@ -3357,7 +3357,7 @@
         "Sprints",
         "Timelines"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Midnight",
       "layout": "Vertical",
       "accent": "#8B5CF6",
@@ -3390,7 +3390,7 @@
         "Audiences",
         "A/B tests"
       ],
-      "engine": "Chromium WASM",
+      "engine": "Chromium target",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#FF4D8D",
@@ -3422,7 +3422,7 @@
         "Games",
         "Parent progress"
       ],
-      "engine": "Firefox WASM",
+      "engine": "Firefox target",
       "theme": "Forest",
       "layout": "Vertical",
       "accent": "#A3E635",
@@ -3455,7 +3455,7 @@
         "Pay",
         "Food + rides"
       ],
-      "engine": "Custom WASM VM",
+      "engine": "Custom VM (concept)",
       "theme": "Neon",
       "layout": "Floating",
       "accent": "#8B5CF6",
@@ -4772,5 +4772,95 @@
     "url": "https://github.com/mbasso/awesome-wasm",
     "commit": "37896e5a443e9a2358f0b53d55c79b977c765326",
     "license": "CC0-1.0"
-  }
+  },
+  "engines": [
+    "Chromium target",
+    "Firefox target",
+    "WebKit target",
+    "Custom VM (concept)"
+  ],
+  "layouts": [
+    "Vertical",
+    "Tabs Top",
+    "Floating"
+  ],
+  "themes": {
+    "Midnight": {
+      "bg": "#0B1120",
+      "bar": "#111A2E",
+      "card": "#16213A",
+      "text": "#EAF2FF"
+    },
+    "Neon": {
+      "bg": "#0A0618",
+      "bar": "#1A0F38",
+      "card": "#24154F",
+      "text": "#F3EFFF"
+    },
+    "Forest": {
+      "bg": "#07120C",
+      "bar": "#0E2417",
+      "card": "#173523",
+      "text": "#E8FFF0"
+    },
+    "Solar": {
+      "bg": "#171106",
+      "bar": "#2A1D08",
+      "card": "#3A2A0E",
+      "text": "#FFF6E0"
+    },
+    "Mono": {
+      "bg": "#0A0A0A",
+      "bar": "#171717",
+      "card": "#222222",
+      "text": "#F5F5F5"
+    }
+  },
+  "toggleDefs": [
+    {
+      "key": "ai",
+      "label": "AI assistant",
+      "desc": "Command palette and copilots in every tab"
+    },
+    {
+      "key": "palette",
+      "label": "Command palette",
+      "desc": "Ctrl or Cmd plus K for commands and tabs"
+    },
+    {
+      "key": "sidebarApps",
+      "label": "Sidebar apps",
+      "desc": "Notes, music and chat pinned to the left edge"
+    },
+    {
+      "key": "workspaces",
+      "label": "Workspaces",
+      "desc": "Grouped tabs per project"
+    },
+    {
+      "key": "split",
+      "label": "Split view",
+      "desc": "Two pages side by side"
+    },
+    {
+      "key": "extensions",
+      "label": "Extensions",
+      "desc": "Extension slots recorded in the build configuration"
+    },
+    {
+      "key": "adblock",
+      "label": "Ad blocker",
+      "desc": "Filter-list configuration, applied by the shell"
+    },
+    {
+      "key": "privacy",
+      "label": "Privacy shield",
+      "desc": "Fingerprint and tracker hardening settings"
+    },
+    {
+      "key": "vpn",
+      "label": "VPN slot",
+      "desc": "Records a VPN requirement; no tunnel ships with this build"
+    }
+  ]
 }

@@ -106,6 +106,9 @@ transaction(() => {
 const catalog = JSON.parse(fs.readFileSync(path.join(root, 'public/catalog.json'), 'utf8'));
 const knownSources = new Set(catalog.sources.map(source => source.id));
 const catalogById = new Map(catalog.templates.map(t => [t.id, t]));
+const THEME_NAMES = Object.keys(catalog.themes);
+// A build saved before the catalog carried themes stored "dark" or "light".
+const LEGACY_THEMES = { dark: 'Midnight', light: 'Mono' };
 const extensionById = new Map(catalog.extensions.map(e => [e.id, e]));
 const modelById = new Map(catalog.models.map(m => [m.id, m]));
 
@@ -224,12 +227,26 @@ function validConfig(x) {
   if (x.name.length > 100) fail(422, 'Name must be 100 characters or fewer');
   if (typeof x.template !== 'string' || !catalogById.has(x.template)) fail(422, 'Unknown template');
   if (typeof x.accent !== 'string' || !/^#[0-9a-f]{6}$/i.test(x.accent)) fail(422, 'Accent must be #rrggbb');
-  if (!['dark', 'light'].includes(x.theme)) fail(422, 'Theme must be dark or light');
+  const theme = LEGACY_THEMES[x.theme] || x.theme;
+  if (!THEME_NAMES.includes(theme)) fail(422, 'Theme must be one of ' + THEME_NAMES.join(', '));
   if (x.notes !== undefined && typeof x.notes !== 'boolean') fail(422, 'notes must be boolean');
   if (x.bookmarks !== undefined && typeof x.bookmarks !== 'boolean') fail(422, 'bookmarks must be boolean');
+  const engine = x.engine ?? catalog.engines[0];
+  if (!catalog.engines.includes(engine)) fail(422, 'Unknown engine target');
+
+  const toggles = {};
+  if (x.toggles !== undefined) {
+    if (!x.toggles || typeof x.toggles !== 'object' || Array.isArray(x.toggles)) fail(422, 'toggles must be an object');
+    for (const def of catalog.toggleDefs) {
+      if (x.toggles[def.key] === undefined) continue;
+      if (typeof x.toggles[def.key] !== 'boolean') fail(422, `toggle ${def.key} must be boolean`);
+      toggles[def.key] = x.toggles[def.key];
+    }
+  }
+
   const config = {
     name: x.name.trim(), template: x.template, accent: x.accent.toLowerCase(),
-    theme: x.theme, notes: x.notes ?? true, bookmarks: x.bookmarks ?? true,
+    theme, engine, toggles, notes: x.notes ?? true, bookmarks: x.bookmarks ?? true,
   };
   if (x.layout !== undefined) {
     if (!['Vertical', 'Tabs Top', 'Floating'].includes(x.layout)) fail(422, 'Invalid preview layout');
