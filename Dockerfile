@@ -29,8 +29,10 @@ COPY . .
 VOLUME ["/data"]
 
 # Healthcheck: the server reports 200 on /api/health.
+# The probe sends a Host from BROWASM_ORIGINS and the bearer token when one is set;
+# a bare fetch to 127.0.0.1 answers 421 under a domain allowlist and 401 under a token.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD ["node", "healthcheck.mjs"]
 
 EXPOSE 4173
 

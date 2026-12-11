@@ -18,6 +18,9 @@ try {
   // Precedence: z-ai SDK (real hosted LLM) → Ollama (local) → none (stub).
   // Whichever resolves first is the active backend; the others are ignored.
   inference = configureZai(process.env);
+  if (inference && process.env.BROWASM_ZAI_MODEL) {
+    console.warn('BROWASM_ZAI_MODEL is ignored: `z-ai chat` has no --model flag, so the provider chooses the model.');
+  }
   if (!inference) ollama = configureInference(process.env);
 }
 catch (error) { console.error(error.message); process.exit(1); }
@@ -25,8 +28,9 @@ const pendingInference = new Set();
 
 /** A single descriptor used by /api/health and the chat reply payloads. */
 const inferenceMode = inference
-  // The CLI chooses the model when none is configured, so do not claim a name we did not set.
-  ? { provider: 'zai', mode: 'zai', model: inference.model || null, modelSource: inference.model ? 'configured' : 'cli-default' }
+  // The provider chooses the model and `z-ai chat` has no --model flag, so nothing is
+  // assumed here: each turn records whatever the response reports.
+  ? { provider: 'zai', mode: 'zai', model: null, modelSource: 'provider' }
   : ollama
     ? { provider: 'ollama', mode: 'ollama', model: ollama.model }
     : { provider: 'stub', mode: 'stub', model: null };
@@ -610,10 +614,10 @@ async function prepareChatTurn({ body, params: { id } }) {
   pendingInference.add(id);
   try {
     // Primary: z-ai SDK (hosted GLM). Secondary: Ollama (loopback).
-    const answer = inference
+    const turn = inference
       ? await zaiInfer(inference, messages)
-      : await infer(ollama, messages);
-    return { content, answer, row, ...inferenceMode };
+      : { content: await infer(ollama, messages), model: ollama.model };
+    return { content, answer: turn.content, row, ...inferenceMode, model: turn.model };
   } catch (error) {
     fail(502, error.message);
   } finally { pendingInference.delete(id); }

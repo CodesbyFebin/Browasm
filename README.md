@@ -74,13 +74,13 @@ precedence. Whichever resolves first is active; the others are ignored. The acti
 at `GET /api/health` (`inference.provider`) and stored on every assistant reply (`messages.provider`).
 
 1. **z-ai SDK (primary, real hosted model).** When the `z-ai` CLI is on `PATH` and `BROWASM_ZAI=1`
-   (or `BROWASM_ZAI_MODEL` is set), the server shells out to `z-ai chat` for each turn. This is a real
+   the server shells out to `z-ai chat` for each turn. This is a real
    language model — currently a hosted GLM model. No weights ship with the app.
 
    ```bash
    BROWASM_ZAI=1 npm start
    # Optional overrides:
-   BROWASM_ZAI_MODEL=glm-4-plus BROWASM_ZAI_SYSTEM="You are a concise assistant." npm start
+   BROWASM_ZAI_SYSTEM="You are a concise assistant." npm start
    ```
 
 2. **Local Ollama.** Used only when the z-ai backend is not configured. Start a local Ollama service with
@@ -116,7 +116,6 @@ stub — the receipt path is atomic, so a failed inference never leaves a dangli
 | `BROWASM_ORIGINS` | Loopback origins for the active port | Comma-separated allowlist for request hosts and write origins. |
 | `BROWASM_API_TOKEN` | Unset | When set, every `/api/*` request requires `Authorization: Bearer <token>`. Use an API client in this mode because the browser UI has no token entry. |
 | `BROWASM_ZAI` | Unset | `1` enables the z-ai SDK backend (requires the `z-ai` CLI). `0` forces it off even if the CLI is present. |
-| `BROWASM_ZAI_MODEL` | `glm-4-plus` (CLI default) | Override the hosted model name. Setting this also enables the backend. |
 | `BROWASM_ZAI_SYSTEM` | Unset | Base system instruction prepended to every turn. |
 | `BROWASM_ZAI_TIMEOUT_MS` | `60000` | Per-turn timeout, capped at 120000. |
 | `BROWASM_OLLAMA_MODEL` | Unset | Enables the local Ollama backend (used only when z-ai is off). |
@@ -217,7 +216,7 @@ The [CI workflow](.github/workflows/ci.yml) runs app checks on Node 22 and 24 an
 | S17 | Late responses could affect another screen or project | Asynchronous view updates check the active navigation or project |
 | S18 | A write and its receipt could diverge if committed separately | The dispatcher parses the body first, then commits the synchronous handler and receipt in one transaction. A trigger test proves rollback. |
 | S19 | Placeholder images could look ready to deploy | Generated YAML adds an explicit placeholder comment for WASM and generic containers. |
-| A1 | The chat route had no real LLM backend wired to an SDK | The z-ai SDK CLI bridge (`zai-inference.mjs`) is the primary backend, with Ollama and a labelled stub as fallbacks; a live test proves it. |
+| A1 | The chat route had no real LLM backend wired to an SDK | The z-ai SDK CLI bridge (`zai-inference.mjs`) is the primary backend, with Ollama and a labelled stub as alternatives chosen at startup (a failed turn returns 502 and writes nothing rather than falling through); a live test proves the bridge. |
 
 ## Deploy
 

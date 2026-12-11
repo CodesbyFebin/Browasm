@@ -4,8 +4,10 @@
  * This wires the chat route to the real z-ai-web-dev-sdk CLI (`z-ai chat ...`),
  * which talks to a hosted GLM model. It is the *primary* real LLM backend for
  * this build because the z-ai SDK is available in the deployment environment.
- * Ollama (local-inference.mjs) and the deterministic stub remain as labelled
- * fallbacks; the active mode is disclosed at /api/health and in every reply.
+ * Ollama (local-inference.mjs) and the deterministic stub remain as alternatives,
+ * selected once at startup by the order z-ai, then Ollama, then stub. A failed turn
+ * returns 502 and writes nothing; it does not fall through to another backend. The
+ * active mode is disclosed at /api/health and in every reply.
  *
  * Design notes:
  * - We shell out to the `z-ai` CLI rather than `import` the SDK, because the
@@ -41,8 +43,10 @@ export function resolveZaiCli() {
 /**
  * Configure the z-ai backend from env. Enabled when BROWASM_ZAI is set to a
  * truthy value (or when the CLI is present and BROWASM_ZAI is not explicitly
- * disabled with BROWASM_ZAI=0). An optional BROWASM_ZAI_MODEL overrides the
- * CLI's default model; BROWASM_ZAI_SYSTEM sets a base system instruction.
+ * disabled with BROWASM_ZAI=0). BROWASM_ZAI_SYSTEM sets a base system
+ * instruction. The model is chosen by the provider: `z-ai chat` has no --model
+ * flag, so no model is requested and the reply's model is whatever the response
+ * reports (recorded per turn, never assumed).
  */
 export function configureZai(env) {
   const explicit = env.BROWASM_ZAI;
@@ -101,8 +105,10 @@ export function zaiInfer(cfg, messages) {
       try {
         dir = await mkdtemp(join(tmpdir(), 'browasm-zai-'));
         const outFile = join(dir, 'reply.json');
+        // `z-ai chat` accepts only --prompt, --system, --thinking, --output, --stream.
+        // There is no --model flag, so the provider chooses the model and we record what
+        // it reports rather than a name we configured.
         const args = ['chat', '--prompt', prompt, '--output', outFile];
-        if (cfg.model) args.push('--model', cfg.model);
         if (fullSystem) args.push('--system', fullSystem);
         const child = spawn(cfg.cli, args, { stdio: ['ignore', 'pipe', 'pipe'] });
         let stderr = '';
@@ -124,7 +130,8 @@ export function zaiInfer(cfg, messages) {
             const parsed = JSON.parse(await readFile(outFile, 'utf8'));
             const content = parsed?.choices?.[0]?.message?.content;
             if (typeof content !== 'string' || !content.trim()) throw new Error('Z-AI returned no usable reply');
-            settle(resolve, content.trim());
+            const model = typeof parsed?.model === 'string' && parsed.model.trim() ? parsed.model.trim() : null;
+            settle(resolve, { content: content.trim(), model });
           } catch (error) {
             settle(reject, new Error(`Z-AI reply could not be read: ${error.message}`));
           }
