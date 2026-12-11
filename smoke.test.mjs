@@ -220,7 +220,7 @@ test('workloads, manifests, extensions, chats and the self-test endpoint', async
     assert.match(manifests.yaml, /replicas: 2/);
 
     const extensions = await fetch(srv.base + '/api/extensions').then(r => r.json());
-    assert.equal(extensions.length, 12);
+    assert.equal(extensions.length, 40);
     assert.equal((await fetch(srv.base + '/api/extensions/vertical-tabs/install', json('POST', {}))).status, 200);
     const after = await fetch(srv.base + '/api/extensions').then(r => r.json());
     assert.equal(after.find(e => e.id === 'vertical-tabs').installed, true);
@@ -240,7 +240,7 @@ test('workloads, manifests, extensions, chats and the self-test endpoint', async
     assert.equal((await changed.json()).id, preset.id);
 
     const self = await fetch(srv.base + '/api/selftest').then(r => r.json());
-    assert.equal(self.total, 9);
+    assert.equal(self.total, 10);
     assert.equal(self.passed, self.total, 'self-test reported a failure: ' + JSON.stringify(self.results.filter(r => !r.pass)));
 
     const stats = await fetch(srv.base + '/api/stats').then(r => r.json());
@@ -342,6 +342,68 @@ test('version guard runs before SQLite and upgrades existing databases without l
     } finally { check.close(); }
   } finally {
     if (srv) await srv.stop();
+    fs.rmSync(dir, { recursive:true, force:true });
+  }
+});
+
+test('resources, analytics, and diagnostics read actual local state', async () => {
+  const srv = await boot();
+  const get = path => fetch(srv.base + '/api/' + path).then(response => response.json());
+  try {
+    const resources = await get('resources');
+    assert.equal(resources.source.license, 'CC0-1.0');
+    assert.equal(resources.entries.length, 50);
+    assert.equal(resources.sections.length, 4);
+    assert.equal(new Set(resources.entries.map(row => row.url)).size, 50);
+    assert.equal((await fetch(srv.base + '/api/db/sqlite_master')).status, 404);
+    assert.equal((await get('db/tables')).length, 13);
+    assert.deepEqual(await get('analytics'), { projectsByTemplate:[], receiptsByDay:[], workloadsByStatus:[] });
+    const response = await fetch(srv.base + '/api/projects', json('POST', config));
+    assert.equal(response.status, 201);
+    assert.deepEqual((await get('analytics')).projectsByTemplate, [{ label:'nova', count:1 }]);
+    assert.equal((await get('db/projects')).total, 1);
+    const log = await get('logs');
+    assert.ok(log.some(row => row.method === 'POST' && row.route === '/api/projects' && row.status === 201));
+    assert.ok(log.every(row => !('body' in row) && !('headers' in row)));
+  } finally { await srv.stop(); }
+});
+
+test('release records, roster changes, and local jobs persist with one receipt each', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browasm-v21-'));
+  const env = { BROWASM_DB:path.join(dir, 'workspace.db') };
+  let srv = await boot(env);
+  const req = (route, opts) => fetch(srv.base + '/api/' + route, opts);
+  const get = route => req(route).then(response => response.json());
+  try {
+    const project = await req('projects', json('POST', config)).then(response => response.json());
+    const bundle = await get('projects/' + project.id + '/export');
+    const recorded = await req('projects/' + project.id + '/release', { method:'POST' });
+    assert.equal(recorded.status, 201);
+    const release = await recorded.json();
+    assert.equal(release.sha256, bundle.sha256);
+    assert.ok(!Object.hasOwn(release, 'url'));
+    const memberResponse = await req('team', json('POST', { email:'owner@example.org', role:'owner' }));
+    assert.equal(memberResponse.status, 201);
+    const member = await memberResponse.json();
+    assert.equal((await req('team', json('POST', { email:'Owner@example.org', role:'viewer' }))).status, 409);
+    assert.equal((await req('team/' + member.id, json('PUT', { role:'editor' }))).status, 200);
+    const job = await req('jobs/selftest/run', { method:'POST' });
+    assert.equal(job.status, 201);
+    assert.match((await job.json()).log, /10 of 10/);
+    assert.equal((await req('jobs/unknown/run', { method:'POST' })).status, 404);
+    await srv.stop();
+    srv = await boot(env);
+    assert.equal((await get('projects'))[0].id, project.id);
+    assert.equal((await get('releases'))[0].sha256, bundle.sha256);
+    assert.equal((await get('team'))[0].role, 'editor');
+    assert.equal((await get('jobs'))[0].status, 'completed');
+    assert.equal((await get('receipts/verify')).links, 5);
+    assert.equal((await req('team/' + member.id, { method:'DELETE' })).status, 200);
+    assert.equal((await req('releases/' + release.id, { method:'DELETE' })).status, 200);
+    assert.deepEqual(await get('team'), []);
+    assert.deepEqual(await get('releases'), []);
+  } finally {
+    await srv.stop();
     fs.rmSync(dir, { recursive:true, force:true });
   }
 });

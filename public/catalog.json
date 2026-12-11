@@ -1,1056 +1,4130 @@
 {
- "version": 3,
- "templates": [
-  {
-   "id": "nova",
-   "name": "Nova AI Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "pulse",
-   "name": "Pulse Gaming Browser",
-   "category": "Gaming",
-   "tagline": "Customizable Gaming browser specification"
-  },
-  {
-   "id": "vault",
-   "name": "Vault Privacy Browser",
-   "category": "Privacy & Security",
-   "tagline": "Customizable Privacy & Security browser specification"
-  },
-  {
-   "id": "forge",
-   "name": "Forge Dev Browser",
-   "category": "Dev & Code",
-   "tagline": "Customizable Dev & Code browser specification"
-  },
-  {
-   "id": "flow",
-   "name": "Flow Minimal Browser",
-   "category": "Productivity & Work",
-   "tagline": "Customizable Productivity & Work browser specification"
-  },
-  {
-   "id": "atlas",
-   "name": "Atlas OS Browser",
-   "category": "Productivity & Work",
-   "tagline": "Customizable Productivity & Work browser specification"
-  },
-  {
-   "id": "neon",
-   "name": "Neon Creator Browser",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "edu",
-   "name": "Edu Learn Browser",
-   "category": "Education & Learning",
-   "tagline": "Customizable Education & Learning browser specification"
-  },
-  {
-   "id": "orbit",
-   "name": "Orbit Web3 Browser",
-   "category": "Crypto & Web3",
-   "tagline": "Customizable Crypto & Web3 browser specification"
-  },
-  {
-   "id": "apex",
-   "name": "Apex Trading Browser",
-   "category": "Trading & Investing",
-   "tagline": "Customizable Trading & Investing browser specification"
-  },
-  {
-   "id": "cart",
-   "name": "Cart Smart Shopping Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  },
-  {
-   "id": "wave",
-   "name": "Wave Music Browser",
-   "category": "Music & Audio",
-   "tagline": "Customizable Music & Audio browser specification"
-  },
-  {
-   "id": "stream",
-   "name": "Stream Video Browser",
-   "category": "Video & Streaming",
-   "tagline": "Customizable Video & Streaming browser specification"
-  },
-  {
-   "id": "social",
-   "name": "Social Connect Browser",
-   "category": "Social & Community",
-   "tagline": "Customizable Social & Community browser specification"
-  },
-  {
-   "id": "scholar",
-   "name": "Scholar Research Browser",
-   "category": "Research & Science",
-   "tagline": "Customizable Research & Science browser specification"
-  },
-  {
-   "id": "kidsafe",
-   "name": "KidSafe Browser",
-   "category": "Kids & Family",
-   "tagline": "Customizable Kids & Family browser specification"
-  },
-  {
-   "id": "workhub",
-   "name": "WorkHub Enterprise Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "news",
-   "name": "Daily News Reader Browser",
-   "category": "News & Reading",
-   "tagline": "Customizable News & Reading browser specification"
-  },
-  {
-   "id": "wander",
-   "name": "Wander Travel Browser",
-   "category": "Travel & Maps",
-   "tagline": "Customizable Travel & Maps browser specification"
-  },
-  {
-   "id": "swarm",
-   "name": "Swarm Agent Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "defi",
-   "name": "DeFi Yield Browser",
-   "category": "Crypto & Web3",
-   "tagline": "Customizable Crypto & Web3 browser specification"
-  },
-  {
-   "id": "nft",
-   "name": "NFT Marketplace Browser",
-   "category": "Crypto & Web3",
-   "tagline": "Customizable Crypto & Web3 browser specification"
-  },
-  {
-   "id": "design",
-   "name": "Design Studio Browser",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "podcast",
-   "name": "Podcast Studio Browser",
-   "category": "Music & Audio",
-   "tagline": "Customizable Music & Audio browser specification"
-  },
-  {
-   "id": "bookverse",
-   "name": "BookVerse Reader",
-   "category": "News & Reading",
-   "tagline": "Customizable News & Reading browser specification"
-  },
-  {
-   "id": "fitlife",
-   "name": "FitLife Health Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "chef",
-   "name": "Chef Recipe Browser",
-   "category": "Food & Cooking",
-   "tagline": "Customizable Food & Cooking browser specification"
-  },
-  {
-   "id": "estate",
-   "name": "EstatePro Real Estate",
-   "category": "Real Estate",
-   "tagline": "Customizable Real Estate browser specification"
-  },
-  {
-   "id": "career",
-   "name": "CareerHub Jobs",
-   "category": "Jobs & Career",
-   "tagline": "Customizable Jobs & Career browser specification"
-  },
-  {
-   "id": "bank",
-   "name": "BankSecure Finance",
-   "category": "Finance & Banking",
-   "tagline": "Customizable Finance & Banking browser specification"
-  },
-  {
-   "id": "invest",
-   "name": "InvestLong Investing",
-   "category": "Trading & Investing",
-   "tagline": "Customizable Trading & Investing browser specification"
-  },
-  {
-   "id": "crypto-exchange",
-   "name": "Crypto Exchange Pro",
-   "category": "Trading & Investing",
-   "tagline": "Customizable Trading & Investing browser specification"
-  },
-  {
-   "id": "ai-art",
-   "name": "AI Art Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "video-editor",
-   "name": "Video Editor Pro",
-   "category": "Video & Streaming",
-   "tagline": "Customizable Video & Streaming browser specification"
-  },
-  {
-   "id": "live-commerce",
-   "name": "Live Commerce Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  },
-  {
-   "id": "anime",
-   "name": "Anime Manga Browser",
-   "category": "Video & Streaming",
-   "tagline": "Customizable Video & Streaming browser specification"
-  },
-  {
-   "id": "sports",
-   "name": "Sports Live Browser",
-   "category": "Sports & Fantasy",
-   "tagline": "Customizable Sports & Fantasy browser specification"
-  },
-  {
-   "id": "space",
-   "name": "Space Science Browser",
-   "category": "Research & Science",
-   "tagline": "Customizable Research & Science browser specification"
-  },
-  {
-   "id": "law",
-   "name": "Law Legal Browser",
-   "category": "Productivity & Work",
-   "tagline": "Customizable Productivity & Work browser specification"
-  },
-  {
-   "id": "medicare",
-   "name": "MediCare Health Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "eco",
-   "name": "Green Eco Browser",
-   "category": "Pets & Nature",
-   "tagline": "Customizable Pets & Nature browser specification"
-  },
-  {
-   "id": "wedding",
-   "name": "Wedding Event Browser",
-   "category": "Events & Wedding",
-   "tagline": "Customizable Events & Wedding browser specification"
-  },
-  {
-   "id": "pet",
-   "name": "Pet Care Browser",
-   "category": "Pets & Nature",
-   "tagline": "Customizable Pets & Nature browser specification"
-  },
-  {
-   "id": "auto",
-   "name": "Auto Car Browser",
-   "category": "Auto & Mobility",
-   "tagline": "Customizable Auto & Mobility browser specification"
-  },
-  {
-   "id": "fashion",
-   "name": "Fashion Style Browser",
-   "category": "Lifestyle & Fashion",
-   "tagline": "Customizable Lifestyle & Fashion browser specification"
-  },
-  {
-   "id": "language",
-   "name": "Language Learn Browser",
-   "category": "Education & Learning",
-   "tagline": "Customizable Education & Learning browser specification"
-  },
-  {
-   "id": "stockphoto",
-   "name": "Stock Photo Marketplace",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "nocode",
-   "name": "No-Code Builder Browser",
-   "category": "No-Code & Builder",
-   "tagline": "Customizable No-Code & Builder browser specification"
-  },
-  {
-   "id": "cloudide",
-   "name": "Cloud IDE Browser",
-   "category": "Dev & Code",
-   "tagline": "Customizable Dev & Code browser specification"
-  },
-  {
-   "id": "metaverse",
-   "name": "MetaVerse 3D Browser",
-   "category": "Metaverse & 3D",
-   "tagline": "Customizable Metaverse & 3D browser specification"
-  },
-  {
-   "id": "ai-writer",
-   "name": "AI Writer Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "ai-meeting",
-   "name": "AI Meeting Notes Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "ai-voice",
-   "name": "AI Voice Assistant Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "prompt-market",
-   "name": "Prompt Marketplace Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "robo-advisor",
-   "name": "Robo Advisor Browser",
-   "category": "Finance & Banking",
-   "tagline": "Customizable Finance & Banking browser specification"
-  },
-  {
-   "id": "tax",
-   "name": "Tax & Accounting Browser",
-   "category": "Finance & Banking",
-   "tagline": "Customizable Finance & Banking browser specification"
-  },
-  {
-   "id": "insurance",
-   "name": "Insurance Browser",
-   "category": "Finance & Banking",
-   "tagline": "Customizable Finance & Banking browser specification"
-  },
-  {
-   "id": "forex",
-   "name": "Forex Trading Browser",
-   "category": "Trading & Investing",
-   "tagline": "Customizable Trading & Investing browser specification"
-  },
-  {
-   "id": "options",
-   "name": "Options Trading Browser",
-   "category": "Trading & Investing",
-   "tagline": "Customizable Trading & Investing browser specification"
-  },
-  {
-   "id": "dropshipping",
-   "name": "Dropshipping Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  },
-  {
-   "id": "print-demand",
-   "name": "Print on Demand Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  },
-  {
-   "id": "grocery",
-   "name": "Grocery Delivery Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  },
-  {
-   "id": "pharmacy",
-   "name": "Pharmacy Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "meditation",
-   "name": "Meditation & Sleep Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "mental-health",
-   "name": "Mental Health Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "yoga",
-   "name": "Yoga Studio Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "meet-people",
-   "name": "Meet People Social Browser",
-   "category": "Social & Community",
-   "tagline": "Customizable Social & Community browser specification"
-  },
-  {
-   "id": "parenting",
-   "name": "Parenting Browser",
-   "category": "Kids & Family",
-   "tagline": "Customizable Kids & Family browser specification"
-  },
-  {
-   "id": "home-decor",
-   "name": "Home Decor Browser",
-   "category": "Lifestyle & Fashion",
-   "tagline": "Customizable Lifestyle & Fashion browser specification"
-  },
-  {
-   "id": "gardening",
-   "name": "Gardening Browser",
-   "category": "Pets & Nature",
-   "tagline": "Customizable Pets & Nature browser specification"
-  },
-  {
-   "id": "diy",
-   "name": "DIY Maker Browser",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "photography",
-   "name": "Photography Browser",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "3d-printing",
-   "name": "3D Printing Browser",
-   "category": "Metaverse & 3D",
-   "tagline": "Customizable Metaverse & 3D browser specification"
-  },
-  {
-   "id": "drone",
-   "name": "Drone Browser",
-   "category": "Auto & Mobility",
-   "tagline": "Customizable Auto & Mobility browser specification"
-  },
-  {
-   "id": "ev-charging",
-   "name": "EV Charging Browser",
-   "category": "Auto & Mobility",
-   "tagline": "Customizable Auto & Mobility browser specification"
-  },
-  {
-   "id": "flight-booking",
-   "name": "Flight Booking Browser",
-   "category": "Travel & Maps",
-   "tagline": "Customizable Travel & Maps browser specification"
-  },
-  {
-   "id": "hotel-booking",
-   "name": "Hotel Booking Browser",
-   "category": "Travel & Maps",
-   "tagline": "Customizable Travel & Maps browser specification"
-  },
-  {
-   "id": "food-delivery",
-   "name": "Food Delivery Browser",
-   "category": "Food & Cooking",
-   "tagline": "Customizable Food & Cooking browser specification"
-  },
-  {
-   "id": "restaurant-finder",
-   "name": "Restaurant Finder Browser",
-   "category": "Food & Cooking",
-   "tagline": "Customizable Food & Cooking browser specification"
-  },
-  {
-   "id": "local-services",
-   "name": "Local Services Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "gov-services",
-   "name": "Gov Services Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "ngo",
-   "name": "NGO Charity Browser",
-   "category": "Social & Community",
-   "tagline": "Customizable Social & Community browser specification"
-  },
-  {
-   "id": "spiritual",
-   "name": "Spiritual Wellness Browser",
-   "category": "Health & Fitness",
-   "tagline": "Customizable Health & Fitness browser specification"
-  },
-  {
-   "id": "astrology",
-   "name": "Astrology Browser",
-   "category": "Lifestyle & Fashion",
-   "tagline": "Customizable Lifestyle & Fashion browser specification"
-  },
-  {
-   "id": "esports",
-   "name": "Esports Tournament Browser",
-   "category": "Gaming",
-   "tagline": "Customizable Gaming browser specification"
-  },
-  {
-   "id": "board-games",
-   "name": "Board Games Browser",
-   "category": "Gaming",
-   "tagline": "Customizable Gaming browser specification"
-  },
-  {
-   "id": "chess",
-   "name": "Chess Master Browser",
-   "category": "Gaming",
-   "tagline": "Customizable Gaming browser specification"
-  },
-  {
-   "id": "comic",
-   "name": "Comic Creator Browser",
-   "category": "Design & Creative",
-   "tagline": "Customizable Design & Creative browser specification"
-  },
-  {
-   "id": "newsletter",
-   "name": "Newsletter Browser",
-   "category": "News & Reading",
-   "tagline": "Customizable News & Reading browser specification"
-  },
-  {
-   "id": "blogging",
-   "name": "Blogging Browser",
-   "category": "News & Reading",
-   "tagline": "Customizable News & Reading browser specification"
-  },
-  {
-   "id": "university",
-   "name": "University Browser",
-   "category": "Education & Learning",
-   "tagline": "Customizable Education & Learning browser specification"
-  },
-  {
-   "id": "exam-prep",
-   "name": "Exam Prep Browser",
-   "category": "Education & Learning",
-   "tagline": "Customizable Education & Learning browser specification"
-  },
-  {
-   "id": "bootcamp",
-   "name": "Coding Bootcamp Browser",
-   "category": "Dev & Code",
-   "tagline": "Customizable Dev & Code browser specification"
-  },
-  {
-   "id": "data-science",
-   "name": "Data Science Browser",
-   "category": "Dev & Code",
-   "tagline": "Customizable Dev & Code browser specification"
-  },
-  {
-   "id": "cybersecurity",
-   "name": "Cybersecurity Browser",
-   "category": "Privacy & Security",
-   "tagline": "Customizable Privacy & Security browser specification"
-  },
-  {
-   "id": "cloud-storage",
-   "name": "Cloud Storage Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "vpn-proxy",
-   "name": "VPN & Proxy Browser",
-   "category": "Privacy & Security",
-   "tagline": "Customizable Privacy & Security browser specification"
-  },
-  {
-   "id": "ai-support",
-   "name": "AI Support Browser",
-   "category": "AI & Agents",
-   "tagline": "Customizable AI & Agents browser specification"
-  },
-  {
-   "id": "saas-dashboard",
-   "name": "SaaS Dashboard Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "crm",
-   "name": "CRM Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "hr",
-   "name": "HR Management Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "project-mgmt",
-   "name": "Project Management Browser",
-   "category": "Productivity & Work",
-   "tagline": "Customizable Productivity & Work browser specification"
-  },
-  {
-   "id": "marketing",
-   "name": "Marketing Automation Browser",
-   "category": "Enterprise & Business",
-   "tagline": "Customizable Enterprise & Business browser specification"
-  },
-  {
-   "id": "ai-tutor-kids",
-   "name": "AI Tutor Kids Browser",
-   "category": "Kids & Family",
-   "tagline": "Customizable Kids & Family browser specification"
-  },
-  {
-   "id": "super-app",
-   "name": "Super App Browser",
-   "category": "E-Commerce & Shopping",
-   "tagline": "Customizable E-Commerce & Shopping browser specification"
-  }
- ],
- "flagships": [
-  {
-   "id": 1,
-   "name": "Nova AI Browser",
-   "template": "nova"
-  },
-  {
-   "id": 2,
-   "name": "Swarm Agent Browser",
-   "template": "swarm"
-  },
-  {
-   "id": 3,
-   "name": "Apex Trading",
-   "template": "apex"
-  },
-  {
-   "id": 4,
-   "name": "Orbit Web3",
-   "template": "orbit"
-  },
-  {
-   "id": 5,
-   "name": "Crypto Exchange Pro",
-   "template": "crypto-exchange"
-  },
-  {
-   "id": 6,
-   "name": "DeFi Yield",
-   "template": "defi"
-  },
-  {
-   "id": 7,
-   "name": "Cart Smart Shopping",
-   "template": "cart"
-  },
-  {
-   "id": 8,
-   "name": "No-Code Builder",
-   "template": "nocode"
-  },
-  {
-   "id": 9,
-   "name": "MetaVerse 3D",
-   "template": "metaverse"
-  },
-  {
-   "id": 10,
-   "name": "AI Art",
-   "template": "ai-art"
-  },
-  {
-   "id": 11,
-   "name": "Forge Dev",
-   "template": "forge"
-  },
-  {
-   "id": 12,
-   "name": "Cloud IDE",
-   "template": "cloudide"
-  },
-  {
-   "id": 13,
-   "name": "Design Studio",
-   "template": "design"
-  },
-  {
-   "id": 14,
-   "name": "Video Editor Pro",
-   "template": "video-editor"
-  },
-  {
-   "id": 15,
-   "name": "Live Commerce",
-   "template": "live-commerce"
-  },
-  {
-   "id": 16,
-   "name": "Pulse Gaming",
-   "template": "pulse"
-  },
-  {
-   "id": 17,
-   "name": "Stream Video",
-   "template": "stream"
-  },
-  {
-   "id": 18,
-   "name": "Wave Music",
-   "template": "wave"
-  },
-  {
-   "id": 19,
-   "name": "Social Connect",
-   "template": "social"
-  },
-  {
-   "id": 20,
-   "name": "WorkHub Enterprise",
-   "template": "workhub"
-  },
-  {
-   "id": 21,
-   "name": "Scholar Research",
-   "template": "scholar"
-  },
-  {
-   "id": 22,
-   "name": "Edu Learn",
-   "template": "edu"
-  },
-  {
-   "id": 23,
-   "name": "Vault Privacy",
-   "template": "vault"
-  },
-  {
-   "id": 24,
-   "name": "Atlas OS",
-   "template": "atlas"
-  },
-  {
-   "id": 25,
-   "name": "Neon Creator",
-   "template": "neon"
-  },
-  {
-   "id": 26,
-   "name": "BankSecure Finance",
-   "template": "bank"
-  },
-  {
-   "id": 27,
-   "name": "InvestLong",
-   "template": "invest"
-  },
-  {
-   "id": 28,
-   "name": "NFT Marketplace",
-   "template": "nft"
-  },
-  {
-   "id": 29,
-   "name": "CareerHub Jobs",
-   "template": "career"
-  },
-  {
-   "id": 30,
-   "name": "EstatePro Real Estate",
-   "template": "estate"
-  },
-  {
-   "id": 31,
-   "name": "Wander Travel",
-   "template": "wander"
-  },
-  {
-   "id": 32,
-   "name": "FitLife Health",
-   "template": "fitlife"
-  },
-  {
-   "id": 33,
-   "name": "Chef Recipe",
-   "template": "chef"
-  },
-  {
-   "id": 34,
-   "name": "MediCare Health",
-   "template": "medicare"
-  },
-  {
-   "id": 35,
-   "name": "AI Writer",
-   "template": "ai-writer"
-  },
-  {
-   "id": 36,
-   "name": "Prompt Marketplace",
-   "template": "prompt-market"
-  },
-  {
-   "id": 37,
-   "name": "SaaS Dashboard",
-   "template": "saas-dashboard"
-  },
-  {
-   "id": 38,
-   "name": "CRM",
-   "template": "crm"
-  },
-  {
-   "id": 39,
-   "name": "Project Management",
-   "template": "project-mgmt"
-  },
-  {
-   "id": 40,
-   "name": "Marketing Automation",
-   "template": "marketing"
-  },
-  {
-   "id": 41,
-   "name": "Podcast Studio",
-   "template": "podcast"
-  },
-  {
-   "id": 42,
-   "name": "BookVerse Reader",
-   "template": "bookverse"
-  },
-  {
-   "id": 43,
-   "name": "Sports Live",
-   "template": "sports"
-  },
-  {
-   "id": 44,
-   "name": "KidSafe",
-   "template": "kidsafe"
-  },
-  {
-   "id": 45,
-   "name": "Fashion Style",
-   "template": "fashion"
-  },
-  {
-   "id": 46,
-   "name": "Language Learn",
-   "template": "language"
-  },
-  {
-   "id": 47,
-   "name": "Super App",
-   "template": "super-app"
-  },
-  {
-   "id": 48,
-   "name": "AI Meeting Notes",
-   "template": "ai-meeting"
-  },
-  {
-   "id": 49,
-   "name": "Cloud Storage",
-   "template": "cloud-storage"
-  },
-  {
-   "id": 50,
-   "name": "Cybersecurity",
-   "template": "cybersecurity"
-  }
- ],
- "extensions": [
-  {
-   "id": "vertical-tabs",
-   "name": "Vertical Tabs",
-   "category": "Layout",
-   "description": "Tab strip moves to a vertical rail; persisted per workspace.",
-   "runtime": "wasm",
-   "version": "1.2.0"
-  },
-  {
-   "id": "command-palette",
-   "name": "Command Palette",
-   "category": "Navigation",
-   "description": "Keyboard-first jump to any view or project (Ctrl or Cmd plus K).",
-   "runtime": "js",
-   "version": "2.0.1"
-  },
-  {
-   "id": "split-view",
-   "name": "Split View",
-   "category": "Layout",
-   "description": "Two panes side by side, each with its own saved URL.",
-   "runtime": "wasm",
-   "version": "1.0.4"
-  },
-  {
-   "id": "workspaces",
-   "name": "Workspaces",
-   "category": "Sessions",
-   "description": "Named sets of tabs, notes and bookmarks saved as one unit.",
-   "runtime": "js",
-   "version": "1.4.0"
-  },
-  {
-   "id": "ad-block",
-   "name": "Ad Blocker",
-   "category": "Privacy",
-   "description": "Filter list configuration only; no network interception in this build.",
-   "runtime": "wasm",
-   "version": "3.1.0"
-  },
-  {
-   "id": "privacy-shield",
-   "name": "Privacy Shield",
-   "category": "Privacy",
-   "description": "Per-site cookie, referrer and storage policy presets.",
-   "runtime": "wasm",
-   "version": "2.2.0"
-  },
-  {
-   "id": "session-snapshots",
-   "name": "Session Snapshots",
-   "category": "Sessions",
-   "description": "Point-in-time capture of open tabs, restored from SQLite.",
-   "runtime": "js",
-   "version": "1.0.0"
-  },
-  {
-   "id": "tab-groups",
-   "name": "Tab Groups",
-   "category": "Sessions",
-   "description": "Colour-coded groups with collapse state.",
-   "runtime": "js",
-   "version": "1.1.3"
-  },
-  {
-   "id": "reader-mode",
-   "name": "Reader Mode",
-   "category": "Content",
-   "description": "Strips chrome from article pages, keeps typography settings.",
-   "runtime": "wasm",
-   "version": "1.6.2"
-  },
-  {
-   "id": "devtools-overlay",
-   "name": "DevTools Overlay",
-   "category": "Developer",
-   "description": "In-page inspector overlay for WASM module output.",
-   "runtime": "wasm",
-   "version": "0.9.1"
-  },
-  {
-   "id": "download-manager",
-   "name": "Download Manager",
-   "category": "Utility",
-   "description": "Queue view with pause and resume configuration.",
-   "runtime": "js",
-   "version": "1.3.0"
-  },
-  {
-   "id": "password-vault",
-   "name": "Password Vault",
-   "category": "Security",
-   "description": "Placeholder: interface and storage policy only, no crypto shipped.",
-   "runtime": "wasm",
-   "version": "0.4.0"
-  }
- ],
- "models": [
-  {
-   "id": "llama-3.2-1b",
-   "name": "Llama 3.2 1B",
-   "family": "Meta",
-   "params": "1B",
-   "quant": "q4f16",
-   "backend": "WebGPU",
-   "note": "Small general chat model; fits a laptop GPU."
-  },
-  {
-   "id": "qwen2.5-1.5b",
-   "name": "Qwen2.5 1.5B",
-   "family": "Alibaba",
-   "params": "1.5B",
-   "quant": "q4f16",
-   "backend": "WebGPU",
-   "note": "Multilingual chat, strong at short code snippets."
-  },
-  {
-   "id": "phi-3.5-mini",
-   "name": "Phi-3.5 Mini",
-   "family": "Microsoft",
-   "params": "3.8B",
-   "quant": "q4f16",
-   "backend": "WebGPU",
-   "note": "Reasoning-heavy; needs a larger GPU budget."
-  },
-  {
-   "id": "gemma-2-2b",
-   "name": "Gemma 2 2B",
-   "family": "Google",
-   "params": "2B",
-   "quant": "q4f16",
-   "backend": "WebGPU",
-   "note": "Instruction-tuned, compact context window."
-  },
-  {
-   "id": "tinyllama-1.1b",
-   "name": "TinyLlama 1.1B",
-   "family": "TinyLlama",
-   "params": "1.1B",
-   "quant": "q4f16",
-   "backend": "WebGPU",
-   "note": "Fastest to load; useful for UI testing."
-  }
- ],
- "presets": [
-  {
-   "id": "preset-review",
-   "name": "Code review",
-   "body": "You are a precise reviewer. List defects, then the smallest fix for each.\n\n{{input}}"
-  },
-  {
-   "id": "preset-summary",
-   "name": "Summarise notes",
-   "body": "Summarise the following notes in five bullets, keeping every number.\n\n{{input}}"
-  },
-  {
-   "id": "preset-spec",
-   "name": "Template spec",
-   "body": "Write a one-paragraph browser specification for {{template}} in the {{category}} category.\n\n{{input}}"
-  },
-  {
-   "id": "preset-tests",
-   "name": "Test plan",
-   "body": "Write the test cases that would have caught the bug described below.\n\n{{input}}"
-  }
- ],
+  "version": 3,
+  "templates": [
+    {
+      "id": "nova",
+      "name": "Nova AI Browser",
+      "category": "AI & Agents",
+      "tagline": "AI assistant in every tab",
+      "summary": "Chat, summarise and create without leaving the page.",
+      "score": 98,
+      "features": [
+        "AI chat panel",
+        "Prompt bar + history",
+        "Page summaries"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "128K",
+      "homeType": "feed",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Summarise this page",
+        "Draft an email",
+        "Make a study plan"
+      ],
+      "emoji": "🧠",
+      "primaryAction": "Ask Nova",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "palette": true,
+        "sidebarApps": true,
+        "workspaces": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse Gaming Browser",
+      "category": "Gaming",
+      "tagline": "Play without leaving the tab",
+      "summary": "Game library, live streams, RGB sync and FPS overlay.",
+      "score": 96,
+      "features": [
+        "Game library",
+        "Live streams",
+        "FPS overlay"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Neon",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "96K",
+      "homeType": "media",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Starforge",
+        "Neon Drift",
+        "Pixel Quest"
+      ],
+      "emoji": "🎮",
+      "primaryAction": "Play now",
+      "isNew": false,
+      "toggles": {
+        "split": true,
+        "extensions": true,
+        "adblock": true
+      }
+    },
+    {
+      "id": "vault",
+      "name": "Vault Privacy Browser",
+      "category": "Privacy & Security",
+      "tagline": "Zero telemetry, by construction",
+      "summary": "VPN, tracker blocking, onion routing and encrypted vault.",
+      "score": 99,
+      "features": [
+        "VPN + onion routing",
+        "Tracker blocker",
+        "Password vault"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#34D399)",
+      "users": "84K",
+      "homeType": "dashboard",
+      "badge": "Demanded",
+      "rating": "5.0",
+      "demoItems": [
+        "VPN",
+        "Password vault",
+        "Tracker shield"
+      ],
+      "emoji": "🛡️",
+      "primaryAction": "Connect VPN",
+      "isNew": false,
+      "toggles": {
+        "privacy": true,
+        "vpn": true,
+        "adblock": true
+      }
+    },
+    {
+      "id": "forge",
+      "name": "Forge Dev Browser",
+      "category": "Dev & Code",
+      "tagline": "Built for people who ship",
+      "summary": "Editor, terminal, Git, WASM debugger in one shell.",
+      "score": 97,
+      "features": [
+        "Code editor",
+        "Terminal + Git",
+        "WASM debugger"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#2563EB)",
+      "users": "72K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Editor",
+        "Terminal",
+        "Git commit"
+      ],
+      "emoji": "💻",
+      "primaryAction": "Run code",
+      "isNew": false,
+      "toggles": {
+        "palette": true,
+        "workspaces": true,
+        "split": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "flow",
+      "name": "Flow Minimal Browser",
+      "category": "Productivity & Work",
+      "tagline": "One tab. Full focus.",
+      "summary": "Focus timer, one task at a time and zen mode.",
+      "score": 99,
+      "features": [
+        "Focus timer",
+        "Single task",
+        "Zen mode"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Mono",
+      "layout": "Tabs Top",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#64748B)",
+      "users": "61K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Focus timer",
+        "Single task"
+      ],
+      "emoji": "⚡",
+      "primaryAction": "Start focus",
+      "isNew": false,
+      "toggles": {
+        "adblock": true,
+        "palette": true
+      }
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas OS Browser",
+      "category": "Productivity & Work",
+      "tagline": "A whole OS in a tab",
+      "summary": "Desktop, files, apps, terminal and window manager.",
+      "score": 94,
+      "features": [
+        "Desktop + windows",
+        "File manager",
+        "Terminal"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Floating",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#F97316)",
+      "users": "58K",
+      "homeType": "dashboard",
+      "badge": "Demanded",
+      "rating": "4.7",
+      "demoItems": [
+        "Files",
+        "Terminal",
+        "Notes"
+      ],
+      "emoji": "🖥️",
+      "primaryAction": "Open app",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "workspaces": true,
+        "split": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "neon",
+      "name": "Neon Creator Browser",
+      "category": "Design & Creative",
+      "tagline": "Make, record, publish",
+      "summary": "Video timeline, thumbnail maker and upload queue.",
+      "score": 95,
+      "features": [
+        "Video timeline",
+        "Thumbnail maker",
+        "Upload queue"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#00E5FF)",
+      "users": "67K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Timeline",
+        "Thumbnails",
+        "Upload queue"
+      ],
+      "emoji": "🎬",
+      "primaryAction": "Create video",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "sidebarApps": true,
+        "split": true
+      }
+    },
+    {
+      "id": "edu",
+      "name": "Edu Learn Browser",
+      "category": "Education & Learning",
+      "tagline": "Classroom, notes & labs",
+      "summary": "Courses, flashcards, quizzes and progress tracking.",
+      "score": 93,
+      "features": [
+        "Courses",
+        "Flashcards",
+        "Quizzes + progress"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#34D399,#0EA5E9)",
+      "users": "112K",
+      "homeType": "learning",
+      "badge": "Demanded",
+      "rating": "4.8",
+      "demoItems": [
+        "Courses",
+        "Flashcards",
+        "Quizzes"
+      ],
+      "emoji": "🎓",
+      "primaryAction": "Start lesson",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "workspaces": true,
+        "privacy": true
+      }
+    },
+    {
+      "id": "orbit",
+      "name": "Orbit Web3 Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Wallet, NFTs & dApps",
+      "summary": "Simulated wallet, NFT gallery, dApps and token swap — no real funds.",
+      "score": 96,
+      "features": [
+        "Simulated wallet",
+        "NFT gallery",
+        "Token swap"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#FF4D8D)",
+      "users": "89K",
+      "homeType": "finance",
+      "badge": "#2 Trending",
+      "rating": "4.7",
+      "demoItems": [
+        "Wallet",
+        "NFT gallery",
+        "Swap"
+      ],
+      "emoji": "🪐",
+      "primaryAction": "Open wallet",
+      "isNew": false,
+      "toggles": {
+        "privacy": true,
+        "extensions": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "apex",
+      "name": "Apex Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Trade at browser speed",
+      "summary": "Live mock candles, watchlist, order book and portfolio.",
+      "score": 98,
+      "features": [
+        "Live mock chart",
+        "Order book",
+        "Buy / Sell"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "143K",
+      "homeType": "finance",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Chart",
+        "Order book",
+        "Watchlist"
+      ],
+      "emoji": "📈",
+      "primaryAction": "Trade now",
+      "isNew": false,
+      "toggles": {
+        "split": true,
+        "workspaces": true,
+        "palette": true
+      }
+    },
+    {
+      "id": "cart",
+      "name": "Cart Smart Shopping Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Compare, coupon, checkout",
+      "summary": "Products, price compare, coupons and a working cart.",
+      "score": 97,
+      "features": [
+        "Products + compare",
+        "Coupons",
+        "Working cart"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "121K",
+      "homeType": "commerce",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Headphones",
+        "Keyboard",
+        "Smart Watch"
+      ],
+      "emoji": "🛒",
+      "primaryAction": "Shop deals",
+      "isNew": false,
+      "toggles": {
+        "adblock": true,
+        "extensions": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "wave",
+      "name": "Wave Music Browser",
+      "category": "Music & Audio",
+      "tagline": "Your sound, in the shell",
+      "summary": "Playlists, real player with progress, reorderable queue.",
+      "score": 95,
+      "features": [
+        "Playlists",
+        "Player + progress",
+        "Queue"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "98K",
+      "homeType": "player",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Midnight Drive",
+        "Solar Bloom",
+        "Pixel Rain"
+      ],
+      "emoji": "🎵",
+      "primaryAction": "Play music",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "split": true
+      }
+    },
+    {
+      "id": "stream",
+      "name": "Stream Video Browser",
+      "category": "Video & Streaming",
+      "tagline": "Watch, like, discuss",
+      "summary": "Video grid, watch page with likes and comments that post.",
+      "score": 96,
+      "features": [
+        "Video grid",
+        "Watch page",
+        "Likes + comments"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#111827)",
+      "users": "134K",
+      "homeType": "media",
+      "badge": "#3 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "WASM Browser",
+        "AI Browsers",
+        "Gaming Live"
+      ],
+      "emoji": "📺",
+      "primaryAction": "Watch now",
+      "isNew": false,
+      "toggles": {
+        "split": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "social",
+      "name": "Social Connect Browser",
+      "category": "Social & Community",
+      "tagline": "Feed, stories, messages",
+      "summary": "Feed where likes, comments and shares update instantly.",
+      "score": 94,
+      "features": [
+        "Live feed",
+        "Stories",
+        "Messages"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "152K",
+      "homeType": "feed",
+      "badge": "Demanded",
+      "rating": "4.7",
+      "demoItems": [
+        "Feed",
+        "Stories",
+        "Messages"
+      ],
+      "emoji": "💬",
+      "primaryAction": "Post update",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "ai": true
+      }
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar Research Browser",
+      "category": "Research & Science",
+      "tagline": "Papers, citations, notes",
+      "summary": "Papers, citation generator, notes and PDF reader.",
+      "score": 93,
+      "features": [
+        "Paper library",
+        "Citation generator",
+        "Notes + PDF"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#0EA5E9)",
+      "users": "54K",
+      "homeType": "reader",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Papers",
+        "Citations",
+        "Notes"
+      ],
+      "emoji": "📚",
+      "primaryAction": "Read paper",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "kidsafe",
+      "name": "KidSafe Browser",
+      "category": "Kids & Family",
+      "tagline": "Safe, playful, parent-approved",
+      "summary": "Kid profiles, parental controls, games and learning.",
+      "score": 95,
+      "features": [
+        "Kid profiles",
+        "Parental controls",
+        "Games + learning"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "76K",
+      "homeType": "dashboard",
+      "badge": "Demanded",
+      "rating": "4.9",
+      "demoItems": [
+        "Kid profiles",
+        "Games",
+        "Learning"
+      ],
+      "emoji": "🧒",
+      "primaryAction": "Play safely",
+      "isNew": false,
+      "toggles": {
+        "privacy": true,
+        "adblock": true
+      }
+    },
+    {
+      "id": "workhub",
+      "name": "WorkHub Enterprise Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Docs, meetings, tasks",
+      "summary": "Docs, meetings, checkable tasks, calendar and team chat.",
+      "score": 96,
+      "features": [
+        "Docs + tasks",
+        "Meetings",
+        "Team chat"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "88K",
+      "homeType": "productivity",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Tasks",
+        "Meetings",
+        "Docs"
+      ],
+      "emoji": "💼",
+      "primaryAction": "Start work",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true,
+        "sidebarApps": true,
+        "split": true
+      }
+    },
+    {
+      "id": "news",
+      "name": "Daily News Reader Browser",
+      "category": "News & Reading",
+      "tagline": "Headlines, minus the noise",
+      "summary": "Categories, bookmarks, read-later and dark reader mode.",
+      "score": 94,
+      "features": [
+        "Category filters",
+        "Bookmarks",
+        "Reader mode"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Mono",
+      "layout": "Tabs Top",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#00E5FF)",
+      "users": "103K",
+      "homeType": "reader",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Tech",
+        "World",
+        "Business"
+      ],
+      "emoji": "📰",
+      "primaryAction": "Read news",
+      "isNew": false,
+      "toggles": {
+        "adblock": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "wander",
+      "name": "Wander Travel Browser",
+      "category": "Travel & Maps",
+      "tagline": "Plan the whole trip here",
+      "summary": "Destinations, hotel and flight search, itinerary builder.",
+      "score": 95,
+      "features": [
+        "Destinations",
+        "Hotel / flight search",
+        "Itinerary builder"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Floating",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#34D399)",
+      "users": "69K",
+      "homeType": "booking",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Kyoto",
+        "Lisbon",
+        "Banff"
+      ],
+      "emoji": "✈️",
+      "primaryAction": "Plan trip",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "swarm",
+      "name": "Swarm Agent Browser",
+      "category": "AI & Agents",
+      "tagline": "Five agents. One goal.",
+      "summary": "Researcher, Coder, Designer, Trader and Writer agents.",
+      "score": 99,
+      "features": [
+        "5 live agents",
+        "Live log feed",
+        "Task queue"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "117K",
+      "homeType": "dashboard",
+      "badge": "#1 Trending",
+      "rating": "5.0",
+      "demoItems": [
+        "Researcher",
+        "Coder",
+        "Designer"
+      ],
+      "emoji": "🤖",
+      "primaryAction": "Start swarm",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "palette": true,
+        "workspaces": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "defi",
+      "name": "DeFi Yield Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Stake, lend and claim yield",
+      "summary": "Staking pools with live APY, lend/borrow and claims.",
+      "score": 98,
+      "features": [
+        "Staking pools + APY",
+        "Lend / Borrow",
+        "Claim rewards"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "132K",
+      "homeType": "finance",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "USDC Pool 18.2%",
+        "ETH Pool 9.4%",
+        "ORB Pool 24.6%"
+      ],
+      "emoji": "💰",
+      "primaryAction": "Stake now",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "privacy": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "nft",
+      "name": "NFT Marketplace Browser",
+      "category": "Crypto & Web3",
+      "tagline": "Collect, filter, buy",
+      "summary": "NFT grid with floor prices, collection filters, instant buys.",
+      "score": 97,
+      "features": [
+        "NFT grid",
+        "Collection filter",
+        "Buy / Floor price"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "118K",
+      "homeType": "commerce",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Cosmic Cat",
+        "Neon Wave",
+        "Pixel Lion"
+      ],
+      "emoji": "🖼️",
+      "primaryAction": "Collect NFT",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "design",
+      "name": "Design Studio Browser",
+      "category": "Design & Creative",
+      "tagline": "Canvas, layers, colour",
+      "summary": "Canvas you can draw on, layers, colour picker and export.",
+      "score": 96,
+      "features": [
+        "Canvas + layers",
+        "Colour picker",
+        "Export design"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "91K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Hero",
+        "Card",
+        "Button"
+      ],
+      "emoji": "🎨",
+      "primaryAction": "Start design",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "split": true
+      }
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast Studio Browser",
+      "category": "Music & Audio",
+      "tagline": "Record, play, subscribe",
+      "summary": "Episodes, recorder timer, subscribe and working player.",
+      "score": 95,
+      "features": [
+        "Episodes",
+        "Recorder timer",
+        "Subscribe + Play"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "87K",
+      "homeType": "player",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "WASM Weekly",
+        "Build in Public"
+      ],
+      "emoji": "🎙️",
+      "primaryAction": "Play episode",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "bookverse",
+      "name": "BookVerse Reader",
+      "category": "News & Reading",
+      "tagline": "Your ebook library",
+      "summary": "Ebook library, reading progress, highlights and notes.",
+      "score": 94,
+      "features": [
+        "Ebook library",
+        "Reading progress",
+        "Highlights + notes"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#34D399)",
+      "users": "76K",
+      "homeType": "reader",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "The WASM Handbook",
+        "Design Systems"
+      ],
+      "emoji": "📖",
+      "primaryAction": "Continue reading",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "fitlife",
+      "name": "FitLife Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Move, track, repeat",
+      "summary": "Workouts, calorie tracker, water counter and streak.",
+      "score": 96,
+      "features": [
+        "Workouts",
+        "Calorie tracker",
+        "Water + streak"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#34D399)",
+      "users": "104K",
+      "homeType": "health",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Morning Run",
+        "Strength 30",
+        "Yoga"
+      ],
+      "emoji": "🔥",
+      "primaryAction": "Start workout",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "chef",
+      "name": "Chef Recipe Browser",
+      "category": "Food & Cooking",
+      "tagline": "Cook, plan, shop",
+      "summary": "Recipes, weekly meal plan and grocery list.",
+      "score": 95,
+      "features": [
+        "Recipes",
+        "Meal plan",
+        "Grocery list"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#FFB020)",
+      "users": "92K",
+      "homeType": "productivity",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Pesto Pasta",
+        "Veggie Curry"
+      ],
+      "emoji": "🍳",
+      "primaryAction": "Cook now",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "estate",
+      "name": "EstatePro Real Estate",
+      "category": "Real Estate",
+      "tagline": "Find home, run the numbers",
+      "summary": "Listings with price filter and mortgage calculator.",
+      "score": 96,
+      "features": [
+        "Listings + price filter",
+        "Mortgage calculator",
+        "EMI sliders"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "88K",
+      "homeType": "booking",
+      "badge": "Demanded",
+      "rating": "4.8",
+      "demoItems": [
+        "Loft Downtown",
+        "Garden House"
+      ],
+      "emoji": "🏠",
+      "primaryAction": "Find home",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "career",
+      "name": "CareerHub Jobs",
+      "category": "Jobs & Career",
+      "tagline": "Find the next role",
+      "summary": "Job list, filter by role, one-tap apply, resume score.",
+      "score": 94,
+      "features": [
+        "Job list + role filter",
+        "Apply in one tap",
+        "Resume score"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "97K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Frontend Engineer",
+        "Product Designer"
+      ],
+      "emoji": "💼",
+      "primaryAction": "Apply now",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "bank",
+      "name": "BankSecure Finance",
+      "category": "Finance & Banking",
+      "tagline": "Money, clearly organised",
+      "summary": "Accounts, transfers that update balance, budget bars.",
+      "score": 97,
+      "features": [
+        "Accounts",
+        "Transfer money",
+        "Budget bars"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#00E5FF)",
+      "users": "141K",
+      "homeType": "finance",
+      "badge": "#2 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Checking",
+        "Savings"
+      ],
+      "emoji": "🏦",
+      "primaryAction": "Transfer money",
+      "isNew": false,
+      "toggles": {
+        "privacy": true,
+        "vpn": true
+      }
+    },
+    {
+      "id": "invest",
+      "name": "InvestLong Investing",
+      "category": "Trading & Investing",
+      "tagline": "Grow it slowly, surely",
+      "summary": "Portfolio plus SIP calculator — amount × years = returns.",
+      "score": 96,
+      "features": [
+        "Portfolio",
+        "SIP calculator",
+        "Projected returns"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "126K",
+      "homeType": "finance",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Index Fund",
+        "Green Energy"
+      ],
+      "emoji": "📊",
+      "primaryAction": "Invest now",
+      "isNew": false,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "crypto-exchange",
+      "name": "Crypto Exchange Pro",
+      "category": "Trading & Investing",
+      "tagline": "Spot and futures, fast",
+      "summary": "Spot/futures toggle, live order book, trade form.",
+      "score": 99,
+      "features": [
+        "Spot / Futures toggle",
+        "Order book",
+        "Trade form"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#FF4D8D)",
+      "users": "158K",
+      "homeType": "finance",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "BTC/USD",
+        "ETH/USD"
+      ],
+      "emoji": "💱",
+      "primaryAction": "Trade crypto",
+      "isNew": false,
+      "toggles": {
+        "split": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "ai-art",
+      "name": "AI Art Browser",
+      "category": "AI & Agents",
+      "tagline": "Type it. See it.",
+      "summary": "Prompt input generates gallery cards, style filters remix.",
+      "score": 98,
+      "features": [
+        "Prompt → gallery",
+        "Style filter",
+        "Download art"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#FF4D8D)",
+      "users": "149K",
+      "homeType": "media",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Neon City",
+        "Cosmic Bloom"
+      ],
+      "emoji": "✨",
+      "primaryAction": "Generate art",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "video-editor",
+      "name": "Video Editor Pro",
+      "category": "Video & Streaming",
+      "tagline": "Cut it in the tab",
+      "summary": "Timeline clips, trim, effects and export progress.",
+      "score": 95,
+      "features": [
+        "Timeline clips",
+        "Trim + effects",
+        "Export progress"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "83K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.7",
+      "demoItems": [
+        "Intro",
+        "Main take",
+        "Outro"
+      ],
+      "emoji": "🎬",
+      "primaryAction": "Edit video",
+      "isNew": false,
+      "toggles": {
+        "split": true
+      }
+    },
+    {
+      "id": "live-commerce",
+      "name": "Live Commerce Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Shop the stream",
+      "summary": "Live stream shopping with auction — bid live.",
+      "score": 97,
+      "features": [
+        "Live shopping",
+        "Auction bidding",
+        "Buy now"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "119K",
+      "homeType": "commerce",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Limited Sneakers",
+        "Studio Lamp"
+      ],
+      "emoji": "🔴",
+      "primaryAction": "Bid live",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "anime",
+      "name": "Anime Manga Browser",
+      "category": "Video & Streaming",
+      "tagline": "Watch, read, track",
+      "summary": "Anime grid, watchlist, episode tracking and ratings.",
+      "score": 95,
+      "features": [
+        "Anime grid",
+        "Watchlist",
+        "Episodes + ratings"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Neon",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#00E5FF)",
+      "users": "112K",
+      "homeType": "media",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Neon Samurai",
+        "Sky Pirates"
+      ],
+      "emoji": "🎌",
+      "primaryAction": "Watch anime",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "sports",
+      "name": "Sports Live Browser",
+      "category": "Sports & Fantasy",
+      "tagline": "Scores + fantasy",
+      "summary": "Live scores, fantasy team picker, points update.",
+      "score": 94,
+      "features": [
+        "Live scores",
+        "Fantasy picker",
+        "Points update"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "108K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.7",
+      "demoItems": [
+        "City vs United",
+        "Finals"
+      ],
+      "emoji": "⚽",
+      "primaryAction": "Pick team",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "space",
+      "name": "Space Science Browser",
+      "category": "Research & Science",
+      "tagline": "Missions to planets",
+      "summary": "Missions, planet explorer, APOD card and quiz.",
+      "score": 96,
+      "features": [
+        "Missions",
+        "Planet explorer",
+        "APOD + quiz"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "79K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.9",
+      "demoItems": [
+        "Mars Rover",
+        "Europa Clipper"
+      ],
+      "emoji": "🚀",
+      "primaryAction": "Explore space",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "law",
+      "name": "Law Legal Browser",
+      "category": "Productivity & Work",
+      "tagline": "Cases, contracts, counsel",
+      "summary": "Case search, contract templates, lawyer chat.",
+      "score": 93,
+      "features": [
+        "Case search",
+        "Contract templates",
+        "Lawyer chat"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#8B5CF6)",
+      "users": "64K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "NDA Template",
+        "Lease Agreement"
+      ],
+      "emoji": "⚖️",
+      "primaryAction": "Open template",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "privacy": true
+      }
+    },
+    {
+      "id": "medicare",
+      "name": "MediCare Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Doctors, booked simply",
+      "summary": "Doctors, book appointment, symptom checker.",
+      "score": 96,
+      "features": [
+        "Doctors",
+        "Book appointment",
+        "Symptom checker"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#00E5FF)",
+      "users": "101K",
+      "homeType": "health",
+      "badge": "Demanded",
+      "rating": "4.8",
+      "demoItems": [
+        "Dr. Ana — GP",
+        "Dr. Lee — Physio"
+      ],
+      "emoji": "🩺",
+      "primaryAction": "Book doctor",
+      "isNew": false,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "eco",
+      "name": "Green Eco Browser",
+      "category": "Pets & Nature",
+      "tagline": "Lighter footprint",
+      "summary": "Carbon tracker, eco products and challenges.",
+      "score": 94,
+      "features": [
+        "Carbon tracker",
+        "Eco products",
+        "Challenges"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#34D399)",
+      "users": "73K",
+      "homeType": "health",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Bike Week",
+        "No-plastic Day"
+      ],
+      "emoji": "🌱",
+      "primaryAction": "Log green action",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding Event Browser",
+      "category": "Events & Wedding",
+      "tagline": "One big day, organised",
+      "summary": "Planner checklist, budget, guest list and invites.",
+      "score": 93,
+      "features": [
+        "Planner checklist",
+        "Budget",
+        "Guest list + invites"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#FFB020)",
+      "users": "58K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Venue",
+        "Photographer"
+      ],
+      "emoji": "💍",
+      "primaryAction": "Plan wedding",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "pet",
+      "name": "Pet Care Browser",
+      "category": "Pets & Nature",
+      "tagline": "Happy pets, calm owners",
+      "summary": "Pet profiles, vet booking and food tracker.",
+      "score": 94,
+      "features": [
+        "Pet profiles",
+        "Vet booking",
+        "Food tracker"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#A3E635)",
+      "users": "66K",
+      "homeType": "health",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Milo — Cat",
+        "Biscuit — Dog"
+      ],
+      "emoji": "🐾",
+      "primaryAction": "Book vet",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "auto",
+      "name": "Auto Car Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Find, compare, service",
+      "summary": "Car listings, compare, EMI calculator, service booking.",
+      "score": 95,
+      "features": [
+        "Car listings",
+        "Compare",
+        "EMI + service booking"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#FFB020)",
+      "users": "84K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.7",
+      "demoItems": [
+        "City EV",
+        "Trail SUV"
+      ],
+      "emoji": "🚗",
+      "primaryAction": "Compare cars",
+      "isNew": false,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "fashion",
+      "name": "Fashion Style Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Build the outfit",
+      "summary": "Outfit builder, wardrobe and try-on combos.",
+      "score": 95,
+      "features": [
+        "Outfit builder",
+        "Wardrobe",
+        "Try-on combos"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "93K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Denim Jacket",
+        "White Tee"
+      ],
+      "emoji": "👗",
+      "primaryAction": "Build outfit",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "language",
+      "name": "Language Learn Browser",
+      "category": "Education & Learning",
+      "tagline": "A little every day",
+      "summary": "Lessons, XP, streak and speaking practice.",
+      "score": 96,
+      "features": [
+        "Lessons",
+        "XP + streak",
+        "Speaking practice"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "122K",
+      "homeType": "learning",
+      "badge": "#2 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Spanish Basics",
+        "French Phrases"
+      ],
+      "emoji": "🗣️",
+      "primaryAction": "Start lesson",
+      "isNew": false,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "stockphoto",
+      "name": "Stock Photo Marketplace",
+      "category": "Design & Creative",
+      "tagline": "License the perfect shot",
+      "summary": "Photos grid, license buying and collections.",
+      "score": 94,
+      "features": [
+        "Photos grid",
+        "License buy",
+        "Collections"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Mono",
+      "layout": "Tabs Top",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#00E5FF)",
+      "users": "71K",
+      "homeType": "commerce",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Mountain Dawn",
+        "City Night"
+      ],
+      "emoji": "📸",
+      "primaryAction": "License photo",
+      "isNew": false,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "nocode",
+      "name": "No-Code Builder Browser",
+      "category": "No-Code & Builder",
+      "tagline": "Click. Build. Publish.",
+      "summary": "Click components to add blocks, live preview, publish.",
+      "score": 98,
+      "features": [
+        "Click to add blocks",
+        "Live site preview",
+        "Publish"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "137K",
+      "homeType": "builder",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Hero",
+        "Pricing",
+        "Gallery"
+      ],
+      "emoji": "🧩",
+      "primaryAction": "Build site",
+      "isNew": false,
+      "toggles": {
+        "split": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "cloudide",
+      "name": "Cloud IDE Browser",
+      "category": "Dev & Code",
+      "tagline": "Code from any tab",
+      "summary": "Containers list, one-click deploy, live logs, terminal.",
+      "score": 97,
+      "features": [
+        "Containers",
+        "Deploy + logs",
+        "Terminal"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "95K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "api-server",
+        "web-app"
+      ],
+      "emoji": "☁️",
+      "primaryAction": "Deploy container",
+      "isNew": false,
+      "toggles": {
+        "palette": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "metaverse",
+      "name": "MetaVerse 3D Browser",
+      "category": "Metaverse & 3D",
+      "tagline": "Step into new worlds",
+      "summary": "Worlds grid, avatar picker, enter-world view.",
+      "score": 98,
+      "features": [
+        "Worlds grid",
+        "Avatar picker",
+        "Enter world"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#FF4D8D)",
+      "users": "144K",
+      "homeType": "dashboard",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Neon City",
+        "Crystal Isles"
+      ],
+      "emoji": "🌐",
+      "primaryAction": "Enter world",
+      "isNew": false,
+      "toggles": {
+        "ai": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "ai-writer",
+      "name": "AI Writer Browser",
+      "category": "AI & Agents",
+      "tagline": "Drafts that sound like you",
+      "summary": "Blog drafts, rewrites, tone controls and export.",
+      "score": 98,
+      "features": [
+        "Blog drafts",
+        "Rewrite + tone",
+        "Export draft"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "118K",
+      "homeType": "productivity",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Blog draft",
+        "Email rewrite",
+        "Social caption"
+      ],
+      "emoji": "✍️",
+      "primaryAction": "Write draft",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "palette": true,
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "ai-meeting",
+      "name": "AI Meeting Notes Browser",
+      "category": "AI & Agents",
+      "tagline": "Never miss a decision",
+      "summary": "Auto notes, action items, summaries and search.",
+      "score": 97,
+      "features": [
+        "Auto notes",
+        "Action items",
+        "Searchable summaries"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "92K",
+      "homeType": "productivity",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Standup notes",
+        "Decision log",
+        "Action items"
+      ],
+      "emoji": "📝",
+      "primaryAction": "Summarise meeting",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "ai-voice",
+      "name": "AI Voice Assistant Browser",
+      "category": "AI & Agents",
+      "tagline": "Talk, it listens",
+      "summary": "Voice commands, dictation, hands-free browsing.",
+      "score": 96,
+      "features": [
+        "Voice commands",
+        "Dictation",
+        "Hands-free tabs"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "104K",
+      "homeType": "feed",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Voice search",
+        "Dictate note",
+        "Read aloud"
+      ],
+      "emoji": "🎤",
+      "primaryAction": "Start listening",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "palette": true
+      }
+    },
+    {
+      "id": "prompt-market",
+      "name": "Prompt Marketplace Browser",
+      "category": "AI & Agents",
+      "tagline": "Buy and sell prompts",
+      "summary": "Prompt packs, ratings, one-click run in any tab.",
+      "score": 95,
+      "features": [
+        "Prompt packs",
+        "Ratings",
+        "One-click run"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "87K",
+      "homeType": "commerce",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Marketing prompts",
+        "Code prompts",
+        "Art prompts"
+      ],
+      "emoji": "💡",
+      "primaryAction": "Browse prompts",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "extensions": true
+      }
+    },
+    {
+      "id": "robo-advisor",
+      "name": "Robo Advisor Browser",
+      "category": "Finance & Banking",
+      "tagline": "Invest on autopilot",
+      "summary": "Risk quiz, auto portfolio, rebalancing alerts.",
+      "score": 96,
+      "features": [
+        "Risk quiz",
+        "Auto portfolio",
+        "Rebalance alerts"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "109K",
+      "homeType": "finance",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Conservative",
+        "Balanced",
+        "Growth"
+      ],
+      "emoji": "🤖",
+      "primaryAction": "Build portfolio",
+      "isNew": true,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "tax",
+      "name": "Tax & Accounting Browser",
+      "category": "Finance & Banking",
+      "tagline": "Taxes, done calmly",
+      "summary": "Income tracker, deductions, filing checklist.",
+      "score": 94,
+      "features": [
+        "Income tracker",
+        "Deduction finder",
+        "Filing checklist"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#00E5FF)",
+      "users": "76K",
+      "homeType": "finance",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Income",
+        "Deductions",
+        "Filing"
+      ],
+      "emoji": "🧾",
+      "primaryAction": "Track deduction",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance Browser",
+      "category": "Finance & Banking",
+      "tagline": "Cover what matters",
+      "summary": "Compare policies, claims tracker, renewal reminders.",
+      "score": 93,
+      "features": [
+        "Compare policies",
+        "Claims tracker",
+        "Renewal reminders"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "68K",
+      "homeType": "finance",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Health cover",
+        "Car cover",
+        "Home cover"
+      ],
+      "emoji": "☂️",
+      "primaryAction": "Compare policies",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "forex",
+      "name": "Forex Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Currencies, live",
+      "summary": "Live FX pairs, charts, position sizing.",
+      "score": 97,
+      "features": [
+        "Live FX pairs",
+        "Charts",
+        "Position sizing"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "131K",
+      "homeType": "finance",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "EUR/USD",
+        "GBP/JPY",
+        "USD/CHF"
+      ],
+      "emoji": "💱",
+      "primaryAction": "Trade FX",
+      "isNew": true,
+      "toggles": {
+        "split": true,
+        "workspaces": true
+      }
+    },
+    {
+      "id": "options",
+      "name": "Options Trading Browser",
+      "category": "Trading & Investing",
+      "tagline": "Options, explained",
+      "summary": "Option chains, Greeks, paper trading.",
+      "score": 96,
+      "features": [
+        "Option chains",
+        "Greeks",
+        "Paper trading"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#00E5FF)",
+      "users": "98K",
+      "homeType": "finance",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Call options",
+        "Put options",
+        "Greeks"
+      ],
+      "emoji": "📊",
+      "primaryAction": "Open chain",
+      "isNew": true,
+      "toggles": {
+        "split": true
+      }
+    },
+    {
+      "id": "dropshipping",
+      "name": "Dropshipping Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Store without stock",
+      "summary": "Product research, supplier list, one-click import.",
+      "score": 95,
+      "features": [
+        "Product research",
+        "Suppliers",
+        "One-click import"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "112K",
+      "homeType": "commerce",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Winning products",
+        "Suppliers",
+        "Import"
+      ],
+      "emoji": "📦",
+      "primaryAction": "Find product",
+      "isNew": true,
+      "toggles": {
+        "extensions": true
+      }
+    },
+    {
+      "id": "print-demand",
+      "name": "Print on Demand Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Your art, on everything",
+      "summary": "Designs, mockups, fulfilment tracking.",
+      "score": 94,
+      "features": [
+        "Designs",
+        "Mockups",
+        "Fulfilment"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "81K",
+      "homeType": "commerce",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Tee mockup",
+        "Mug mockup",
+        "Poster"
+      ],
+      "emoji": "👕",
+      "primaryAction": "Create product",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery Delivery Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Groceries in 30 minutes",
+      "summary": "Fresh picks, basket, delivery slots.",
+      "score": 96,
+      "features": [
+        "Fresh picks",
+        "Basket",
+        "Delivery slots"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#34D399)",
+      "users": "124K",
+      "homeType": "commerce",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Fresh fruit",
+        "Dairy",
+        "Bakery"
+      ],
+      "emoji": "🛒",
+      "primaryAction": "Shop groceries",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy Browser",
+      "category": "Health & Fitness",
+      "tagline": "Meds, delivered safely",
+      "summary": "Prescription upload note, reminders, delivery.",
+      "score": 95,
+      "features": [
+        "Reminders",
+        "Delivery tracking",
+        "Pharmacist chat"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#00E5FF)",
+      "users": "89K",
+      "homeType": "health",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Vitamins",
+        "Prescriptions",
+        "Wellness"
+      ],
+      "emoji": "💊",
+      "primaryAction": "Order meds",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "meditation",
+      "name": "Meditation & Sleep Browser",
+      "category": "Health & Fitness",
+      "tagline": "Calm in one tab",
+      "summary": "Guided sessions, sleep sounds, streak.",
+      "score": 97,
+      "features": [
+        "Guided sessions",
+        "Sleep sounds",
+        "Streak"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "116K",
+      "homeType": "health",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Morning calm",
+        "Sleep story",
+        "Breathing"
+      ],
+      "emoji": "🧘",
+      "primaryAction": "Start session",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "mental-health",
+      "name": "Mental Health Browser",
+      "category": "Health & Fitness",
+      "tagline": "Support, privately",
+      "summary": "Mood check-ins, journal, therapist booking.",
+      "score": 96,
+      "features": [
+        "Mood check-ins",
+        "Journal",
+        "Therapist booking"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#A3E635)",
+      "users": "102K",
+      "homeType": "health",
+      "badge": "Demanded",
+      "rating": "4.9",
+      "demoItems": [
+        "Mood check",
+        "Journal",
+        "Therapist"
+      ],
+      "emoji": "💚",
+      "primaryAction": "Check in",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "yoga",
+      "name": "Yoga Studio Browser",
+      "category": "Health & Fitness",
+      "tagline": "Stretch, breathe, flow",
+      "summary": "Class library, poses, progress.",
+      "score": 94,
+      "features": [
+        "Class library",
+        "Pose guide",
+        "Progress"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "78K",
+      "homeType": "health",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Morning flow",
+        "Evening stretch"
+      ],
+      "emoji": "🧘‍♀️",
+      "primaryAction": "Start class",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "meet-people",
+      "name": "Meet People Social Browser",
+      "category": "Social & Community",
+      "tagline": "Find your people",
+      "summary": "Interest groups, events, safe chat.",
+      "score": 93,
+      "features": [
+        "Interest groups",
+        "Local events",
+        "Safe chat"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#FF4D8D)",
+      "users": "96K",
+      "homeType": "feed",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Hikers",
+        "Book club",
+        "Makers"
+      ],
+      "emoji": "👋",
+      "primaryAction": "Join group",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "parenting",
+      "name": "Parenting Browser",
+      "category": "Kids & Family",
+      "tagline": "Raising kids, together",
+      "summary": "Milestones, routines, expert Q&A.",
+      "score": 94,
+      "features": [
+        "Milestones",
+        "Routines",
+        "Expert Q&A"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#34D399)",
+      "users": "71K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Milestones",
+        "Routines",
+        "Q&A"
+      ],
+      "emoji": "👶",
+      "primaryAction": "Track milestone",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "home-decor",
+      "name": "Home Decor Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Rooms you love",
+      "summary": "Room ideas, moodboards, shop the look.",
+      "score": 95,
+      "features": [
+        "Room ideas",
+        "Moodboards",
+        "Shop the look"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#FFB020)",
+      "users": "88K",
+      "homeType": "commerce",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Living room",
+        "Bedroom",
+        "Office"
+      ],
+      "emoji": "🏡",
+      "primaryAction": "Shop look",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "gardening",
+      "name": "Gardening Browser",
+      "category": "Pets & Nature",
+      "tagline": "Grow something",
+      "summary": "Plant care, watering reminders, garden planner.",
+      "score": 93,
+      "features": [
+        "Plant care",
+        "Water reminders",
+        "Garden planner"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#34D399)",
+      "users": "64K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Tomatoes",
+        "Herbs",
+        "Flowers"
+      ],
+      "emoji": "🌿",
+      "primaryAction": "Water plants",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "diy",
+      "name": "DIY Maker Browser",
+      "category": "Design & Creative",
+      "tagline": "Make it yourself",
+      "summary": "Project guides, tool list, build log.",
+      "score": 94,
+      "features": [
+        "Project guides",
+        "Tool list",
+        "Build log"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Floating",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#A3E635)",
+      "users": "79K",
+      "homeType": "builder",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Shelf build",
+        "Desk build"
+      ],
+      "emoji": "🔨",
+      "primaryAction": "Start project",
+      "isNew": true,
+      "toggles": {
+        "split": true
+      }
+    },
+    {
+      "id": "photography",
+      "name": "Photography Browser",
+      "category": "Design & Creative",
+      "tagline": "Shoot, edit, share",
+      "summary": "Photo grid, edits, portfolio.",
+      "score": 96,
+      "features": [
+        "Photo grid",
+        "Edits",
+        "Portfolio"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Mono",
+      "layout": "Tabs Top",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#8B5CF6)",
+      "users": "91K",
+      "homeType": "media",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Portraits",
+        "Street",
+        "Landscape"
+      ],
+      "emoji": "📷",
+      "primaryAction": "Edit photo",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "3d-printing",
+      "name": "3D Printing Browser",
+      "category": "Metaverse & 3D",
+      "tagline": "Print in 3D",
+      "summary": "Model library, slicer preview, print queue.",
+      "score": 95,
+      "features": [
+        "Model library",
+        "Slicer preview",
+        "Print queue"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Midnight",
+      "layout": "Floating",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "73K",
+      "homeType": "builder",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Phone stand",
+        "Mini figure"
+      ],
+      "emoji": "🖨️",
+      "primaryAction": "Start print",
+      "isNew": true,
+      "toggles": {
+        "split": true
+      }
+    },
+    {
+      "id": "drone",
+      "name": "Drone Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Fly, film, map",
+      "summary": "Flight logs, no-fly check, footage.",
+      "score": 93,
+      "features": [
+        "Flight logs",
+        "No-fly check",
+        "Footage"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "58K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.6",
+      "demoItems": [
+        "Flight log",
+        "Footage"
+      ],
+      "emoji": "🛸",
+      "primaryAction": "Log flight",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "ev-charging",
+      "name": "EV Charging Browser",
+      "category": "Auto & Mobility",
+      "tagline": "Charge anywhere",
+      "summary": "Charger map list, booking, cost estimate.",
+      "score": 96,
+      "features": [
+        "Charger list",
+        "Booking",
+        "Cost estimate"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Tabs Top",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "99K",
+      "homeType": "booking",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Fast chargers",
+        "Home chargers"
+      ],
+      "emoji": "🔌",
+      "primaryAction": "Find charger",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "flight-booking",
+      "name": "Flight Booking Browser",
+      "category": "Travel & Maps",
+      "tagline": "Flights, fast",
+      "summary": "Flight search, price alerts, trip builder.",
+      "score": 97,
+      "features": [
+        "Flight search",
+        "Price alerts",
+        "Trip builder"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Floating",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#00E5FF)",
+      "users": "128K",
+      "homeType": "booking",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Kyoto flights",
+        "Lisbon flights"
+      ],
+      "emoji": "✈️",
+      "primaryAction": "Search flights",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "hotel-booking",
+      "name": "Hotel Booking Browser",
+      "category": "Travel & Maps",
+      "tagline": "Stay somewhere great",
+      "summary": "Hotel search, filters, booking.",
+      "score": 96,
+      "features": [
+        "Hotel search",
+        "Filters",
+        "Booking"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#FFB020)",
+      "users": "117K",
+      "homeType": "booking",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Boutique stays",
+        "Beach hotels"
+      ],
+      "emoji": "🏨",
+      "primaryAction": "Search hotels",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "food-delivery",
+      "name": "Food Delivery Browser",
+      "category": "Food & Cooking",
+      "tagline": "Dinner, delivered",
+      "summary": "Restaurant list, cart, live tracking.",
+      "score": 98,
+      "features": [
+        "Restaurant list",
+        "Cart",
+        "Live tracking"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#FFB020)",
+      "users": "149K",
+      "homeType": "commerce",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Pizza",
+        "Sushi",
+        "Burgers"
+      ],
+      "emoji": "🍔",
+      "primaryAction": "Order food",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "restaurant-finder",
+      "name": "Restaurant Finder Browser",
+      "category": "Food & Cooking",
+      "tagline": "Where to eat tonight",
+      "summary": "Cuisine filters, reviews, table booking.",
+      "score": 94,
+      "features": [
+        "Cuisine filters",
+        "Reviews",
+        "Table booking"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#34D399)",
+      "users": "93K",
+      "homeType": "booking",
+      "badge": "Hot",
+      "rating": "4.7",
+      "demoItems": [
+        "Italian",
+        "Japanese",
+        "Vegan"
+      ],
+      "emoji": "🍽️",
+      "primaryAction": "Find table",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "local-services",
+      "name": "Local Services Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Help nearby",
+      "summary": "Plumbers, cleaners, quotes, bookings.",
+      "score": 92,
+      "features": [
+        "Trusted pros",
+        "Quotes",
+        "Bookings"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Tabs Top",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "69K",
+      "homeType": "booking",
+      "badge": "New",
+      "rating": "4.6",
+      "demoItems": [
+        "Plumber",
+        "Cleaner",
+        "Electrician"
+      ],
+      "emoji": "🔧",
+      "primaryAction": "Get quote",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "gov-services",
+      "name": "Gov Services Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Public services, simpler",
+      "summary": "Forms, status tracking, reminders.",
+      "score": 91,
+      "features": [
+        "Forms",
+        "Status tracking",
+        "Reminders"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#00E5FF)",
+      "users": "84K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.6",
+      "demoItems": [
+        "ID renewal",
+        "Permits",
+        "Benefits"
+      ],
+      "emoji": "🏛️",
+      "primaryAction": "Track application",
+      "isNew": true,
+      "toggles": {
+        "privacy": true
+      }
+    },
+    {
+      "id": "ngo",
+      "name": "NGO Charity Browser",
+      "category": "Social & Community",
+      "tagline": "Give with proof",
+      "summary": "Campaigns, impact tracker, donate.",
+      "score": 94,
+      "features": [
+        "Campaigns",
+        "Impact tracker",
+        "Donate"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#00E5FF)",
+      "users": "77K",
+      "homeType": "dashboard",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Clean water",
+        "Education"
+      ],
+      "emoji": "❤️",
+      "primaryAction": "Donate",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "spiritual",
+      "name": "Spiritual Wellness Browser",
+      "category": "Health & Fitness",
+      "tagline": "A quieter tab",
+      "summary": "Daily reflection, journals, guided practice.",
+      "score": 93,
+      "features": [
+        "Daily reflection",
+        "Journal",
+        "Guided practice"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "66K",
+      "homeType": "health",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Morning reflection",
+        "Gratitude"
+      ],
+      "emoji": "🌅",
+      "primaryAction": "Reflect today",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "astrology",
+      "name": "Astrology Browser",
+      "category": "Lifestyle & Fashion",
+      "tagline": "Stars, daily",
+      "summary": "Horoscope, birth chart, compatibility.",
+      "score": 92,
+      "features": [
+        "Horoscope",
+        "Birth chart",
+        "Compatibility"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#FF4D8D)",
+      "users": "108K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.7",
+      "demoItems": [
+        "Daily horoscope",
+        "Birth chart"
+      ],
+      "emoji": "⭐",
+      "primaryAction": "Read horoscope",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "esports",
+      "name": "Esports Tournament Browser",
+      "category": "Gaming",
+      "tagline": "Compete, live",
+      "summary": "Tournaments, brackets, live scores.",
+      "score": 96,
+      "features": [
+        "Tournaments",
+        "Brackets",
+        "Live scores"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Tabs Top",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "121K",
+      "homeType": "media",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Valorant Cup",
+        "League Finals"
+      ],
+      "emoji": "🏆",
+      "primaryAction": "Join tournament",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "board-games",
+      "name": "Board Games Browser",
+      "category": "Gaming",
+      "tagline": "Game night, online",
+      "summary": "Game library, play with friends, scores.",
+      "score": 93,
+      "features": [
+        "Game library",
+        "Play with friends",
+        "Scores"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Solar",
+      "layout": "Tabs Top",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "62K",
+      "homeType": "media",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Chess",
+        "Catan",
+        "Ticket to Ride"
+      ],
+      "emoji": "🎲",
+      "primaryAction": "Play game",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "chess",
+      "name": "Chess Master Browser",
+      "category": "Gaming",
+      "tagline": "Think ahead",
+      "summary": "Puzzles, lessons, rated games.",
+      "score": 97,
+      "features": [
+        "Puzzles",
+        "Lessons",
+        "Rated games"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#00E5FF)",
+      "users": "107K",
+      "homeType": "learning",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Daily puzzle",
+        "Openings"
+      ],
+      "emoji": "♟️",
+      "primaryAction": "Solve puzzle",
+      "isNew": true,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "comic",
+      "name": "Comic Creator Browser",
+      "category": "Design & Creative",
+      "tagline": "Draw your story",
+      "summary": "Panels, characters, publish.",
+      "score": 94,
+      "features": [
+        "Panels",
+        "Characters",
+        "Publish"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "74K",
+      "homeType": "builder",
+      "badge": "New",
+      "rating": "4.8",
+      "demoItems": [
+        "Hero panel",
+        "Dialogue"
+      ],
+      "emoji": "💥",
+      "primaryAction": "Create comic",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true,
+        "split": true
+      }
+    },
+    {
+      "id": "newsletter",
+      "name": "Newsletter Browser",
+      "category": "News & Reading",
+      "tagline": "Newsletters that land",
+      "summary": "Subscribe, archive, write issues.",
+      "score": 93,
+      "features": [
+        "Subscribe",
+        "Archive",
+        "Write issues"
+      ],
+      "engine": "WebKit WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#8B5CF6)",
+      "users": "82K",
+      "homeType": "reader",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Weekly digest",
+        "Tech notes"
+      ],
+      "emoji": "✉️",
+      "primaryAction": "Write issue",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "blogging",
+      "name": "Blogging Browser",
+      "category": "News & Reading",
+      "tagline": "Write, publish, grow",
+      "summary": "Editor, drafts, audience stats.",
+      "score": 95,
+      "features": [
+        "Editor",
+        "Drafts",
+        "Audience stats"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#00E5FF)",
+      "users": "97K",
+      "homeType": "reader",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Drafts",
+        "Published"
+      ],
+      "emoji": "📝",
+      "primaryAction": "Write post",
+      "isNew": true,
+      "toggles": {
+        "sidebarApps": true
+      }
+    },
+    {
+      "id": "university",
+      "name": "University Browser",
+      "category": "Education & Learning",
+      "tagline": "Campus in a tab",
+      "summary": "Courses, timetable, library, grades.",
+      "score": 96,
+      "features": [
+        "Courses",
+        "Timetable",
+        "Library",
+        "Grades"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "113K",
+      "homeType": "learning",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Courses",
+        "Timetable"
+      ],
+      "emoji": "🎓",
+      "primaryAction": "View timetable",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "exam-prep",
+      "name": "Exam Prep Browser",
+      "category": "Education & Learning",
+      "tagline": "Pass with a plan",
+      "summary": "Practice tests, timer, score tracking.",
+      "score": 97,
+      "features": [
+        "Practice tests",
+        "Timer",
+        "Score tracking"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "126K",
+      "homeType": "learning",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Mock test",
+        "Flashcards"
+      ],
+      "emoji": "✅",
+      "primaryAction": "Start mock test",
+      "isNew": true,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "bootcamp",
+      "name": "Coding Bootcamp Browser",
+      "category": "Dev & Code",
+      "tagline": "Learn by building",
+      "summary": "Tracks, projects, mentor chat.",
+      "score": 98,
+      "features": [
+        "Tracks",
+        "Projects",
+        "Mentor chat"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#A3E635)",
+      "users": "134K",
+      "homeType": "learning",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "HTML track",
+        "JS track"
+      ],
+      "emoji": "💻",
+      "primaryAction": "Start track",
+      "isNew": true,
+      "toggles": {
+        "palette": true
+      }
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science Browser",
+      "category": "Dev & Code",
+      "tagline": "Data to decisions",
+      "summary": "Notebooks, charts, datasets.",
+      "score": 96,
+      "features": [
+        "Notebooks",
+        "Charts",
+        "Datasets"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "101K",
+      "homeType": "learning",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Datasets",
+        "Notebooks"
+      ],
+      "emoji": "📊",
+      "primaryAction": "Open notebook",
+      "isNew": true,
+      "toggles": {
+        "split": true
+      }
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity Browser",
+      "category": "Privacy & Security",
+      "tagline": "Stay safe, stay sharp",
+      "summary": "Threat feed, labs, breach checker.",
+      "score": 97,
+      "features": [
+        "Threat feed",
+        "Labs",
+        "Breach checker"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Mono",
+      "layout": "Vertical",
+      "accent": "#EAF2FF",
+      "gradient": "linear-gradient(135deg,#E5E7EB,#FF4D8D)",
+      "users": "119K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Threat feed",
+        "Labs"
+      ],
+      "emoji": "🔐",
+      "primaryAction": "Check breach",
+      "isNew": true,
+      "toggles": {
+        "privacy": true,
+        "vpn": true
+      }
+    },
+    {
+      "id": "cloud-storage",
+      "name": "Cloud Storage Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Files, everywhere",
+      "summary": "Drive, sharing, storage meter.",
+      "score": 95,
+      "features": [
+        "Drive",
+        "Sharing",
+        "Storage meter"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "138K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Drive",
+        "Shared"
+      ],
+      "emoji": "☁️",
+      "primaryAction": "Upload note",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "vpn-proxy",
+      "name": "VPN & Proxy Browser",
+      "category": "Privacy & Security",
+      "tagline": "Private by default",
+      "summary": "One-click VPN, locations, kill switch.",
+      "score": 98,
+      "features": [
+        "One-click VPN",
+        "Locations",
+        "Kill switch"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "142K",
+      "homeType": "dashboard",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Zurich",
+        "Tokyo",
+        "NYC"
+      ],
+      "emoji": "🛡️",
+      "primaryAction": "Connect VPN",
+      "isNew": true,
+      "toggles": {
+        "vpn": true,
+        "privacy": true
+      }
+    },
+    {
+      "id": "ai-support",
+      "name": "AI Support Browser",
+      "category": "AI & Agents",
+      "tagline": "Support that answers",
+      "summary": "Help centre, AI replies, tickets.",
+      "score": 94,
+      "features": [
+        "Help centre",
+        "AI replies",
+        "Tickets"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "86K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Tickets",
+        "Help centre"
+      ],
+      "emoji": "🎧",
+      "primaryAction": "Open ticket",
+      "isNew": true,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "saas-dashboard",
+      "name": "SaaS Dashboard Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Your business, at a glance",
+      "summary": "Revenue, users, churn, alerts.",
+      "score": 97,
+      "features": [
+        "Revenue",
+        "Users",
+        "Churn",
+        "Alerts"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#00E5FF",
+      "gradient": "linear-gradient(135deg,#00E5FF,#8B5CF6)",
+      "users": "129K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Revenue",
+        "Users"
+      ],
+      "emoji": "📈",
+      "primaryAction": "View metrics",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "crm",
+      "name": "CRM Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Customers, organised",
+      "summary": "Contacts, deals, pipeline, follow-ups.",
+      "score": 95,
+      "features": [
+        "Contacts",
+        "Deals",
+        "Pipeline"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Solar",
+      "layout": "Vertical",
+      "accent": "#FFB020",
+      "gradient": "linear-gradient(135deg,#FFB020,#FF4D8D)",
+      "users": "106K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Contacts",
+        "Deals"
+      ],
+      "emoji": "🤝",
+      "primaryAction": "Add contact",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "hr",
+      "name": "HR Management Browser",
+      "category": "Enterprise & Business",
+      "tagline": "People, first",
+      "summary": "Employees, leave, payroll, hiring.",
+      "score": 93,
+      "features": [
+        "Employees",
+        "Leave",
+        "Payroll"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#34D399",
+      "gradient": "linear-gradient(135deg,#34D399,#00E5FF)",
+      "users": "83K",
+      "homeType": "productivity",
+      "badge": "New",
+      "rating": "4.7",
+      "demoItems": [
+        "Employees",
+        "Leave"
+      ],
+      "emoji": "👥",
+      "primaryAction": "Add employee",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true
+      }
+    },
+    {
+      "id": "project-mgmt",
+      "name": "Project Management Browser",
+      "category": "Productivity & Work",
+      "tagline": "Ship on time",
+      "summary": "Boards, sprints, timelines, tasks.",
+      "score": 97,
+      "features": [
+        "Boards",
+        "Sprints",
+        "Timelines"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Midnight",
+      "layout": "Vertical",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#00E5FF)",
+      "users": "139K",
+      "homeType": "productivity",
+      "badge": "#1 Trending",
+      "rating": "4.9",
+      "demoItems": [
+        "Sprint board",
+        "Timeline"
+      ],
+      "emoji": "✅",
+      "primaryAction": "Create task",
+      "isNew": true,
+      "toggles": {
+        "workspaces": true,
+        "split": true
+      }
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing Automation Browser",
+      "category": "Enterprise & Business",
+      "tagline": "Campaigns that convert",
+      "summary": "Campaigns, audiences, A/B tests.",
+      "score": 96,
+      "features": [
+        "Campaigns",
+        "Audiences",
+        "A/B tests"
+      ],
+      "engine": "Chromium WASM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#FF4D8D",
+      "gradient": "linear-gradient(135deg,#FF4D8D,#8B5CF6)",
+      "users": "111K",
+      "homeType": "dashboard",
+      "badge": "Hot",
+      "rating": "4.8",
+      "demoItems": [
+        "Campaigns",
+        "Audiences"
+      ],
+      "emoji": "📣",
+      "primaryAction": "Launch campaign",
+      "isNew": true,
+      "toggles": {
+        "ai": true
+      }
+    },
+    {
+      "id": "ai-tutor-kids",
+      "name": "AI Tutor Kids Browser",
+      "category": "Kids & Family",
+      "tagline": "Learning that feels like play",
+      "summary": "Lessons, games, parent progress.",
+      "score": 97,
+      "features": [
+        "Lessons",
+        "Games",
+        "Parent progress"
+      ],
+      "engine": "Firefox WASM",
+      "theme": "Forest",
+      "layout": "Vertical",
+      "accent": "#A3E635",
+      "gradient": "linear-gradient(135deg,#A3E635,#00E5FF)",
+      "users": "98K",
+      "homeType": "learning",
+      "badge": "Hot",
+      "rating": "4.9",
+      "demoItems": [
+        "Maths games",
+        "Reading"
+      ],
+      "emoji": "🧒",
+      "primaryAction": "Start lesson",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "privacy": true
+      }
+    },
+    {
+      "id": "super-app",
+      "name": "Super App Browser",
+      "category": "E-Commerce & Shopping",
+      "tagline": "Shop + chat + pay + food in one",
+      "summary": "Shop, chat, pay, food and rides in one shell.",
+      "score": 99,
+      "features": [
+        "Shop + chat",
+        "Pay",
+        "Food + rides"
+      ],
+      "engine": "Custom WASM VM",
+      "theme": "Neon",
+      "layout": "Floating",
+      "accent": "#8B5CF6",
+      "gradient": "linear-gradient(135deg,#8B5CF6,#FF4D8D,#00E5FF)",
+      "users": "171K",
+      "homeType": "dashboard",
+      "badge": "#1 Trending",
+      "rating": "5.0",
+      "demoItems": [
+        "Shop",
+        "Chat",
+        "Pay",
+        "Food"
+      ],
+      "emoji": "🌟",
+      "primaryAction": "Open Super App",
+      "isNew": true,
+      "toggles": {
+        "ai": true,
+        "sidebarApps": true,
+        "split": true,
+        "workspaces": true,
+        "extensions": true
+      }
+    }
+  ],
+  "flagships": [
+    {
+      "id": 1,
+      "name": "Nova AI Browser",
+      "template": "nova"
+    },
+    {
+      "id": 2,
+      "name": "Swarm Agent Browser",
+      "template": "swarm"
+    },
+    {
+      "id": 3,
+      "name": "Apex Trading",
+      "template": "apex"
+    },
+    {
+      "id": 4,
+      "name": "Orbit Web3",
+      "template": "orbit"
+    },
+    {
+      "id": 5,
+      "name": "Crypto Exchange Pro",
+      "template": "crypto-exchange"
+    },
+    {
+      "id": 6,
+      "name": "DeFi Yield",
+      "template": "defi"
+    },
+    {
+      "id": 7,
+      "name": "Cart Smart Shopping",
+      "template": "cart"
+    },
+    {
+      "id": 8,
+      "name": "No-Code Builder",
+      "template": "nocode"
+    },
+    {
+      "id": 9,
+      "name": "MetaVerse 3D",
+      "template": "metaverse"
+    },
+    {
+      "id": 10,
+      "name": "AI Art",
+      "template": "ai-art"
+    },
+    {
+      "id": 11,
+      "name": "Forge Dev",
+      "template": "forge"
+    },
+    {
+      "id": 12,
+      "name": "Cloud IDE",
+      "template": "cloudide"
+    },
+    {
+      "id": 13,
+      "name": "Design Studio",
+      "template": "design"
+    },
+    {
+      "id": 14,
+      "name": "Video Editor Pro",
+      "template": "video-editor"
+    },
+    {
+      "id": 15,
+      "name": "Live Commerce",
+      "template": "live-commerce"
+    },
+    {
+      "id": 16,
+      "name": "Pulse Gaming",
+      "template": "pulse"
+    },
+    {
+      "id": 17,
+      "name": "Stream Video",
+      "template": "stream"
+    },
+    {
+      "id": 18,
+      "name": "Wave Music",
+      "template": "wave"
+    },
+    {
+      "id": 19,
+      "name": "Social Connect",
+      "template": "social"
+    },
+    {
+      "id": 20,
+      "name": "WorkHub Enterprise",
+      "template": "workhub"
+    },
+    {
+      "id": 21,
+      "name": "Scholar Research",
+      "template": "scholar"
+    },
+    {
+      "id": 22,
+      "name": "Edu Learn",
+      "template": "edu"
+    },
+    {
+      "id": 23,
+      "name": "Vault Privacy",
+      "template": "vault"
+    },
+    {
+      "id": 24,
+      "name": "Atlas OS",
+      "template": "atlas"
+    },
+    {
+      "id": 25,
+      "name": "Neon Creator",
+      "template": "neon"
+    },
+    {
+      "id": 26,
+      "name": "BankSecure Finance",
+      "template": "bank"
+    },
+    {
+      "id": 27,
+      "name": "InvestLong",
+      "template": "invest"
+    },
+    {
+      "id": 28,
+      "name": "NFT Marketplace",
+      "template": "nft"
+    },
+    {
+      "id": 29,
+      "name": "CareerHub Jobs",
+      "template": "career"
+    },
+    {
+      "id": 30,
+      "name": "EstatePro Real Estate",
+      "template": "estate"
+    },
+    {
+      "id": 31,
+      "name": "Wander Travel",
+      "template": "wander"
+    },
+    {
+      "id": 32,
+      "name": "FitLife Health",
+      "template": "fitlife"
+    },
+    {
+      "id": 33,
+      "name": "Chef Recipe",
+      "template": "chef"
+    },
+    {
+      "id": 34,
+      "name": "MediCare Health",
+      "template": "medicare"
+    },
+    {
+      "id": 35,
+      "name": "AI Writer",
+      "template": "ai-writer"
+    },
+    {
+      "id": 36,
+      "name": "Prompt Marketplace",
+      "template": "prompt-market"
+    },
+    {
+      "id": 37,
+      "name": "SaaS Dashboard",
+      "template": "saas-dashboard"
+    },
+    {
+      "id": 38,
+      "name": "CRM",
+      "template": "crm"
+    },
+    {
+      "id": 39,
+      "name": "Project Management",
+      "template": "project-mgmt"
+    },
+    {
+      "id": 40,
+      "name": "Marketing Automation",
+      "template": "marketing"
+    },
+    {
+      "id": 41,
+      "name": "Podcast Studio",
+      "template": "podcast"
+    },
+    {
+      "id": 42,
+      "name": "BookVerse Reader",
+      "template": "bookverse"
+    },
+    {
+      "id": 43,
+      "name": "Sports Live",
+      "template": "sports"
+    },
+    {
+      "id": 44,
+      "name": "KidSafe",
+      "template": "kidsafe"
+    },
+    {
+      "id": 45,
+      "name": "Fashion Style",
+      "template": "fashion"
+    },
+    {
+      "id": 46,
+      "name": "Language Learn",
+      "template": "language"
+    },
+    {
+      "id": 47,
+      "name": "Super App",
+      "template": "super-app"
+    },
+    {
+      "id": 48,
+      "name": "AI Meeting Notes",
+      "template": "ai-meeting"
+    },
+    {
+      "id": 49,
+      "name": "Cloud Storage",
+      "template": "cloud-storage"
+    },
+    {
+      "id": 50,
+      "name": "Cybersecurity",
+      "template": "cybersecurity"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "vertical-tabs",
+      "name": "Vertical Tabs",
+      "category": "Layout",
+      "description": "Tab strip moves to a vertical rail; persisted per workspace.",
+      "runtime": "wasm",
+      "version": "1.2.0"
+    },
+    {
+      "id": "command-palette",
+      "name": "Command Palette",
+      "category": "Navigation",
+      "description": "Keyboard-first jump to any view or project (Ctrl or Cmd plus K).",
+      "runtime": "js",
+      "version": "2.0.1"
+    },
+    {
+      "id": "split-view",
+      "name": "Split View",
+      "category": "Layout",
+      "description": "Two panes side by side, each with its own saved URL.",
+      "runtime": "wasm",
+      "version": "1.0.4"
+    },
+    {
+      "id": "workspaces",
+      "name": "Workspaces",
+      "category": "Sessions",
+      "description": "Named sets of tabs, notes and bookmarks saved as one unit.",
+      "runtime": "js",
+      "version": "1.4.0"
+    },
+    {
+      "id": "ad-block",
+      "name": "Ad Blocker",
+      "category": "Privacy",
+      "description": "Filter list configuration only; no network interception in this build.",
+      "runtime": "wasm",
+      "version": "3.1.0"
+    },
+    {
+      "id": "privacy-shield",
+      "name": "Privacy Shield",
+      "category": "Privacy",
+      "description": "Per-site cookie, referrer and storage policy presets.",
+      "runtime": "wasm",
+      "version": "2.2.0"
+    },
+    {
+      "id": "session-snapshots",
+      "name": "Session Snapshots",
+      "category": "Sessions",
+      "description": "Point-in-time capture of open tabs, restored from SQLite.",
+      "runtime": "js",
+      "version": "1.0.0"
+    },
+    {
+      "id": "tab-groups",
+      "name": "Tab Groups",
+      "category": "Sessions",
+      "description": "Colour-coded groups with collapse state.",
+      "runtime": "js",
+      "version": "1.1.3"
+    },
+    {
+      "id": "reader-mode",
+      "name": "Reader Mode",
+      "category": "Content",
+      "description": "Strips chrome from article pages, keeps typography settings.",
+      "runtime": "wasm",
+      "version": "1.6.2"
+    },
+    {
+      "id": "devtools-overlay",
+      "name": "DevTools Overlay",
+      "category": "Developer",
+      "description": "In-page inspector overlay for WASM module output.",
+      "runtime": "wasm",
+      "version": "0.9.1"
+    },
+    {
+      "id": "download-manager",
+      "name": "Download Manager",
+      "category": "Utility",
+      "description": "Queue view with pause and resume configuration.",
+      "runtime": "js",
+      "version": "1.3.0"
+    },
+    {
+      "id": "password-vault",
+      "name": "Password Vault",
+      "category": "Security",
+      "description": "Placeholder: interface and storage policy only, no crypto shipped.",
+      "runtime": "wasm",
+      "version": "0.4.0"
+    },
+    {
+      "id": "concept-s1",
+      "name": "TabGenius AI",
+      "category": "AI Agents",
+      "description": "Summarizes any page and answers from open tabs.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s2",
+      "name": "Midnight Bloom",
+      "category": "Themes",
+      "description": "Deep-space theme with cyan glows.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s3",
+      "name": "Chromium WASM 128",
+      "category": "Engines",
+      "description": "Chromium pipeline compiled to WASM.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s4",
+      "name": "Focus Writer",
+      "category": "Extensions",
+      "description": "Distraction-free writing overlay.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s5",
+      "name": "Code Runner",
+      "category": "AI Agents",
+      "description": "Runs snippets in a sandboxed WASM VM.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s6",
+      "name": "Solar Dusk",
+      "category": "Themes",
+      "description": "Warm amber theme for late-night builds.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s7",
+      "name": "Firefox WASM",
+      "category": "Engines",
+      "description": "Gecko with WASM sandboxing.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s8",
+      "name": "Clip Studio",
+      "category": "Extensions",
+      "description": "Record a tab, trim, export clips.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s9",
+      "name": "Research Copilot",
+      "category": "AI Agents",
+      "description": "Citations, notes and sources together.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s10",
+      "name": "Forest Calm",
+      "category": "Themes",
+      "description": "Green low-glare theme.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s11",
+      "name": "WebKit WASM",
+      "category": "Engines",
+      "description": "Lightweight WebKit core.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s12",
+      "name": "Vault Guard",
+      "category": "Extensions",
+      "description": "Blocks trackers, spoofs fingerprinting.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s13",
+      "name": "Prompt Pack Pro",
+      "category": "AI Agents",
+      "description": "1,000 curated prompts for writing and code.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s14",
+      "name": "Neon Nights",
+      "category": "Themes",
+      "description": "Violet + cyan glow theme.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s15",
+      "name": "AI Meeting Scribe",
+      "category": "AI Agents",
+      "description": "Auto notes and action items.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s16",
+      "name": "Voice Commander",
+      "category": "AI Agents",
+      "description": "Hands-free browsing by voice.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s17",
+      "name": "Crypto Vault",
+      "category": "Extensions",
+      "description": "Simulated wallet guard and approvals.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s18",
+      "name": "Chart Pro",
+      "category": "Extensions",
+      "description": "Candles, indicators and alerts.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s19",
+      "name": "Shop Compare",
+      "category": "Extensions",
+      "description": "Price history and coupon finder.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s20",
+      "name": "Reader Dark",
+      "category": "Themes",
+      "description": "True-black reading theme.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s21",
+      "name": "Focus Timer Pro",
+      "category": "Extensions",
+      "description": "Pomodoro, tasks and streaks.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s22",
+      "name": "Language Coach",
+      "category": "AI Agents",
+      "description": "Speaking practice with instant scoring.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s23",
+      "name": "Design Tokens",
+      "category": "Themes",
+      "description": "Export colour + type tokens.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s24",
+      "name": "DevTools WASM",
+      "category": "Engines",
+      "description": "Inspect WASM modules in the tab.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s25",
+      "name": "Privacy Shield+",
+      "category": "Extensions",
+      "description": "Fingerprint + tracker hardening.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s26",
+      "name": "Music Visualizer",
+      "category": "Extensions",
+      "description": "Live visuals for any playlist.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s27",
+      "name": "Travel Planner AI",
+      "category": "AI Agents",
+      "description": "Itineraries from one prompt.",
+      "runtime": "Design concept",
+      "version": ""
+    },
+    {
+      "id": "concept-s28",
+      "name": "Finance Tracker",
+      "category": "Extensions",
+      "description": "Budgets, bills and net worth.",
+      "runtime": "Design concept",
+      "version": ""
+    }
+  ],
+  "models": [
+    {
+      "id": "llama-3.2-1b",
+      "name": "Llama 3.2 1B",
+      "family": "Meta",
+      "params": "1B",
+      "quant": "q4f16",
+      "backend": "WebGPU",
+      "note": "Small general chat model; fits a laptop GPU."
+    },
+    {
+      "id": "qwen2.5-1.5b",
+      "name": "Qwen2.5 1.5B",
+      "family": "Alibaba",
+      "params": "1.5B",
+      "quant": "q4f16",
+      "backend": "WebGPU",
+      "note": "Multilingual chat, strong at short code snippets."
+    },
+    {
+      "id": "phi-3.5-mini",
+      "name": "Phi-3.5 Mini",
+      "family": "Microsoft",
+      "params": "3.8B",
+      "quant": "q4f16",
+      "backend": "WebGPU",
+      "note": "Reasoning-heavy; needs a larger GPU budget."
+    },
+    {
+      "id": "gemma-2-2b",
+      "name": "Gemma 2 2B",
+      "family": "Google",
+      "params": "2B",
+      "quant": "q4f16",
+      "backend": "WebGPU",
+      "note": "Instruction-tuned, compact context window."
+    },
+    {
+      "id": "tinyllama-1.1b",
+      "name": "TinyLlama 1.1B",
+      "family": "TinyLlama",
+      "params": "1.1B",
+      "quant": "q4f16",
+      "backend": "WebGPU",
+      "note": "Fastest to load; useful for UI testing."
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset-review",
+      "name": "Code review",
+      "body": "You are a precise reviewer. List defects, then the smallest fix for each.\n\n{{input}}"
+    },
+    {
+      "id": "preset-summary",
+      "name": "Summarise notes",
+      "body": "Summarise the following notes in five bullets, keeping every number.\n\n{{input}}"
+    },
+    {
+      "id": "preset-spec",
+      "name": "Template spec",
+      "body": "Write a one-paragraph browser specification for {{template}} in the {{category}} category.\n\n{{input}}"
+    },
+    {
+      "id": "preset-tests",
+      "name": "Test plan",
+      "body": "Write the test cases that would have caught the bug described below.\n\n{{input}}"
+    }
+  ],
   "sources": [
     {
       "id": "wasmedge",
@@ -1305,5 +4379,398 @@
       ],
       "buildFile": "Cargo.toml"
     }
-  ]
+  ],
+  "modules": [
+    {
+      "id": "add",
+      "name": "i32 addition",
+      "description": "Adds two signed 32-bit integers in WebAssembly.",
+      "export": "add",
+      "bytes": [
+        0,
+        97,
+        115,
+        109,
+        1,
+        0,
+        0,
+        0,
+        1,
+        7,
+        1,
+        96,
+        2,
+        127,
+        127,
+        1,
+        127,
+        3,
+        2,
+        1,
+        0,
+        7,
+        7,
+        1,
+        3,
+        97,
+        100,
+        100,
+        0,
+        0,
+        10,
+        9,
+        1,
+        7,
+        0,
+        32,
+        0,
+        32,
+        1,
+        106,
+        11
+      ]
+    },
+    {
+      "id": "multiply",
+      "name": "i32 multiplication",
+      "description": "Multiplies two signed 32-bit integers in WebAssembly.",
+      "export": "multiply",
+      "bytes": [
+        0,
+        97,
+        115,
+        109,
+        1,
+        0,
+        0,
+        0,
+        1,
+        7,
+        1,
+        96,
+        2,
+        127,
+        127,
+        1,
+        127,
+        3,
+        2,
+        1,
+        0,
+        7,
+        12,
+        1,
+        8,
+        109,
+        117,
+        108,
+        116,
+        105,
+        112,
+        108,
+        121,
+        0,
+        0,
+        10,
+        9,
+        1,
+        7,
+        0,
+        32,
+        0,
+        32,
+        1,
+        108,
+        11
+      ]
+    },
+    {
+      "id": "img",
+      "name": "Image Filter",
+      "description": "WASM convolution + SIMD blur, sharpen and duotone."
+    },
+    {
+      "id": "crypto",
+      "name": "Crypto Hash",
+      "description": "SHA-256 and BLAKE3 compiled to WASM."
+    },
+    {
+      "id": "physics",
+      "name": "Physics Engine",
+      "description": "2D rigid-body solver for games."
+    },
+    {
+      "id": "md",
+      "name": "Markdown Parser",
+      "description": "CommonMark to DOM, streamed as you type."
+    },
+    {
+      "id": "audio",
+      "name": "Audio Synth",
+      "description": "WebAudio + WASM oscillators and sequencer."
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite WASM",
+      "description": "Full SQL in the browser with OPFS."
+    }
+  ],
+  "resources": [
+    {
+      "title": "GitHub",
+      "url": "https://github.com/webassembly",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "WebAssembly MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "WebAssembly Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/WebAssembly",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "WebAssembly Specification",
+      "url": "https://webassembly.github.io/spec/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "WebAssembly Explorer",
+      "url": "https://mbebenita.github.io/WasmExplorer/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Assembleash - WebAssembly and Typescript-like languages playground",
+      "url": "https://github.com/MaxGraey/Assembleash",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Wat2Wasm",
+      "url": "https://cdn.rawgit.com/WebAssembly/wabt/fb986fbd/demo/wat2wasm/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Wasm2Wat",
+      "url": "https://cdn.rawgit.com/WebAssembly/wabt/fb986fbd/demo/wasm2wat/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Wasmbyexample - Hands-On Introduction Examples and Tutorials for Webassembly",
+      "url": "https://wasmbyexample.dev/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Introduction to WebAssembly Text (2021)",
+      "url": "https://awesome.red-badger.com/chriswhealy/introduction-to-web-assembly-text",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Hands-On Webassembly: Try the Basics (2020)",
+      "url": "https://evilmartians.com/chronicles/hands-on-webassembly-try-the-basics",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Using WebAssembly modules in C# (2020)",
+      "url": "https://platform.uno/blog/using-webassembly-modules-in-c/",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "First steps with WebAssembly in Rust (2020)",
+      "url": "https://aralroca.com/blog/first-steps-webassembly-rust",
+      "section": "Learn and experiment"
+    },
+    {
+      "title": "Binaryen - Binaryen is a compiler and toolchain infrastructure library for WebAssembly, written in C++",
+      "url": "https://github.com/WebAssembly/binaryen",
+      "section": "Build and compile"
+    },
+    {
+      "title": "Rust - A safe, concurrent, practical language",
+      "url": "https://blog.rust-lang.org/2016/12/22/Rust-1.14.html",
+      "section": "Build and compile"
+    },
+    {
+      "title": "ilwasm - CIL to WebAssembly compiler",
+      "url": "https://github.com/kg/ilwasm",
+      "section": "Build and compile"
+    },
+    {
+      "title": "WebAssembly for the GNU Toolchain",
+      "url": "https://sourceware.org/ml/binutils/2017-03/msg00044.html",
+      "section": "Build and compile"
+    },
+    {
+      "title": "faust2 - Functional programming language for signal processing and sound synthesis",
+      "url": "https://faust.grame.fr/community/news/index.html#faust-webassembly-backend",
+      "section": "Build and compile"
+    },
+    {
+      "title": "Asterius - A Haskell to WebAssembly compiler",
+      "url": "https://github.com/tweag/asterius",
+      "section": "Build and compile"
+    },
+    {
+      "title": "TinyGo - Go for embedded devices and WebAssembly.  Creates very small .wasm files.",
+      "url": "https://github.com/aykevl/tinygo",
+      "section": "Build and compile"
+    },
+    {
+      "title": "Bytecoder - A Rich Domain Model for Java Bytecode and Framework to interpret and transpile it to other languages such as JavaScript, OpenCL or WebAssembly",
+      "url": "https://github.com/mirkosertic/Bytecoder",
+      "section": "Build and compile"
+    },
+    {
+      "title": "AssemblyScript - Definitely not a TypeScript to WebAssembly compiler",
+      "url": "https://github.com/AssemblyScript/assemblyscript",
+      "section": "Build and compile"
+    },
+    {
+      "title": "funge.js - A Befunge JIT",
+      "url": "https://github.com/serprex/befunge",
+      "section": "Build and compile"
+    },
+    {
+      "title": "WAForth - Bootstrapping Dynamic Forth Interpreter/Compiler for & in WebAssembly",
+      "url": "https://github.com/remko/waforth",
+      "section": "Build and compile"
+    },
+    {
+      "title": "Go - Go programming language WebAssembly support",
+      "url": "https://github.com/golang/go/wiki/WebAssembly",
+      "section": "Build and compile"
+    },
+    {
+      "title": "Compiling Go to WebAssembly",
+      "url": "https://www.sitepen.com/blog/compiling-go-to-webassembly/",
+      "section": "Build and compile"
+    },
+    {
+      "title": "WASI - The WebAssembly System Interface",
+      "url": "https://wasi.dev/",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "wasm3 - The fastest WebAssembly interpreter (x86, x64, ARM, MIPS, Xtensa)",
+      "url": "https://github.com/wasm3/wasm3",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "fizzy - Fast, deterministic, and pedantic WebAssembly interpreter written in clean C++17",
+      "url": "https://github.com/wasmx/fizzy",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "wamr - WebAssembly Micro Runtime (WAMR) is an AOT/JIT/interpreter focusing on small footprint",
+      "url": "https://github.com/bytecodealliance/wasm-micro-runtime",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "wac - WebAssembly in C (x86)",
+      "url": "https://github.com/kanaka/wac",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "Asmble - WebAssembly on the JVM",
+      "url": "https://github.com/cretz/asmble",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "wasmachine - WebAssembly in a FPGA",
+      "url": "https://github.com/piranna/wasmachine",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "Olin - WebAssembly on the server",
+      "url": "https://github.com/Xe/olin",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "Wasmer - Standalone JIT WebAssembly Runtime",
+      "url": "https://github.com/wasmerio/wasmer",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "warpy - WebAssembly in RPython",
+      "url": "https://github.com/kanaka/warpy",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "pywebassembly - WebAssembly interpreter written in pure Python",
+      "url": "https://github.com/poemm/pywebassembly",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "py-wasm - WebAssembly interpreter written in pure Python",
+      "url": "https://github.com/ethereum/py-wasm",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "pywasm - WebAssembly interpreter written in pure Python.",
+      "url": "https://github.com/mohanson/pywasm",
+      "section": "Run and integrate"
+    },
+    {
+      "title": "vim-wasm - WebAssembly filetype support for Vim",
+      "url": "https://github.com/rhysd/vim-wasm",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "vscode wast - WebAssembly(S-expression) support",
+      "url": "https://marketplace.visualstudio.com/items?itemName=ukyo.wast",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "Atom language-wast",
+      "url": "https://atom.io/packages/language-wast",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "vscode-wasm - WebAssembly toolkit for vscode",
+      "url": "https://marketplace.visualstudio.com/items?itemName=dtsvet.vscode-wasm",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "WABT - A suite of tools that help working with WASM binary files",
+      "url": "https://github.com/WebAssembly/wabt",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "webassembly-binary-toolkit - The WABT tools installable as an npm package",
+      "url": "https://github.com/mafintosh/webassembly-binary-toolkit",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "Owi - A WebAssembly toolkit and cross-language bug-finder",
+      "url": "https://github.com/OCamlPro/owi",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "The Windows 10 calculator running in WebAssembly",
+      "url": "https://platform.uno/a-piece-of-windows-10-is-now-running-on-webassembly-natively-on-ios-and-android/",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "webassembly-examples",
+      "url": "https://github.com/mdn/webassembly-examples",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "Factorial in WebAssembly",
+      "url": "https://www.hellorust.com/demos/factorial/index.html",
+      "section": "Tools and examples"
+    },
+    {
+      "title": "WebAssembly vs. JavaScript Animation Demo",
+      "url": "https://github.com/sessamekesh/wasm-3d-animation-demo",
+      "section": "Tools and examples"
+    }
+  ],
+  "resourceSource": {
+    "name": "mbasso/awesome-wasm",
+    "url": "https://github.com/mbasso/awesome-wasm",
+    "commit": "37896e5a443e9a2358f0b53d55c79b977c765326",
+    "license": "CC0-1.0"
+  }
 }

@@ -567,3 +567,15 @@ dialog::backdrop { background: #04070ccc; backdrop-filter: blur(3px); }
 .source-panel .card { min-width: 0; overflow-wrap: anywhere; }
 .source-picker { margin: 12px 0; }
 .source-picker summary { cursor: pointer; }
+
+.wrap-content { overflow-wrap: anywhere; }
+.sample-chart { list-style: none; margin: 0; padding: 0; }
+.sample-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(2rem, 5rem) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+.sample-chart meter { width: 100%; }
+.concept-preview { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin: 8px 0; }
