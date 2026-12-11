@@ -71,6 +71,10 @@
       {
         "path": "local-inference.mjs",
         "role": "Opt-in loopback Ollama transport"
+      },
+      {
+        "path": "zai-inference.mjs",
+        "role": "Primary real LLM backend: z-ai SDK CLI bridge to hosted GLM"
       }
     ],
     "gitSubmodules": [
@@ -1319,7 +1323,8 @@
       "analytics",
       "agent jobs",
       "Bundled WASM workload lifecycle",
-      "Optional loopback Ollama inference"
+      "Optional loopback Ollama inference",
+      "z-ai SDK chat inference (hosted GLM)"
     ],
     "simulated": [
       "Planning-only workload lifecycle",
@@ -1385,7 +1390,7 @@
   "acceptance": [
     {
       "check": "npm run check",
-      "expect": "syntax ok, 13 tests pass"
+      "expect": "syntax ok, 15 tests pass"
     },
     {
       "check": "POST /api/projects with Host: evil.example",
@@ -1450,6 +1455,10 @@
     {
       "check": "Point Browasm to a loopback Ollama-compatible endpoint",
       "expect": "Persist successful inference with provenance, report failure without committing the turn"
+    },
+    {
+      "check": "POST /api/chats/:id/messages with BROWASM_ZAI=1",
+      "expect": "Reply from the hosted z-ai GLM model, mode 'zai', no stub disclaimer; /api/health reports provider 'zai'"
     }
   ],
   "nonGoals": [

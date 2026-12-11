@@ -60,30 +60,49 @@ To build an upstream runtime or application, follow its own README and toolchain
 | Component installation | Recorded only | Browasm stores a component selection for project exports. The app executes no component code. |
 | Agent jobs, full-stack diagnostics, and analytics | Real | Jobs execute fixed Browasm checks. The lab exposes bounded read-only local data. Charts use live SQL results. |
 | Releases and team roster | Real local records | Releases retain export checksums and sizes. Team entries retain email and role records. Hosting, deployment, invitations, and access management are absent. |
-| Configured local chat | Real | With an installed Ollama model, Browasm sends the turn to the loopback service and persists the reply and model provenance. |
-| Default chat replies | Stub | When no model is configured, Browasm returns deterministic text labeled as a stub. |
+| Configured chat inference | Real | When the z-ai SDK CLI is available (primary), Browasm sends each turn to the hosted GLM model and persists the reply with model provenance. As a secondary option, a local Ollama model serves the same route on loopback. The active backend is disclosed at `/api/health`. |
+| Default chat replies | Stub | When no backend is configured, Browasm returns deterministic text labeled as a stub. |
 | Browser engine, native installers, general process or container execution, and cluster management | Absent | Browasm provides configurations, samples, and manifests. Full engine builds and deployment use external tools. |
 | WebLLM inference, hosted multi-user accounts, VPN, wallets, and payments | Absent | Outside the current app's scope. |
 
 Receipt verification identifies the first broken link in the local hash chain. Project checksums and receipts detect changes. They carry no signature, external timestamp, or third-party attestation.
 
-## Optional local model inference
+## LLM inference backends
 
-Start a local Ollama service with cloud features disabled, then install a local model. Use the exact name
-from `ollama list` when starting Browasm.
+The chat route (`POST /api/chats/:id/messages`) resolves one backend at startup, in this order of
+precedence. Whichever resolves first is active; the others are ignored. The active backend is disclosed
+at `GET /api/health` (`inference.provider`) and stored on every assistant reply (`messages.provider`).
 
-```bash
-# Terminal 1
-OLLAMA_NO_CLOUD=1 ollama serve
+1. **z-ai SDK (primary, real hosted model).** When the `z-ai` CLI is on `PATH` and `BROWASM_ZAI=1`
+   (or `BROWASM_ZAI_MODEL` is set), the server shells out to `z-ai chat` for each turn. This is a real
+   language model — currently a hosted GLM model. No weights ship with the app.
 
-# Terminal 2, after installing the model you want to use
-BROWASM_OLLAMA_MODEL='<installed-model>' npm start
-```
+   ```bash
+   BROWASM_ZAI=1 npm start
+   # Optional overrides:
+   BROWASM_ZAI_MODEL=glm-4-plus BROWASM_ZAI_SYSTEM="You are a concise assistant." npm start
+   ```
 
-The Browasm server connects to `127.0.0.1:11434` by default. Set `BROWASM_OLLAMA_PORT` if your local
-service uses another port. The browser never sends the request directly to Ollama. A provider failure
-returns an error without writing a partial conversation turn or falling back to a stub. Browsers still
-show the provider for each stored reply. See [Ollama's local-only setup](https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features).
+2. **Local Ollama.** Used only when the z-ai backend is not configured. Start a local Ollama service with
+   cloud features disabled, install a model, and name it when starting Browasm.
+
+   ```bash
+   # Terminal 1
+   OLLAMA_NO_CLOUD=1 ollama serve
+   # Terminal 2, after installing the model you want to use
+   BROWASM_OLLAMA_MODEL='<installed-model>' npm start
+   ```
+
+   The Browasm server connects to `127.0.0.1:11434` by default. Set `BROWASM_OLLAMA_PORT` if your local
+   service uses another port. The browser never sends the request directly to Ollama. See [Ollama's
+   local-only setup](https://docs.ollama.com/faq#how-do-i-disable-ollama-cloud-features).
+
+3. **None (labelled stub).** With no backend configured, the chat route returns a deterministic local
+   reply that explicitly says it is not model output. The conversation and model choice are still
+   persisted in SQLite, so the transcript is real; only the generation is simulated.
+
+A provider failure returns an error without writing a partial conversation turn or falling back to a
+stub — the receipt path is atomic, so a failed inference never leaves a dangling user message.
 
 ## Configuration and data
 
@@ -96,6 +115,12 @@ show the provider for each stored reply. See [Ollama's local-only setup](https:/
 | `BROWASM_DB` | `browasm.db` beside the server | SQLite file to open. |
 | `BROWASM_ORIGINS` | Loopback origins for the active port | Comma-separated allowlist for request hosts and write origins. |
 | `BROWASM_API_TOKEN` | Unset | When set, every `/api/*` request requires `Authorization: Bearer <token>`. Use an API client in this mode because the browser UI has no token entry. |
+| `BROWASM_ZAI` | Unset | `1` enables the z-ai SDK backend (requires the `z-ai` CLI). `0` forces it off even if the CLI is present. |
+| `BROWASM_ZAI_MODEL` | `glm-4-plus` (CLI default) | Override the hosted model name. Setting this also enables the backend. |
+| `BROWASM_ZAI_SYSTEM` | Unset | Base system instruction prepended to every turn. |
+| `BROWASM_ZAI_TIMEOUT_MS` | `60000` | Per-turn timeout, capped at 120000. |
+| `BROWASM_OLLAMA_MODEL` | Unset | Enables the local Ollama backend (used only when z-ai is off). |
+| `BROWASM_OLLAMA_PORT` | `11434` | Port for the local Ollama service. |
 
 For an isolated local workspace, run `PORT=4180 BROWASM_DB=./demo.db npm start`. Browasm uses SQLite foreign keys to cascade project and chat deletions. Existing v0.2 and v0.3 databases are migrated in one transaction at startup, preserving project data and conversation message order. New exports use the `browasm/project-v3` format.
 
@@ -162,7 +187,7 @@ See the [machine-readable spec](spec/browasm-spec.json) for the individual route
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts Browasm in watch mode. |
-| `npm test` | Runs the thirteen smoke tests in [smoke.test.mjs](smoke.test.mjs). |
+| `npm test` | Runs the fifteen smoke tests in [smoke.test.mjs](smoke.test.mjs). |
 | `npm run check` | Checks syntax and spec consistency, then runs the smoke tests. |
 | `npm run check:sources` | Checks submodule revisions, tracked checkout status, entry points, licenses, and the three WASM examples. |
 | `node start.mjs --write-spec` | Regenerates the spec after route, schema, view, token, or catalog changes. |
@@ -192,6 +217,52 @@ The [CI workflow](.github/workflows/ci.yml) runs app checks on Node 22 and 24 an
 | S17 | Late responses could affect another screen or project | Asynchronous view updates check the active navigation or project |
 | S18 | A write and its receipt could diverge if committed separately | The dispatcher parses the body first, then commits the synchronous handler and receipt in one transaction. A trigger test proves rollback. |
 | S19 | Placeholder images could look ready to deploy | Generated YAML adds an explicit placeholder comment for WASM and generic containers. |
+| A1 | The chat route had no real LLM backend wired to an SDK | The z-ai SDK CLI bridge (`zai-inference.mjs`) is the primary backend, with Ollama and a labelled stub as fallbacks; a live test proves it. |
+
+## Deploy
+
+Browasm is one process with no npm dependencies, so it deploys anywhere Node 22.13+ runs. The SQLite
+file is the only state; persist it on a volume to survive restarts.
+
+### Node (direct)
+
+```bash
+NODE_ENV=production HOST=0.0.0.0 PORT=4173 \
+BROWASM_DB=/data/browasm.db \
+BROWASM_ORIGINS=https://your-host \
+BROWASM_ZAI=1 \
+node start.mjs
+```
+
+Set `BROWASM_ORIGINS` to the public origin callers will use. On a shared host, set `BROWASM_API_TOKEN`
+to a long random secret and call the API with `Authorization: Bearer <token>`.
+
+### Docker
+
+A [Dockerfile](Dockerfile) is included. The image is `node:22-slim`, the database lives on a `/data`
+volume, and a healthcheck hits `/api/health`.
+
+```bash
+docker build -t browasm .
+docker run -d -p 4173:4173 \
+  -e BROWASM_ORIGINS=https://your-host \
+  -v browasm-data:/data \
+  --name browasm browasm
+```
+
+To enable the hosted z-ai backend inside the container, install the `z-ai` CLI in the image (the
+Dockerfile documents the exact lines) and pass `-e BROWASM_ZAI=1`. Without it, the container falls back
+to the labelled stub — the app still runs and persists everything except real model replies.
+
+### Considerations
+
+- **No external assets**: the frontend ships as static ES modules; nothing is fetched from a CDN.
+- **No build step**: no bundler, no transpilation. The image copies the source as-is.
+- **Single instance**: SQLite is file-local. For more than one process, front it with a load balancer
+  pinned to one writer, or move `BROWASM_DB` to a network filesystem with a single writer.
+- **The vendored WASM runtimes are git submodules** (see `vendor/` and `.gitmodules`). They are not
+  required to run the server; clone with `--recurse-submodules` only if you want the bundled-workload
+  examples and the `npm run check:sources` verification.
 
 ## License
 

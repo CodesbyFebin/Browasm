@@ -1,0 +1,18 @@
+# Keep the image lean and deterministic.
+browasm.db
+browasm.db-shm
+browasm.db-wal
+*.db
+*.db-shm
+*.db-wal
+node_modules
+npm-debug.log*
+.DS_Store
+.git
+.github
+spec
+*.log
+# The vendored WASM runtimes are git submodules; copy them explicitly if you
+# want the bundled-workload examples inside the container.
+vendor
+scripts

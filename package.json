@@ -10,7 +10,7 @@
     "dev": "node --watch start.mjs",
     "test": "node --test smoke.test.mjs",
     "check:sources": "node start.mjs --check-sources",
-    "check": "node --check start.mjs && node --check server.mjs && node --check local-inference.mjs && node --check public/app.js && node --check public/core.js && node --check public/views-factory.js && node --check public/views-runtime.js && node --check public/views-ai.js && node --check public/views-workspace.js && node start.mjs --check-spec && npm test"
+    "check": "node --check start.mjs && node --check server.mjs && node --check local-inference.mjs && node --check zai-inference.mjs && node --check public/app.js && node --check public/core.js && node --check public/views-factory.js && node --check public/views-runtime.js && node --check public/views-ai.js && node --check public/views-workspace.js && node start.mjs --check-spec && npm test"
   },
   "engines": {
     "node": ">=22.13.0"

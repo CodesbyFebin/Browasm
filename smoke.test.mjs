@@ -15,7 +15,9 @@ import { DatabaseSync } from 'node:sqlite';
 /** Boot a server on port 0 and read the real port from its startup line. */
 async function boot(env = {}) {
   const child = spawn(process.execPath, ['start.mjs'], {
-    env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BROWASM_DB: ':memory:', ...env },
+    // z-ai stays off by default so the stub path is hermetic; a test that
+    // wants the hosted backend passes BROWASM_ZAI=1 in env to opt in.
+    env: { ...process.env, PORT: '0', HOST: '127.0.0.1', BROWASM_DB: ':memory:', BROWASM_ZAI: '0', ...env },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let stdout = '';
@@ -559,7 +561,7 @@ test('configured inference uses the loopback model and records replies only on s
     srv = await boot({ BROWASM_OLLAMA_MODEL:'test-model', BROWASM_OLLAMA_PORT:String(model.address().port) });
     const req = (path, options) => fetch(srv.base + '/api/' + path, options);
     const get = path => req(path).then(response => response.json());
-    assert.deepEqual((await get('health')).inference, { mode:'ollama', model:'test-model' });
+    assert.deepEqual((await get('health')).inference, { provider:'ollama', mode:'ollama', model:'test-model' });
     const chat = await req('chats', json('POST', { title:'Live chat' })).then(response => response.json());
     const path = `chats/${chat.id}/messages`;
     const pending = req(path, json('POST', { content:'First prompt' }));
@@ -587,6 +589,31 @@ test('configured inference uses the loopback model and records replies only on s
     release();
     if (srv) await srv.stop();
     await new Promise(resolve => model.close(resolve));
+  }
+});
+
+test('the z-ai SDK backend serves real replies when enabled and the CLI is present', { concurrency: false }, async t => {
+  // Skip hermetically when the z-ai CLI is not installed (e.g. stock CI runners).
+  let zaiBin;
+  try { zaiBin = spawnSync(process.platform === 'win32' ? 'where' : 'which', ['z-ai'], { encoding: 'utf8' }).stdout.trim().split(/\r?\n/)[0]; }
+  catch { zaiBin = ''; }
+  if (!zaiBin) { t.skip('z-ai CLI not installed — skipping live backend test'); return; }
+
+  const srv = await boot({ BROWASM_ZAI: '1', BROWASM_ZAI_TIMEOUT_MS: '60000' });
+  try {
+    const health = await fetch(srv.base + '/api/health').then(r => r.json());
+    assert.equal(health.inference.provider, 'zai');
+    assert.equal(health.inference.mode, 'zai');
+    const chat = await fetch(srv.base + '/api/chats', json('POST', { title: 'Live z-ai', model: 'qwen2.5-1.5b' })).then(r => r.json());
+    const turn = await fetch(srv.base + `/api/chats/${chat.id}/messages`, json('POST', { content: 'Reply with exactly: ZAI_LIVE' }));
+    assert.equal(turn.status, 201, 'a real backend should return 201, not 502');
+    const body = await turn.json();
+    assert.equal(body.mode, 'zai');
+    assert.equal(body.messages[1].provider, 'zai');
+    assert.ok(body.messages[1].content.trim().length > 0, 'the reply must be a real, non-empty string');
+    assert.doesNotMatch(body.messages[1].content, /stub responder/i, 'a real backend must not emit the stub disclaimer');
+  } finally {
+    await srv.stop();
   }
 });
 
