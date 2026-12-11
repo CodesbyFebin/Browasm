@@ -220,6 +220,40 @@ The [CI workflow](.github/workflows/ci.yml) runs app checks on Node 22 and 24 an
 | S19 | Placeholder images could look ready to deploy | Generated YAML adds an explicit placeholder comment for WASM and generic containers. |
 | A1 | The chat route had no real LLM backend wired to an SDK | The z-ai SDK CLI bridge (`zai-inference.mjs`) is the primary backend, with Ollama and a labelled stub as alternatives chosen at startup (a failed turn returns 502 and writes nothing rather than falling through); a live test proves the bridge. |
 
+## Public documentation and discovery
+
+Open `/docs` from the workspace for guides, a tutorial, and crawler configuration. The `/urls`
+directory links all 24 public content pages and the operational audit at `/seo`. The 22 workspace
+views still use the app’s hash navigation.
+
+- `/llms.txt` lists the guides and catalogs. `/llms-full.txt` contains the public content,
+  and `/llms.mdx/docs/<slug>/content.md` serves the same guide text as Markdown.
+- `/catalog/reads.json`, `/catalog/intents.json`, and `/catalog/errors.json` describe the
+  API, its write receipts, and its error cases without exposing workspace records.
+- `/code/index.json` lists hashed, allowlisted source files. `/code/search.json?q=wasm`
+  searches their text, and `/code/raw/<path>` serves only the files on that list.
+- `/robots.txt` and `/sitemap.xml` are generated from the deployment settings.
+  `/robots.ts` and `/sitemap.ts` expose the corresponding TypeScript-compatible source.
+
+Crawling is disabled by default. To make the documentation indexable, configure
+`BROWASM_PUBLIC_ORIGIN` as the canonical public HTTPS origin and include it in `BROWASM_ORIGINS`.
+The operator still supplies TLS and authentication for the workspace. The workspace and API
+receive `noindex`, and crawler directives are separate from access controls.
+The SEO audit measures local page signals and selected internal links. Production field vitals,
+Search Console indexing, and backlink coverage require their own data sources.
+
+### GitHub Pages
+
+Run `npm run build:pages` to generate `dist-pages/`. The default project URL is
+`https://codesbyfebin.github.io/Browasm-WASM-Browser-Factory/`. Set `BROWASM_PAGES_URL` only
+when publishing to a different URL. Enable GitHub Actions as the Pages source in the repository
+settings. The Pages workflow publishes the generated directory on pushes to main.
+Pages serves the documentation, API reference, source index, and browser-side SEO checks.
+The live API, workspace, and SQLite require a separately hosted Browasm Node process.
+The Pages copy of `/code/search.json` is a client-side search index. The public API reference
+uses it to search in-browser. A project-level `robots.txt` is reference material on this
+shared hostname. Crawlers use the root of the host. Submit the project sitemap separately.
+
 ## Deploy
 
 Browasm is one process with no npm dependencies, so it deploys anywhere Node 22.13+ runs. The SQLite

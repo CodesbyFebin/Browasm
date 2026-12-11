@@ -1,3 +1,4 @@
+import { createDiscovery, parsePublicOrigin } from './site.mjs';
 import { configureInference, infer } from './local-inference.mjs';
 import { configureZai, zaiInfer } from './zai-inference.mjs';
 import http from 'node:http';
@@ -14,7 +15,9 @@ const host = process.env.HOST || '127.0.0.1';
 const startedAt = Date.now();
 let inference;
 let ollama;
+let publicOrigin;
 try {
+  publicOrigin = parsePublicOrigin(process.env.BROWASM_PUBLIC_ORIGIN);
   // Precedence: z-ai SDK (real hosted LLM) → Ollama (local) → none (stub).
   // Whichever resolves first is the active backend; the others are ignored.
   inference = configureZai(process.env);
@@ -387,6 +390,11 @@ const trustedOrigins = () => new Set(
   (process.env.BROWASM_ORIGINS || `http://127.0.0.1:${boundPort},http://localhost:${boundPort},http://[::1]:${boundPort}`)
     .split(',').map(s => s.trim()).filter(Boolean)
 );
+
+if (publicOrigin && !trustedOrigins().has(publicOrigin)) {
+  console.error('Include BROWASM_PUBLIC_ORIGIN in BROWASM_ORIGINS before publishing documentation.');
+  process.exit(1);
+}
 
 function checkAuth(req) {
   const token = process.env.BROWASM_API_TOKEN;
@@ -1155,6 +1163,8 @@ function securityHeaders(res) {
   ].join('; '));
 }
 
+const discovery = createDiscovery({ routes, publicOrigin });
+
 const server = http.createServer(async (req, res) => {
   securityHeaders(res);
   const started = performance.now();
@@ -1181,6 +1191,7 @@ const server = http.createServer(async (req, res) => {
     const pathname = url.pathname;
 
     if (pathname.startsWith('/api/')) {
+      res.setHeader('X-Robots-Tag', 'noindex');
       checkAuth(req);
       const apiPath = pathname.replace(/^\/api\/extensions(?=\/|$)/, '/api/components');
       for (const entry of routes) {
@@ -1207,6 +1218,18 @@ const server = http.createServer(async (req, res) => {
       fail(404, 'API route not found');
     }
 
+    const page = method === 'GET' ? discovery(url, boundPort) : undefined;
+    if (page) {
+      requestRoute = pathname;
+      if (page.noindex) res.setHeader('X-Robots-Tag', 'noindex');
+      res.writeHead(200, {
+        'Content-Type': page.contentType,
+        'Content-Length': Buffer.byteLength(page.body),
+        'Cache-Control': 'no-cache',
+      });
+      return res.end(head ? undefined : page.body);
+    }
+
     const asset = sourceAssets.get(pathname);
     if (method === 'GET' && asset) {
       const body = sourceAsset(asset);
@@ -1215,6 +1238,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (method === 'GET' && Object.hasOwn(staticFiles, pathname)) {
+      if (pathname === '/') res.setHeader('X-Robots-Tag', 'noindex');
       const [file, type] = staticFiles[pathname];
       const body = fs.readFileSync(path.join(root, 'public', file));
       res.writeHead(200, {

@@ -75,6 +75,38 @@
       {
         "path": "zai-inference.mjs",
         "role": "Primary real LLM backend: z-ai SDK CLI bridge to hosted GLM"
+      },
+      {
+        "path": "site-content.mjs",
+        "role": "Registry for public pages and Markdown documentation"
+      },
+      {
+        "path": "site.mjs",
+        "role": "Public HTML and machine-readable discovery endpoints"
+      },
+      {
+        "path": "robots.mjs",
+        "role": "Robots.txt generator, also exposed as robots.ts source"
+      },
+      {
+        "path": "sitemap.mjs",
+        "role": "Sitemap generator, also exposed as sitemap.ts source"
+      },
+      {
+        "path": "public/site.js",
+        "role": "Markdown clipboard and public SEO audit"
+      },
+      {
+        "path": "public/site.css",
+        "role": "Styles for public Browasm pages"
+      },
+      {
+        "path": "public/browasm-social.png",
+        "role": "Open Graph image for public pages"
+      },
+      {
+        "path": "build-pages.mjs",
+        "role": "Static public site export for GitHub Pages"
       }
     ],
     "gitSubmodules": [
@@ -327,6 +359,7 @@
     {
       "method": "GET",
       "path": "/api/health",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -335,6 +368,7 @@
     {
       "method": "GET",
       "path": "/api/catalog",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -343,6 +377,7 @@
     {
       "method": "GET",
       "path": "/api/stats",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -351,6 +386,7 @@
     {
       "method": "GET",
       "path": "/api/projects",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -359,6 +395,7 @@
     {
       "method": "POST",
       "path": "/api/projects",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -367,6 +404,7 @@
     {
       "method": "GET",
       "path": "/api/projects/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -377,6 +415,7 @@
     {
       "method": "PUT",
       "path": "/api/projects/:id",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -387,6 +426,7 @@
     {
       "method": "DELETE",
       "path": "/api/projects/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -397,6 +437,7 @@
     {
       "method": "GET",
       "path": "/api/projects/:id/export",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -407,6 +448,7 @@
     {
       "method": "GET",
       "path": "/api/projects/:id/notes",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -417,6 +459,7 @@
     {
       "method": "PUT",
       "path": "/api/projects/:id/notes",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -427,6 +470,7 @@
     {
       "method": "GET",
       "path": "/api/projects/:id/bookmarks",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -437,6 +481,7 @@
     {
       "method": "POST",
       "path": "/api/projects/:id/bookmarks",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -447,6 +492,7 @@
     {
       "method": "DELETE",
       "path": "/api/projects/:id/bookmarks/:bookmarkId",
+      "bodyRequired": false,
       "params": [
         "id",
         "bookmarkId"
@@ -458,6 +504,7 @@
     {
       "method": "GET",
       "path": "/api/chats",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -466,6 +513,7 @@
     {
       "method": "POST",
       "path": "/api/chats",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -474,6 +522,7 @@
     {
       "method": "GET",
       "path": "/api/chats/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -484,6 +533,7 @@
     {
       "method": "PUT",
       "path": "/api/chats/:id",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -494,6 +544,7 @@
     {
       "method": "DELETE",
       "path": "/api/chats/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -504,6 +555,7 @@
     {
       "method": "GET",
       "path": "/api/chats/:id/messages",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -514,6 +566,7 @@
     {
       "method": "POST",
       "path": "/api/chats/:id/messages",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -524,6 +577,7 @@
     {
       "method": "GET",
       "path": "/api/presets",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -532,6 +586,7 @@
     {
       "method": "POST",
       "path": "/api/presets",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -540,6 +595,7 @@
     {
       "method": "DELETE",
       "path": "/api/presets/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -550,6 +606,7 @@
     {
       "method": "GET",
       "path": "/api/workloads",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -558,6 +615,7 @@
     {
       "method": "POST",
       "path": "/api/workloads",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -566,6 +624,7 @@
     {
       "method": "PUT",
       "path": "/api/workloads/:id",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -576,6 +635,7 @@
     {
       "method": "DELETE",
       "path": "/api/workloads/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -586,6 +646,7 @@
     {
       "method": "POST",
       "path": "/api/workloads/:id/:action",
+      "bodyRequired": false,
       "params": [
         "id",
         "action"
@@ -597,6 +658,7 @@
     {
       "method": "GET",
       "path": "/api/manifests",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -605,6 +667,7 @@
     {
       "method": "GET",
       "path": "/api/components",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -613,6 +676,7 @@
     {
       "method": "POST",
       "path": "/api/components/:id/install",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -623,6 +687,7 @@
     {
       "method": "DELETE",
       "path": "/api/components/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -633,6 +698,7 @@
     {
       "method": "GET",
       "path": "/api/receipts",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -641,6 +707,7 @@
     {
       "method": "GET",
       "path": "/api/receipts/verify",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -649,6 +716,7 @@
     {
       "method": "GET",
       "path": "/api/selftest",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -657,6 +725,7 @@
     {
       "method": "GET",
       "path": "/api/settings",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -665,6 +734,7 @@
     {
       "method": "PUT",
       "path": "/api/settings",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -673,6 +743,7 @@
     {
       "method": "GET",
       "path": "/api/releases",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -681,6 +752,7 @@
     {
       "method": "POST",
       "path": "/api/projects/:id/release",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -691,6 +763,7 @@
     {
       "method": "DELETE",
       "path": "/api/releases/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -701,6 +774,7 @@
     {
       "method": "GET",
       "path": "/api/resources",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -709,6 +783,7 @@
     {
       "method": "GET",
       "path": "/api/logs",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -717,6 +792,7 @@
     {
       "method": "GET",
       "path": "/api/db/tables",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -725,6 +801,7 @@
     {
       "method": "GET",
       "path": "/api/db/:table",
+      "bodyRequired": false,
       "params": [
         "table"
       ],
@@ -735,6 +812,7 @@
     {
       "method": "GET",
       "path": "/api/analytics",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -743,6 +821,7 @@
     {
       "method": "GET",
       "path": "/api/team",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -751,6 +830,7 @@
     {
       "method": "POST",
       "path": "/api/team",
+      "bodyRequired": true,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": true,
@@ -759,6 +839,7 @@
     {
       "method": "PUT",
       "path": "/api/team/:id",
+      "bodyRequired": true,
       "params": [
         "id"
       ],
@@ -769,6 +850,7 @@
     {
       "method": "DELETE",
       "path": "/api/team/:id",
+      "bodyRequired": false,
       "params": [
         "id"
       ],
@@ -779,6 +861,7 @@
     {
       "method": "GET",
       "path": "/api/jobs",
+      "bodyRequired": false,
       "params": [],
       "auth": "bearer when BROWASM_API_TOKEN is set",
       "writes": false,
@@ -787,6 +870,7 @@
     {
       "method": "POST",
       "path": "/api/jobs/:kind/run",
+      "bodyRequired": false,
       "params": [
         "kind"
       ],
@@ -1470,5 +1554,157 @@
     "Multi-user identity",
     "Bundled model weights",
     "Detailed per-template specifications beyond the catalog fields"
+  ],
+  "publicPages": [
+    {
+      "path": "/about",
+      "title": "About Browasm",
+      "type": "AboutPage",
+      "indexable": true
+    },
+    {
+      "path": "/contact",
+      "title": "Contact",
+      "type": "ContactPage",
+      "indexable": true
+    },
+    {
+      "path": "/privacy",
+      "title": "Privacy",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/terms",
+      "title": "Terms and usage",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/cookies",
+      "title": "Cookies",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/security",
+      "title": "Security",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/status",
+      "title": "Status",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/changelog",
+      "title": "Changelog",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/submit",
+      "title": "Submit a contribution",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/editorial-policy",
+      "title": "Editorial policy",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/dpa",
+      "title": "Data processing",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/sla",
+      "title": "Service availability",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/cert-in-policy",
+      "title": "CERT-In and incident reporting",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/open-source",
+      "title": "Open source",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/partners",
+      "title": "Partners",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/press",
+      "title": "Press",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/careers",
+      "title": "Careers and contributions",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/api-docs",
+      "title": "API reference",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/learn/mcp-server",
+      "title": "MCP integration guide",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/urls",
+      "title": "URL directory",
+      "type": "CollectionPage",
+      "indexable": true
+    },
+    {
+      "path": "/docs",
+      "title": "Browasm documentation",
+      "type": "CollectionPage",
+      "indexable": true
+    },
+    {
+      "path": "/docs/how-to",
+      "title": "Browasm how-to guides",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/docs/tutorials",
+      "title": "Browasm tutorials",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/docs/crawlers-and-llms",
+      "title": "Crawlers and LLMs",
+      "type": "WebPage",
+      "indexable": true
+    },
+    {
+      "path": "/seo",
+      "title": "SEO audit",
+      "type": "WebPage",
+      "indexable": false
+    }
   ]
 }

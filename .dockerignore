@@ -20,3 +20,5 @@ spec
 # want the bundled-workload examples inside the container.
 vendor
 scripts
+
+dist-pages/

@@ -8,9 +8,10 @@
   "scripts": {
     "start": "node start.mjs",
     "dev": "node --watch start.mjs",
+    "build:pages": "node build-pages.mjs",
     "test": "node --test smoke.test.mjs",
     "check:sources": "node start.mjs --check-sources",
-    "check": "node --check start.mjs && node --check server.mjs && node --check local-inference.mjs && node --check zai-inference.mjs && node --check healthcheck.mjs && node --check public/app.js && node --check public/core.js && node --check public/views-factory.js && node --check public/views-runtime.js && node --check public/views-ai.js && node --check public/views-workspace.js && node start.mjs --check-spec && npm test"
+    "check": "node --check start.mjs && node --check server.mjs && node --check local-inference.mjs && node --check zai-inference.mjs && node --check healthcheck.mjs && node --check build-pages.mjs && node --check site.mjs && node --check site-content.mjs && node --check robots.mjs && node --check sitemap.mjs && node --check public/site.js && node --check public/app.js && node --check public/core.js && node --check public/views-factory.js && node --check public/views-runtime.js && node --check public/views-ai.js && node --check public/views-workspace.js && node start.mjs --check-spec && npm test"
   },
   "engines": {
     "node": ">=22.13.0"
