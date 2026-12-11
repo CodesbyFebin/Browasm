@@ -1,0 +1,1105 @@
+{
+  "specVersion": "1.0.0",
+  "product": {
+    "name": "Browasm",
+    "tagline": "Browser engineering and runtime workspace",
+    "positioning": "A local application for designing browser configurations, planning workloads and trying prompt workflows.",
+    "honestyRule": "Label every surface according to the capabilities it actually provides.",
+    "audience": [
+      "Browser prototype builders",
+      "WebAssembly learners",
+      "Local workflow developers"
+    ]
+  },
+  "stack": {
+    "runtime": ">=22.13.0",
+    "dependencies": [],
+    "moduleSystem": "module",
+    "fileMap": {
+      "start.mjs": "Runtime floor, startup and spec generation",
+      "server.mjs": "SQLite schema, migration, domain logic and HTTP route table",
+      "package.json": "Node engines and npm entry points",
+      ".nvmrc": "Default development Node major",
+      ".env.example": "Local runtime configuration examples",
+      ".gitignore": "Ignore local databases and environment overrides",
+      "LICENSE": "MIT license",
+      "README.md": "Setup, capability states, API, migration and audit notes",
+      "public/index.html": "Workspace shell, palette and accessible dialogs",
+      "public/style.css": "Theme tokens and responsive layout",
+      "public/app.js": "Hash router, all fifteen views and client behavior",
+      "public/catalog.json": "Factory templates, flagship links, components, models and prompt defaults",
+      "smoke.test.mjs": "Seven integration tests",
+      ".github/workflows/ci.yml": "Node 22 and 24 test matrix",
+      "spec/browasm-spec.json": "Generated blueprint for the shipped source"
+    }
+  },
+  "domains": [
+    {
+      "id": "factory",
+      "owns": [
+        "Templates",
+        "Flagship mapping",
+        "Projects",
+        "Notes",
+        "Bookmarks",
+        "Browser previews",
+        "Exports",
+        "Component selections",
+        "WASM lab"
+      ]
+    },
+    {
+      "id": "runtime",
+      "owns": [
+        "Workload registry",
+        "Simulated workload states",
+        "Kubernetes YAML",
+        "Receipt chain",
+        "Diagnostics"
+      ]
+    },
+    {
+      "id": "ai",
+      "owns": [
+        "Conversations",
+        "Messages",
+        "Model references",
+        "Prompt presets",
+        "Stub responder"
+      ]
+    },
+    {
+      "id": "help",
+      "owns": [
+        "Run guide",
+        "Capability descriptions",
+        "Local setup"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard",
+      "glyph": "▤",
+      "domain": "factory",
+      "route": "#dashboard"
+    },
+    {
+      "id": "library",
+      "label": "Template library",
+      "glyph": "◫",
+      "domain": "factory",
+      "route": "#library"
+    },
+    {
+      "id": "flagship",
+      "label": "Flagship 50",
+      "glyph": "✦",
+      "domain": "factory",
+      "route": "#flagship"
+    },
+    {
+      "id": "builder",
+      "label": "Builder studio",
+      "glyph": "⚒",
+      "domain": "factory",
+      "route": "#builder"
+    },
+    {
+      "id": "wasm",
+      "label": "WASM lab",
+      "glyph": "⬡",
+      "domain": "factory",
+      "route": "#wasm"
+    },
+    {
+      "id": "store",
+      "label": "Component store",
+      "glyph": "▦",
+      "domain": "factory",
+      "route": "#store"
+    },
+    {
+      "id": "export",
+      "label": "Export & bundle",
+      "glyph": "⤓",
+      "domain": "factory",
+      "route": "#export"
+    },
+    {
+      "id": "workloads",
+      "label": "Multi-VM control",
+      "glyph": "⚙",
+      "domain": "runtime",
+      "route": "#workloads"
+    },
+    {
+      "id": "k8s",
+      "label": "Kubernetes",
+      "glyph": "⌗",
+      "domain": "runtime",
+      "route": "#k8s"
+    },
+    {
+      "id": "receipts",
+      "label": "Provenance",
+      "glyph": "⛓",
+      "domain": "runtime",
+      "route": "#receipts"
+    },
+    {
+      "id": "selftest",
+      "label": "Tests & CI",
+      "glyph": "✓",
+      "domain": "runtime",
+      "route": "#selftest"
+    },
+    {
+      "id": "chat",
+      "label": "Chat workspace",
+      "glyph": "◍",
+      "domain": "ai",
+      "route": "#chat"
+    },
+    {
+      "id": "models",
+      "label": "Model library",
+      "glyph": "◈",
+      "domain": "ai",
+      "route": "#models"
+    },
+    {
+      "id": "promptlab",
+      "label": "Prompt lab",
+      "glyph": "⌘",
+      "domain": "ai",
+      "route": "#promptlab"
+    },
+    {
+      "id": "guide",
+      "label": "Run guide",
+      "glyph": "?",
+      "domain": "help",
+      "route": "#guide"
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/catalog",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/stats",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/projects/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:id/export",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:id/notes",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/projects/:id/notes",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/projects/:id/bookmarks",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/projects/:id/bookmarks",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/projects/:id/bookmarks/:bookmarkId",
+      "params": [
+        "id",
+        "bookmarkId"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/chats/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/chats/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/chats/:id/messages",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/chats/:id/messages",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/presets",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/presets",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/presets/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/workloads",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/workloads",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/workloads/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/workloads/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/workloads/:id/:action",
+      "params": [
+        "id",
+        "action"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/manifests",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/extensions",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "POST",
+      "path": "/api/extensions/:id/install",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/extensions/:id",
+      "params": [
+        "id"
+      ],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/receipts/verify",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/selftest",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "GET",
+      "path": "/api/settings",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": false,
+      "receipt": false
+    },
+    {
+      "method": "PUT",
+      "path": "/api/settings",
+      "params": [],
+      "auth": "bearer when BROWASM_API_TOKEN is set",
+      "writes": true,
+      "receipt": true
+    }
+  ],
+  "tables": [
+    {
+      "name": "projects",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "config",
+          "type": "TEXT"
+        },
+        {
+          "name": "version",
+          "type": "INTEGER"
+        },
+        {
+          "name": "updated",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "project_notes",
+      "columns": [
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "content",
+          "type": "TEXT"
+        },
+        {
+          "name": "updated",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "project_id",
+          "referencedTable": "projects",
+          "referencedColumn": "id",
+          "onDelete": "CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "project_bookmarks",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "project_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "url",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "project_id",
+          "referencedTable": "projects",
+          "referencedColumn": "id",
+          "onDelete": "CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "chats",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "title",
+          "type": "TEXT"
+        },
+        {
+          "name": "model",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        },
+        {
+          "name": "updated",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "messages",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "chat_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "role",
+          "type": "TEXT"
+        },
+        {
+          "name": "content",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": [
+        {
+          "column": "chat_id",
+          "referencedTable": "chats",
+          "referencedColumn": "id",
+          "onDelete": "CASCADE"
+        }
+      ]
+    },
+    {
+      "name": "workloads",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "runtime",
+          "type": "TEXT"
+        },
+        {
+          "name": "cpu",
+          "type": "TEXT"
+        },
+        {
+          "name": "memory",
+          "type": "TEXT"
+        },
+        {
+          "name": "replicas",
+          "type": "INTEGER"
+        },
+        {
+          "name": "command",
+          "type": "TEXT"
+        },
+        {
+          "name": "status",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        },
+        {
+          "name": "updated",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "extensions",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "installed",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "presets",
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "name",
+          "type": "TEXT"
+        },
+        {
+          "name": "body",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "receipts",
+      "columns": [
+        {
+          "name": "seq",
+          "type": "INTEGER"
+        },
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "action",
+          "type": "TEXT"
+        },
+        {
+          "name": "subject",
+          "type": "TEXT"
+        },
+        {
+          "name": "payload",
+          "type": "TEXT"
+        },
+        {
+          "name": "prev",
+          "type": "TEXT"
+        },
+        {
+          "name": "hash",
+          "type": "TEXT"
+        },
+        {
+          "name": "created",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    },
+    {
+      "name": "settings",
+      "columns": [
+        {
+          "name": "key",
+          "type": "TEXT"
+        },
+        {
+          "name": "value",
+          "type": "TEXT"
+        }
+      ],
+      "foreignKeys": []
+    }
+  ],
+  "invariants": [
+    {
+      "id": "I1",
+      "rule": "Reject a Host outside the configured origins with status 421."
+    },
+    {
+      "id": "I2",
+      "rule": "Reject foreign Origins on every write and require an exact JSON media type on body routes."
+    },
+    {
+      "id": "I3",
+      "rule": "Match routes by method and exact segment count so appended segments return 404."
+    },
+    {
+      "id": "I4",
+      "rule": "Only created(body) carries a status override and arrays remain ordinary response bodies."
+    },
+    {
+      "id": "I5",
+      "rule": "Render HttpError through the HTTP request boundary and keep unexpected errors generic."
+    },
+    {
+      "id": "I6",
+      "rule": "Enable foreign keys and cascade children when a project or conversation is deleted."
+    },
+    {
+      "id": "I7",
+      "rule": "Advance the parent project timestamp when notes or bookmarks change."
+    },
+    {
+      "id": "I8",
+      "rule": "Keep unsaved notes in a module-level project buffer across view renders."
+    },
+    {
+      "id": "I9",
+      "rule": "Hash key-sorted export JSON including the project id and verify it with SubtleCrypto."
+    },
+    {
+      "id": "I10",
+      "rule": "Commit each API mutation with its receipt and verify the chain from its genesis."
+    },
+    {
+      "id": "I11",
+      "rule": "Store server-owned data in SQLite and preserve existing projects and chat messages on upgrade."
+    },
+    {
+      "id": "I12",
+      "rule": "Put destructive actions and text entry in accessible dialogs and focus the current heading."
+    },
+    {
+      "id": "I13",
+      "rule": "Bound loading time and keep stale requests from replacing the current view."
+    },
+    {
+      "id": "I14",
+      "rule": "Label simulated actions and stub replies and use only fields present in the shipped catalog."
+    }
+  ],
+  "tokens": {
+    "dark": {
+      "--accent": "#72e6c4",
+      "--accent-ink": "#06231d",
+      "--bg": "#0a0f18",
+      "--bg-soft": "#0f1725",
+      "--panel": "#121c2b",
+      "--line": "#253449",
+      "--line-soft": "#1b2739",
+      "--ink": "#e9eef7",
+      "--ok": "#6ee7b7",
+      "--warn": "#f3c46b",
+      "--bad": "#f2879a"
+    },
+    "light": {
+      "--accent": "#72e6c4",
+      "--accent-ink": "#04231d",
+      "--bg": "#f5f7f9",
+      "--bg-soft": "#ffffff",
+      "--panel": "#ffffff",
+      "--line": "#d8e0e9",
+      "--line-soft": "#e6ecf2",
+      "--ink": "#16202b",
+      "--ok": "#0f7d5c",
+      "--warn": "#9a6a10",
+      "--bad": "#b3324a"
+    },
+    "typeScale": [
+      "17px",
+      "10px",
+      "9.5px",
+      "13px",
+      "9px",
+      "11px",
+      "12px",
+      "clamp(23px, 2.6vw, 31px)",
+      "16px",
+      "13.5px",
+      "11.5px",
+      "12.5px",
+      "14px",
+      "23px",
+      "15px"
+    ],
+    "space": [
+      "0",
+      "18px 12px 24px",
+      "4px",
+      "9px",
+      "4px 10px 16px",
+      "2px 7px",
+      "14px 10px 6px",
+      "8px 10px",
+      "1px 6px",
+      "14px 10px 0",
+      "12px",
+      "12px 26px",
+      "8px",
+      "4px 6px",
+      "26px 26px 70px",
+      "8px 11px",
+      "4px 8px",
+      "3px",
+      "16px",
+      "10px",
+      "13px 16px",
+      "14px",
+      "6px",
+      "13px 14px",
+      "5px",
+      "3px 7px",
+      "11px 13px",
+      "30px",
+      "9px 12px",
+      "5px 11px",
+      "9px 10px",
+      "14px 16px",
+      "11px 15px",
+      "16px 14px 60px",
+      "10px 14px"
+    ],
+    "radius": [
+      "4px",
+      "20px",
+      "9px",
+      "50%",
+      "5px",
+      "7px",
+      "var(--radius)",
+      "0 8px 8px 0",
+      "9px 9px 0 0",
+      "0 0 9px 9px",
+      "8px",
+      "11px",
+      "14px",
+      "0",
+      "10px"
+    ],
+    "breakpoints": [
+      "1080px",
+      "780px"
+    ],
+    "motion": []
+  },
+  "catalog": {
+    "counts": {
+      "templates": 105,
+      "categories": 30,
+      "flagships": 50,
+      "components": 12,
+      "models": 5,
+      "presets": 4
+    },
+    "templateFields": [
+      "id",
+      "name",
+      "category",
+      "tagline"
+    ]
+  },
+  "capabilityStates": {
+    "real": [
+      "SQLite persistence",
+      "Input validation",
+      "HTTPS iframe preview",
+      "Canonical checksums",
+      "Hash-linked receipts",
+      "WebAssembly execution and timing",
+      "Kubernetes YAML generation",
+      "Prompt rendering"
+    ],
+    "simulated": [
+      "Workload start, stop and restart",
+      "Component selection state",
+      "Deterministic chat replies"
+    ],
+    "absent": [
+      "Browser engine",
+      "Native installers",
+      "Container execution",
+      "Cluster deployment",
+      "WebLLM inference",
+      "VPN",
+      "Wallets and payments",
+      "Multi-user hosting"
+    ]
+  },
+  "buildPhases": [
+    {
+      "phase": 1,
+      "name": "Scaffold and guard",
+      "done": "npm start prints URL, database and auth mode; Node 20 exits with one sentence."
+    },
+    {
+      "phase": 2,
+      "name": "Schema and domain",
+      "done": "Ten SQLite tables are available; deleting a project leaves zero orphan notes or bookmarks."
+    },
+    {
+      "phase": 3,
+      "name": "Route table and security",
+      "done": "A foreign Host gets 421 and an extra export segment gets 404."
+    },
+    {
+      "phase": 4,
+      "name": "Factory domain",
+      "done": "The project export checksum matches an independent canonical recomputation."
+    },
+    {
+      "phase": 5,
+      "name": "Runtime domain",
+      "done": "Changing receipt 1 makes verification fail at sequence 1 after restart."
+    },
+    {
+      "phase": 6,
+      "name": "AI domain",
+      "done": "A posted chat message receives a stored reply that explicitly names the stub."
+    },
+    {
+      "phase": 7,
+      "name": "Shell and views",
+      "done": "Fifteen hash-routed views support heading focus, a command palette and dialogs."
+    },
+    {
+      "phase": 8,
+      "name": "Proof",
+      "done": "The seven tests, nine live checks, and mobile headless pass succeed; the README records capabilities and audit fixes."
+    }
+  ],
+  "acceptance": [
+    {
+      "check": "npm run check on Node 22 and 24",
+      "expect": "Syntax and generated spec checks pass, with seven tests per version."
+    },
+    {
+      "check": "Raw socket POST with Host evil.example",
+      "expect": "421 Unknown Host header"
+    },
+    {
+      "check": "POST with a foreign Origin",
+      "expect": "403 Origin denied"
+    },
+    {
+      "check": "GET /api/projects/:id/export/<uuid>",
+      "expect": "404 API route not found"
+    },
+    {
+      "check": "PUT notes then GET the project",
+      "expect": "The project updated stamp advances."
+    },
+    {
+      "check": "GET /api/selftest",
+      "expect": "9 of 9 pass."
+    },
+    {
+      "check": "Change receipt row 1, restart, then verify",
+      "expect": "ok is false at sequence 1."
+    },
+    {
+      "check": "Headless navigation at width 390px",
+      "expect": "All 15 views focus their h1 without console errors or page overflow."
+    },
+    {
+      "check": "POST /api/chats/:id/messages",
+      "expect": "The stored assistant reply includes stub responder."
+    }
+  ],
+  "nonGoals": [
+    "Ship a browser engine",
+    "Generate native installers",
+    "Run processes or containers",
+    "Manage a live cluster",
+    "Bundle or execute language models",
+    "Provide a VPN",
+    "Handle wallets or payments",
+    "Host multiple users"
+  ]
+}
